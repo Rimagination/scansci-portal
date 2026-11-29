@@ -1,5 +1,5 @@
 window.RECENT_DATA = {
-  "capturedAt": "2026-11-28T11:55:15+00:00",
+  "capturedAt": "2026-11-29T00:34:17+00:00",
   "groups": {
     "swescience": {
       "source": "https://swescience.github.io/",
@@ -456,7 +456,7 @@ window.RECENT_DATA = {
     },
     "english-writing": {
       "source": "https://aiwritingbenchmark.com/leaderboard/",
-      "updatedAt": "2026-11-28T10:42:02.804588Z",
+      "updatedAt": "2026-11-28T21:39:34.112457Z",
       "dateLabel": "原榜更新",
       "rows": [
         {
@@ -644,8 +644,8 @@ window.RECENT_DATA = {
           "model": "GPT-6 Luna",
           "agent": "英文写作 · high",
           "provider": "OpenAI",
-          "score": 80.1,
-          "scoreRaw": 80.1,
+          "score": 80.2,
+          "scoreRaw": 80.2,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -713,18 +713,18 @@ window.RECENT_DATA = {
         },
         {
           "rank": 29,
-          "model": "Nemotron 3.5 Super VL",
-          "agent": "英文写作 · high",
-          "provider": "NVIDIA",
-          "score": 73.1,
-          "scoreRaw": 73.1,
-          "source": "https://aiwritingbenchmark.com/leaderboard/"
-        },
-        {
-          "rank": 30,
           "model": "Gemini 3.8 Flash",
           "agent": "英文写作 · high",
           "provider": "Google",
+          "score": 73.0,
+          "scoreRaw": 73.0,
+          "source": "https://aiwritingbenchmark.com/leaderboard/"
+        },
+        {
+          "rank": 29,
+          "model": "Nemotron 3.5 Super VL",
+          "agent": "英文写作 · high",
+          "provider": "NVIDIA",
           "score": 73.0,
           "scoreRaw": 73.0,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
@@ -748,21 +748,12 @@ window.RECENT_DATA = {
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 33,
+          "rank": 32,
           "model": "Step 5 Preview fp8",
           "agent": "英文写作 · high",
           "provider": "StepFun",
-          "score": 72.0,
-          "scoreRaw": 72.0,
-          "source": "https://aiwritingbenchmark.com/leaderboard/"
-        },
-        {
-          "rank": 34,
-          "model": "Beam 1.0",
-          "agent": "英文写作 · high",
-          "provider": "Reflection",
-          "score": 71.6,
-          "scoreRaw": 71.6,
+          "score": 72.1,
+          "scoreRaw": 72.1,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -772,6 +763,15 @@ window.RECENT_DATA = {
           "provider": "Meta",
           "score": 71.6,
           "scoreRaw": 71.6,
+          "source": "https://aiwritingbenchmark.com/leaderboard/"
+        },
+        {
+          "rank": 35,
+          "model": "Beam 1.0",
+          "agent": "英文写作 · high",
+          "provider": "Reflection",
+          "score": 71.4,
+          "scoreRaw": 71.4,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -812,20 +812,20 @@ window.RECENT_DATA = {
         },
         {
           "rank": 40,
-          "model": "Claude Haiku 5.5",
-          "agent": "英文写作 · adaptive high",
-          "provider": "Anthropic",
-          "score": 67.6,
-          "scoreRaw": 67.6,
-          "source": "https://aiwritingbenchmark.com/leaderboard/"
-        },
-        {
-          "rank": 41,
           "model": "Hy4 Preview",
           "agent": "英文写作 · high",
           "provider": "Tencent",
           "score": 67.4,
           "scoreRaw": 67.4,
+          "source": "https://aiwritingbenchmark.com/leaderboard/"
+        },
+        {
+          "rank": 41,
+          "model": "Claude Haiku 5.5",
+          "agent": "英文写作 · adaptive high",
+          "provider": "Anthropic",
+          "score": 67.2,
+          "scoreRaw": 67.2,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -869,8 +869,8 @@ window.RECENT_DATA = {
           "model": "Ling 3.1 Flash",
           "agent": "英文写作 · high",
           "provider": "InclusionAI",
-          "score": 63.8,
-          "scoreRaw": 63.8,
+          "score": 64.1,
+          "scoreRaw": 64.1,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -896,8 +896,8 @@ window.RECENT_DATA = {
           "model": "Gemini 4 Argon",
           "agent": "英文写作 · high",
           "provider": "Google",
-          "score": 63.4,
-          "scoreRaw": 63.4,
+          "score": 63.3,
+          "scoreRaw": 63.3,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -941,12 +941,21 @@ window.RECENT_DATA = {
           "model": "Qwen3.8 27B Q6_K",
           "agent": "英文写作 · xhigh** · 本地运行",
           "provider": "Alibaba",
-          "score": 55.1,
-          "scoreRaw": 55.1,
+          "score": 55.2,
+          "scoreRaw": 55.2,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
           "rank": 55,
+          "model": "Mistral Large 4",
+          "agent": "英文写作 · high",
+          "provider": "Mistral AI",
+          "score": 54.7,
+          "scoreRaw": 54.7,
+          "source": "https://aiwritingbenchmark.com/leaderboard/"
+        },
+        {
+          "rank": 56,
           "model": "Qwen3.6 27B Q8_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Alibaba",
@@ -955,21 +964,12 @@ window.RECENT_DATA = {
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 56,
-          "model": "Mistral Large 4",
-          "agent": "英文写作 · high",
-          "provider": "Mistral AI",
-          "score": 54.5,
-          "scoreRaw": 54.5,
-          "source": "https://aiwritingbenchmark.com/leaderboard/"
-        },
-        {
           "rank": 57,
           "model": "Qwen3.8 27B Q8_0",
           "agent": "英文写作 · xhigh** · 本地运行",
           "provider": "Alibaba",
-          "score": 54.2,
-          "scoreRaw": 54.2,
+          "score": 54.1,
+          "scoreRaw": 54.1,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1000,12 +1000,12 @@ window.RECENT_DATA = {
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 60,
+          "rank": 61,
           "model": "Gemma 4 31B Q8_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
-          "score": 50.6,
-          "scoreRaw": 50.6,
+          "score": 50.5,
+          "scoreRaw": 50.5,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1049,8 +1049,8 @@ window.RECENT_DATA = {
           "model": "Gemma 4 26B A4B Q6_K",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
-          "score": 47.3,
-          "scoreRaw": 47.3,
+          "score": 47.4,
+          "scoreRaw": 47.4,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1076,8 +1076,8 @@ window.RECENT_DATA = {
           "model": "Gemma 4 31B QAT-Q4_0",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Google",
-          "score": 43.6,
-          "scoreRaw": 43.6,
+          "score": 43.5,
+          "scoreRaw": 43.5,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1109,6 +1109,15 @@ window.RECENT_DATA = {
         },
         {
           "rank": 73,
+          "model": "Gemma 4 31B Q6_K",
+          "agent": "英文写作 · disabled · 本地运行",
+          "provider": "Google",
+          "score": 39.5,
+          "scoreRaw": 39.5,
+          "source": "https://aiwritingbenchmark.com/leaderboard/"
+        },
+        {
+          "rank": 73,
           "model": "Gemma 4 31B Q8_0",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Google",
@@ -1117,21 +1126,12 @@ window.RECENT_DATA = {
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 74,
-          "model": "Gemma 4 31B Q6_K",
-          "agent": "英文写作 · disabled · 本地运行",
-          "provider": "Google",
-          "score": 39.4,
-          "scoreRaw": 39.4,
-          "source": "https://aiwritingbenchmark.com/leaderboard/"
-        },
-        {
           "rank": 75,
           "model": "Qwen3.6 35B A3B Q4_K_M",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Alibaba",
-          "score": 38.6,
-          "scoreRaw": 38.6,
+          "score": 38.7,
+          "scoreRaw": 38.7,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1145,15 +1145,6 @@ window.RECENT_DATA = {
         },
         {
           "rank": 77,
-          "model": "MiniMax M3.1 Flash",
-          "agent": "英文写作 · high",
-          "provider": "MiniMax",
-          "score": 38.0,
-          "scoreRaw": 38.0,
-          "source": "https://aiwritingbenchmark.com/leaderboard/"
-        },
-        {
-          "rank": 78,
           "model": "MiMo V2.5",
           "agent": "英文写作 · enabled",
           "provider": "Xiaomi",
@@ -1162,12 +1153,21 @@ window.RECENT_DATA = {
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 78,
+          "rank": 77,
           "model": "Gemma 4 12B QAT-Q4_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
           "score": 37.9,
           "scoreRaw": 37.9,
+          "source": "https://aiwritingbenchmark.com/leaderboard/"
+        },
+        {
+          "rank": 79,
+          "model": "MiniMax M3.1 Flash",
+          "agent": "英文写作 · high",
+          "provider": "MiniMax",
+          "score": 37.7,
+          "scoreRaw": 37.7,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1184,8 +1184,8 @@ window.RECENT_DATA = {
           "model": "Gemma 4 12B Q8_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
-          "score": 36.7,
-          "scoreRaw": 36.7,
+          "score": 36.6,
+          "scoreRaw": 36.6,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1193,8 +1193,8 @@ window.RECENT_DATA = {
           "model": "Gemma 4 26B A4B Q6_K",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Google",
-          "score": 36.6,
-          "scoreRaw": 36.6,
+          "score": 36.5,
+          "scoreRaw": 36.5,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1337,8 +1337,8 @@ window.RECENT_DATA = {
           "model": "Qwen3.8 27B Q6_K",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Alibaba",
-          "score": 22.6,
-          "scoreRaw": 22.6,
+          "score": 22.7,
+          "scoreRaw": 22.7,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1499,12 +1499,12 @@ window.RECENT_DATA = {
           "model": "Gemma 4 E4B Q8_0",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Google",
-          "score": 10.8,
-          "scoreRaw": 10.8,
+          "score": 10.9,
+          "scoreRaw": 10.9,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 116,
+          "rank": 117,
           "model": "Granite 4.2 30B Q4_K_M",
           "agent": "英文写作 · full · 本地运行",
           "provider": "IBM",

@@ -1,9 +1,9 @@
 window.OVERALL_DATA = {
-  "capturedAt": "2026-11-29T00:34:17+00:00",
+  "capturedAt": "2026-11-30T01:18:41+00:00",
   "groups": {
     "aihot": {
       "source": "https://aihot.news/leaderboard",
-      "updatedAt": "2026-11-29T00:05:58.291Z",
+      "updatedAt": "2026-11-30T00:05:57.898Z",
       "dateLabel": "原榜更新",
       "rows": [
         {
@@ -486,8 +486,8 @@ window.OVERALL_DATA = {
           "model": "Gemini 3.8 Flash",
           "agent": "AIHOT 综合",
           "provider": "Google",
-          "score": 64.0,
-          "scoreRaw": 64.0,
+          "score": 64.1,
+          "scoreRaw": 64.1,
           "releaseDate": "2026-09-02",
           "benchmarkCount": 38,
           "coveragePercent": 93,
@@ -505,8 +505,8 @@ window.OVERALL_DATA = {
           "model": "Kimi K3",
           "agent": "AIHOT 综合",
           "provider": "Moonshot AI",
-          "score": 63.8,
-          "scoreRaw": 63.8,
+          "score": 63.9,
+          "scoreRaw": 63.9,
           "releaseDate": "2026-07-16",
           "benchmarkCount": 39,
           "coveragePercent": 93,

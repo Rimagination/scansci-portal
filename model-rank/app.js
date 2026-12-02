@@ -96,12 +96,16 @@ function render(){
  const sourceTime=isInspire?`论文发布时间 ${data.publishedAt||'未提供'}`:dated?`${data.dateLabel} ${recentDate}`:isScience?(traceDates.length===currentRows.length?`所列记录最新上传 ${submissionDate({submittedAt:traceDates[traceDates.length-1]})}（北京时间）`:'原榜记录上传时间暂不可用'):isChart?(chartUpdate?`数据文件提交 ${submissionDate({submittedAt:chartUpdate.date})}（北京时间）`:'数据文件提交时间暂不可用'):dates.length?`所列模型最新提交 ${submissionDate({submittedAt:dates[dates.length-1]})}（北京时间）`:'原榜未提供提交时间';
  const status=isExtra?(collection.failed?.includes(b.id)?' · 来源更新失败，使用已保存数据':''):isRecent?(recentData.failed?.includes(b.id)?' · 来源更新失败，使用已保存数据':''):isOverall?(overallData.failed?.includes(b.id)?' · 来源更新失败，使用已保存数据':''):(latest&&!latest.ok?' · 来源更新失败，使用已保存数据':'');
  const metric=data.metric||b.metric, hasExecution=isChart||currentRows.some(r=>Number.isFinite(r.executionRate)), hasCode=currentRows.some(r=>Number.isFinite(r.codeScore)), paper=b.id==='paperbench-science', nature=b.id==='naturebench';
- const switcher=isScience||b.id==='aihot'?`<div class="view-switch" role="group" aria-label="选择视图"><button type="button" data-view="ranking" aria-pressed="${selectedView==='ranking'}">榜单</button><button type="button" data-view="frontier" aria-pressed="${selectedView==='frontier'}">斩杀线</button></div>`:'';
+ const isAA=b.id==='aa-index', aihot=b.id==='aihot', hasFrontier=isScience||aihot||isAA;
+ const switcher=hasFrontier?`<div class="view-switch" role="group" aria-label="选择视图"><button type="button" data-view="ranking" aria-pressed="${selectedView==='ranking'}">榜单</button><button type="button" data-view="frontier" aria-pressed="${selectedView==='frontier'}">斩杀线</button></div>`:'';
  const head=`<div class="card-head"><div><div class="card-title">模型与系统排行榜 <span class="count">${currentRows.length}</span></div><div class="card-sub">${escapeHTML(metric)} · ${escapeHTML(sourceTime)}${status}${b.id==='spu'?' · 覆盖任务不同，组内排名仍有不确定性':''}</div></div><div class="card-controls">${selectedView==='ranking'?'<input id="search" class="search" type="search" placeholder="搜索模型或配置" aria-label="搜索模型或配置">':''}${switcher}</div></div>`;
- if((isScience||b.id==='aihot') && selectedView==='frontier'){
-   const aihot=b.id==='aihot', priced=aihot?currentRows.filter(r=>Number.isFinite(r.cost)&&r.cost>0).length:currentRows.length;
-   $('#content').innerHTML=toolbar+`<section class="card frontier-card">${head}<div class="frontier-summary">${aihot?`斩杀线连接各价格下的最高综合评分，阴影中的模型存在价格不高、评分不低的选择。价格按缓存命中、输入、输出 7∶2∶1 折算；${currentRows.length-priced} 个价格未核验的模型未纳入图表。`:'斩杀线连接各成本下的最佳结果；阴影中的模型可找到成本不高、正确率不低的选择。原榜提示部分成本被高估且影响程度不同，斩杀线仅供参考。'}</div><div class="chart-scroll"><div class="chart-frame" id="chart"></div></div><div id="frontier-capsules" class="frontier-capsules"></div><div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div><div class="table-foot">${aihot?'价格和评分按 AIHOT 页面展示的数值计算，折算价为近似值；DeepSeek V4.1 Flash 1017 为非高峰价，高峰期价格翻倍。实际费用取决于用量、缓存命中率及服务商定价。':'原榜 2026/10/05 提示成本存在重复计算；请结合原始运行条件比较。'}</div></section>`;
-   drawChart();
+ if(hasFrontier && selectedView==='frontier'){
+   const rows=isScience?currentRows:currentRows.filter(r=>Number.isFinite(r.cost)&&(isAA?r.cost>=0:r.cost>0));
+   const missing=currentRows.length-rows.length;
+   const summary=isAA?`按 Artificial Analysis 的每题加权成本与 Intelligence Index 比较。阴影中的模型存在成本不高、评分不低的选择。${missing?` ${missing} 个配置缺少成本，未纳入图表。`:''}`:aihot?`斩杀线连接各价格下的最高综合评分，阴影中的模型存在价格不高、评分不低的选择。价格按缓存命中、输入、输出 7∶2∶1 折算；${missing} 个价格未核验的模型未纳入图表。`:'斩杀线连接各成本下的最佳结果；阴影中的模型可找到成本不高、正确率不低的选择。原榜提示部分成本被高估且影响程度不同，斩杀线仅供参考。';
+   const footer=isAA?'数据来源：<a href="https://artificialanalysis.ai/models?cost=intelligence-vs-cost-per-task" target="_blank" rel="noopener noreferrer">Artificial Analysis 官方成本图 ↗</a>。每题成本由原榜按实际评测的 Token 用量及价格计算。':aihot?'价格和评分按 AIHOT 页面展示的数值计算，折算价为近似值；DeepSeek V4.1 Flash 1017 为非高峰价，高峰期价格翻倍。实际费用取决于用量、缓存命中率及服务商定价。':'原榜 2026/10/05 提示成本存在重复计算；请结合原始运行条件比较。';
+   $('#content').innerHTML=toolbar+`<section class="card frontier-card">${head}<div class="frontier-summary">${summary}</div><div class="chart-scroll"><div class="chart-frame" id="chart"></div></div><div id="frontier-capsules" class="frontier-capsules"></div><div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div><div class="table-foot">${footer}</div></section>`;
+   drawChart(rows,metric);
  }else{
    $('#content').innerHTML=toolbar+`<section class="card">${head}<div class="table-wrap"><table><thead><tr><th>排名</th><th>模型 / 测试配置</th>${b.id==='aihot'?'<th>上线日期</th><th>评测覆盖</th>':b.id==='arena'?'<th>投票数</th>':''}<th>${escapeHTML(metric)} ↑</th>${b.id==='spu'?'<th>95% 置信区间</th><th>已评分任务</th><th>超随机阈值</th>':''}${isScience?'<th>总成本</th>':''}${hasExecution?'<th>执行率</th>':''}${hasCode?'<th>代码评分</th>':''}${nature?'<th>达到论文 SOTA</th>':''}${paper?'<th>完整复现率</th><th>建模</th><th>执行</th><th>验证</th>':''}</tr></thead><tbody id="rows"></tbody></table></div><div class="table-foot">${isScience?`记录时间为原榜运行轨迹文件的上传时间；原榜 2026/10/05 提示部分成本被高估且影响程度不同。${traceHistory?` <a href="${escapeHTML(traceHistory)}" target="_blank" rel="noopener noreferrer">查看原始记录 ↗</a>`:''}`:isChart?`时间为原数据文件最近提交时间；执行率来自相同任务的官方榜单。${chartUpdate?.url?` <a href="${escapeHTML(chartUpdate.url)}" target="_blank" rel="noopener noreferrer">查看文件历史 ↗</a>`:''}`:isExtra?escapeHTML(data.description||b.detail||'评测条件与原始记录见来源。'):isRecent||isOverall?escapeHTML(b.detail):isInspire?'论文表 2 的固定结果，适用计算机科学任务。':'仅展示底层模型明确的 ReAct 记录；提交时间、代码版本和运行参数可能不同。'}</div></section>`;
    $('#search').value=searchQuery; renderRows(searchQuery); $('#search').addEventListener('input',e=>{searchQuery=e.target.value;renderRows(searchQuery)});
@@ -166,24 +170,27 @@ function sizeChartMarkers(points){
  // ponytail: identical or extremely close coordinates can overlap at the minimum size; cluster them if dense datasets require it.
  return sizes;
 }
-function drawChart(){
- const aihot=selectedBenchmark==='aihot',rows=aihot?currentRows.filter(r=>Number.isFinite(r.cost)&&r.cost>0):currentRows;
- if(!rows.length){$('#chart').innerHTML='<p class="frontier-summary">暂无可比较的价格数据。</p>';return;}
- const score=r=>aihot?r.score.toFixed(1):`${r.score.toFixed(2)}%`,cost=r=>`${aihot?'¥':'$'}${r.cost.toFixed(2)}`;
- const metric=aihot?'AIHOT 评分':'正确率',costLabel=aihot?'折算价':'总成本';
+function drawChart(rows,metric){
+ const isAA=selectedBenchmark==='aa-index', aihot=selectedBenchmark==='aihot', isScience=selectedBenchmark==='science';
+ if(!rows.length){$('#chart').innerHTML=`<p class="frontier-summary">${isAA?'当前快照暂无每题成本，可查看下方官方成本图。':'暂无可比较的价格数据。'}</p>`;return;}
+ const scoreUnit=isScience?'%':'', currency=aihot?'¥':'$';
+ const costLabel=isAA?'每题成本':aihot?'折算价':'总成本';
+ const costAxis=isAA?'每题加权成本 / 美元':aihot?'折算价 / 人民币 / 百万 Token':'总成本 / 美元';
+ const costNumber=new Intl.NumberFormat('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:isAA?6:2});
+ const score=r=>`${r.score.toFixed(aihot?1:2)}${scoreUnit}`,cost=r=>`${currency}${costNumber.format(r.cost)}`;
  const frame=$('#chart'),w=Math.max(1080,Math.min(1400,frame.clientWidth)),h=Math.max(320,Math.min(700,innerHeight-(frame.getBoundingClientRect().top+scrollY)-18)),left=65,right=30,top=35,bottom=65;
  const maxCost=Math.max(...rows.map(r=>r.cost)),minCost=Math.min(...rows.map(r=>r.cost));
  const logarithmic=minCost>0 && maxCost/minCost>=10;
  const xMin=logarithmic?Math.floor(Math.log10(minCost)):0;
- const xMax=logarithmic?Math.ceil(Math.log10(maxCost)):Math.max(10,Math.ceil(maxCost/10)*10);
+ const xMax=logarithmic?Math.ceil(Math.log10(maxCost)):isAA?(maxCost||1):Math.max(10,Math.ceil(maxCost/10)*10);
  const minY=Math.max(0,Math.floor((Math.min(...rows.map(r=>r.score))-2)/5)*5);
  const maxY=Math.max(minY+5,Math.ceil((Math.max(...rows.map(r=>r.score))+2)/5)*5);
  const x=v=>left+(w-left-right)*(logarithmic?(Math.log10(v)-xMin)/(xMax-xMin):v/xMax);
  const y=v=>h-bottom-(h-top-bottom)*(v-minY)/(maxY-minY);
  const front=paretoFrontier(rows);
- const grid=Array.from({length:5},(_,i)=>minY+i*(maxY-minY)/4).map(v=>`<line class="chart-grid" x1="${left}" x2="${w-right}" y1="${y(v)}" y2="${y(v)}"/><text class="axis-text" x="${left-10}" y="${y(v)+4}" text-anchor="end">${Number(v.toFixed(1))}${aihot?'':'%'}</text>`).join('');
+ const grid=Array.from({length:5},(_,i)=>minY+i*(maxY-minY)/4).map(v=>`<line class="chart-grid" x1="${left}" x2="${w-right}" y1="${y(v)}" y2="${y(v)}"/><text class="axis-text" x="${left-10}" y="${y(v)+4}" text-anchor="end">${Number(v.toFixed(1))}${scoreUnit}</text>`).join('');
  const ticks=logarithmic?Array.from({length:xMax-xMin+1},(_,i)=>10**(xMin+i)):Array.from({length:5},(_,i)=>i*xMax/4);
- const xticks=ticks.map(v=>`<line class="chart-grid" x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${h-bottom}"/><text class="axis-text" x="${x(v)}" y="${h-bottom+22}" text-anchor="middle">${aihot?'¥':'$'}${Number(v.toFixed(2))}</text>`).join('');
+ const xticks=ticks.map(v=>`<line class="chart-grid" x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${h-bottom}"/><text class="axis-text" x="${x(v)}" y="${h-bottom+22}" text-anchor="middle">${currency}${Number(v.toFixed(isAA?6:2))}</text>`).join('');
  const stairs=front.map((r,i)=>i?`H ${x(r.cost)} V ${y(r.score)}`:`M ${x(r.cost)} ${y(r.score)}`).join(' ');
  const last=front[front.length-1],shade=`${stairs} H ${w-right} V ${h-bottom} H ${x(front[0].cost)} Z`;
  const textMeasure=document.createElement('canvas').getContext('2d');
@@ -200,8 +207,8 @@ function drawChart(){
  }).join('');
  const hiddenLabels=positions.filter(p=>p.hidden).length;
  $('.frontier-summary').insertAdjacentHTML('beforeend',` 阴影中的模型可悬停或聚焦查看详情。${hiddenLabels?` ${hiddenLabels} 个线上的密集点名称请悬停查看。`:''}`);
- $('#chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="模型${costLabel}与${metric}斩杀线，图标位于实际坐标，悬停或聚焦可查看详情"><path class="dominated-area" d="${shade}"/>${grid}${xticks}<path class="frontier" d="${stairs}"/><path class="frontier-extension" d="M ${x(last.cost)} ${y(last.score)} H ${w-right}"/>${labels}<text class="axis-text" x="${w-right}" y="${h-15}" text-anchor="end">${aihot?'折算价 / 人民币 / 百万 Token':'总成本 / 美元'}${logarithmic?'（对数坐标）':''}</text></svg>`;
- $('#frontier-capsules').innerHTML=`<div class="capsule-title"><strong>斩杀线</strong><span>${front.length} 个模型 · 按${costLabel}从低到高</span></div><div class="capsule-list">${front.map((r,i)=>{const previous=front[i-1],label=modelDisplayName(r.model).replace(/\s+\([A-Za-z]+ \d{4}\)$/,'');const comparison=previous?(previous.cost>0?`${costLabel} ×${(r.cost/previous.cost).toFixed(1)} · `:'')+`${metric} +${(r.score-previous.score).toFixed(aihot?1:2)} ${aihot?'分':'个百分点'}`:`最低${costLabel}`;return `<button type="button" class="frontier-capsule" data-capsule="${rows.indexOf(r)}"><span class="capsule-name"><img src="${providerLogo(r)}" alt="">${escapeHTML(label)}</span><span class="capsule-score">${score(r)} <small>· ${cost(r)}</small></span><span class="capsule-comparison">${comparison}</span></button>`}).join('')}</div>`;
+ $('#chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="模型${costLabel}与${metric}斩杀线，图标位于实际坐标，悬停或聚焦可查看详情"><path class="dominated-area" d="${shade}"/>${grid}${xticks}<path class="frontier" d="${stairs}"/><path class="frontier-extension" d="M ${x(last.cost)} ${y(last.score)} H ${w-right}"/>${labels}<text class="axis-text" x="${w-right}" y="${h-15}" text-anchor="end">${costAxis}${logarithmic?'（对数坐标）':''}</text></svg>`;
+ $('#frontier-capsules').innerHTML=`<div class="capsule-title"><strong>斩杀线</strong><span>${front.length} 个模型 · 按${costLabel}从低到高</span></div><div class="capsule-list">${front.map((r,i)=>{const previous=front[i-1],label=modelDisplayName(r.model).replace(/\s+\([A-Za-z]+ \d{4}\)$/,'');const comparison=previous?(previous.cost>0?`${costLabel} ×${(r.cost/previous.cost).toFixed(1)} · `:'')+`${metric} +${(r.score-previous.score).toFixed(aihot?1:2)} ${isScience?'个百分点':'分'}`:`最低${costLabel}`;return `<button type="button" class="frontier-capsule" data-capsule="${rows.indexOf(r)}"><span class="capsule-name"><img src="${providerLogo(r)}" alt="">${escapeHTML(label)}</span><span class="capsule-score">${score(r)} <small>· ${cost(r)}</small></span><span class="capsule-comparison">${comparison}</span></button>`}).join('')}</div>`;
  const chart=$('#chart'), tooltip=$('#chart-tooltip');
  function show(target){
    const r=rows[Number(target.dataset.point)],onFront=front.some(f=>f.cost===r.cost&&f.score===r.score);

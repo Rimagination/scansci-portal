@@ -143,9 +143,15 @@ def artificial_analysis(key):
             if value is None:
                 continue
             value = numeric(value)
-            rows.append({'model': name, 'provider': creator.get('name', ''),
-                         'agent': 'Artificial Analysis', 'score': round(value, 2), 'scoreRaw': value,
-                         'source': 'https://artificialanalysis.ai/models/' + slug})
+            row = {'model': name, 'provider': creator.get('name', ''),
+                   'agent': 'Artificial Analysis', 'score': round(value, 2), 'scoreRaw': value,
+                   'source': 'https://artificialanalysis.ai/models/' + slug}
+            index_cost = item.get('artificial_analysis_intelligence_index_cost')
+            per_task = index_cost.get('cost_per_task') if isinstance(index_cost, dict) else None
+            cost = per_task.get('total_cost') if isinstance(per_task, dict) else None
+            if type(cost) in (int, float) and math.isfinite(cost) and cost >= 0:
+                row['cost'] = cost
+            rows.append(row)
         page += 1
     if len(rows) < 5:
         raise ValueError('Incomplete Artificial Analysis API results')

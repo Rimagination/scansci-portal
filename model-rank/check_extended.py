@@ -19,6 +19,8 @@ frontier_data = {'schema_version': 'fcs2-release-formal-results/v1-public', 'tas
 api_data = {'pagination': {'page': 1, 'total_pages': 1, 'has_more': False}, 'intelligence_index_version': 4.1,
             'data': [{'id': f'm{i}', 'name': f'Model {i}', 'slug': f'model-{i}', 'evaluations': {'artificial_analysis_intelligence_index': i},
                       'model_creator': {'name': 'Provider'}} for i in range(5)]}
+for item, per_task in zip(api_data['data'], [None, {'total_cost': -1}, {'total_cost': True}, {'total_cost': 0}, {'total_cost': 0.1234}]):
+    item['artificial_analysis_intelligence_index_cost'] = {'total_cost': 100, 'cost_per_task': per_task}
 
 
 def fake_fetch(url, headers=None):
@@ -56,4 +58,5 @@ except ValueError:
     pass
 aa = update.artificial_analysis('example')['aa-index']
 assert aa['rows'][0]['model'] == 'Model 4' and aa['rows'][0]['score'] == 4
+assert [row.get('cost') for row in aa['rows']] == [0.1234, 0, None, None, None]
 print('Extended source checks passed')

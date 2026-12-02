@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const code = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
 const start = code.indexOf('function placeChartLabels(points, bounds){');
-const end = code.indexOf('function drawChart(){', start);
+const end = code.indexOf('function drawChart(', start);
 assert.ok(start >= 0 && end > start);
 const layout = vm.runInNewContext(code.slice(start, end) + '\nplaceChartLabels');
 const points = Array.from({length: 80}, (_, i) => ({index:i, x:110, y:200, label:`Model ${i}`}));

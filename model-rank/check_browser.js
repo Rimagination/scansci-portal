@@ -8,6 +8,30 @@ async page => {
   await page.goto('http://127.0.0.1:8765/model-rank/', { waitUntil: 'load' });
   check(await page.locator('[data-benchmark]').first().getAttribute('data-benchmark') === 'aa-index', 'Artificial Analysis is not the first benchmark');
   check(await page.locator('[data-benchmark="aa-index"]').getAttribute('aria-pressed') === 'true', 'Artificial Analysis is not selected on load');
+  if (await page.evaluate(() => Boolean(window.EXTENDED_DATA?.groups?.['aa-index']))) {
+    check(await page.locator('[data-view="frontier"]').isVisible(), 'Artificial Analysis frontier tab is missing');
+    await page.evaluate(() => {
+      const board = window.EXTENDED_DATA.groups['aa-index'];
+      board.rows = board.rows.slice(0, 4).map(({ cost, ...row }) => row);
+    });
+    await page.locator('[data-view="frontier"]').click();
+    check(await page.getByText('当前快照暂无每题成本', { exact: false }).isVisible(), 'Older snapshots are missing the cost explanation');
+    check(await page.getByRole('link', { name: 'Artificial Analysis 官方成本图 ↗' }).isVisible(), 'Official cost chart link is missing');
+    await page.evaluate(() => {
+      const rows = window.EXTENDED_DATA.groups['aa-index'].rows;
+      Object.assign(rows[0], { score: 60, cost: 0.24 });
+      Object.assign(rows[1], { score: 55, cost: 0.32 });
+      Object.assign(rows[2], { score: 45, cost: 0 });
+    });
+    await page.locator('[data-view="frontier"]').click();
+    check(await page.locator('#chart .chart-model').count() === 3, 'Artificial Analysis excluded a valid cost or plotted a missing cost');
+    check(await page.locator('#chart .is-dominated').count() === 1, 'Artificial Analysis frontier is incorrect');
+    check(await page.locator('#frontier-capsules [data-capsule]').count() === 2, 'Artificial Analysis frontier labels are missing');
+    check((await page.locator('#chart').textContent()).includes('每题加权成本 / 美元'), 'Artificial Analysis cost unit is missing');
+    check(await page.getByText('1 个配置缺少成本', { exact: false }).isVisible(), 'Artificial Analysis missing-cost count is incorrect');
+    await page.reload({ waitUntil: 'load' });
+    await page.locator('[data-benchmark="aa-index"]').waitFor();
+  }
   const categories = await page.locator('[data-category]').evaluateAll(nodes => nodes.map(node => node.dataset.category));
   let families = 0, variants = 0;
   for (const category of categories) {

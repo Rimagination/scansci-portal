@@ -1,5 +1,5 @@
 window.RECENT_DATA = {
-  "capturedAt": "2026-12-01T08:57:36+00:00",
+  "capturedAt": "2026-12-02T14:35:39+00:00",
   "groups": {
     "swescience": {
       "source": "https://swescience.github.io/",
@@ -456,7 +456,7 @@ window.RECENT_DATA = {
     },
     "english-writing": {
       "source": "https://aiwritingbenchmark.com/leaderboard/",
-      "updatedAt": "2026-11-30T22:18:58.808328Z",
+      "updatedAt": "2026-11-30T22:32:38.346794Z",
       "dateLabel": "原榜更新",
       "rows": [
         {
@@ -1094,8 +1094,8 @@ window.RECENT_DATA = {
           "model": "Nemotron 3 Ultra",
           "agent": "英文写作 · high",
           "provider": "NVIDIA",
-          "score": 42.3,
-          "scoreRaw": 42.3,
+          "score": 42.4,
+          "scoreRaw": 42.4,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1247,8 +1247,8 @@ window.RECENT_DATA = {
           "model": "Nemotron 3.5 Lightning",
           "agent": "英文写作 · high",
           "provider": "NVIDIA",
-          "score": 31.0,
-          "scoreRaw": 31.0,
+          "score": 30.9,
+          "scoreRaw": 30.9,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {

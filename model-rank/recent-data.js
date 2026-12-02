@@ -1,5 +1,5 @@
 window.RECENT_DATA = {
-  "capturedAt": "2026-12-02T14:35:39+00:00",
+  "capturedAt": "2026-12-02T15:36:49+00:00",
   "groups": {
     "swescience": {
       "source": "https://swescience.github.io/",

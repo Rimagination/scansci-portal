@@ -1,5 +1,5 @@
 window.RECENT_DATA = {
-  "capturedAt": "2026-12-02T15:36:49+00:00",
+  "capturedAt": "2026-12-03T20:10:10+00:00",
   "groups": {
     "swescience": {
       "source": "https://swescience.github.io/",
@@ -456,7 +456,7 @@ window.RECENT_DATA = {
     },
     "english-writing": {
       "source": "https://aiwritingbenchmark.com/leaderboard/",
-      "updatedAt": "2026-11-30T22:32:38.346794Z",
+      "updatedAt": "2026-12-03T13:02:23.064706Z",
       "dateLabel": "原榜更新",
       "rows": [
         {
@@ -698,8 +698,8 @@ window.RECENT_DATA = {
           "model": "Muse Spark 1.2",
           "agent": "英文写作 · high",
           "provider": "Meta",
-          "score": 74.6,
-          "scoreRaw": 74.6,
+          "score": 74.7,
+          "scoreRaw": 74.7,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -761,8 +761,8 @@ window.RECENT_DATA = {
           "model": "Muse Ember",
           "agent": "英文写作 · high",
           "provider": "Meta",
-          "score": 71.7,
-          "scoreRaw": 71.7,
+          "score": 71.6,
+          "scoreRaw": 71.6,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1037,7 +1037,7 @@ window.RECENT_DATA = {
         },
         {
           "rank": 65,
-          "model": "Gemma 4 31B QAT-Q4_0",
+          "model": "Gemma 4 26B A4B Q6_K",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
           "score": 47.4,
@@ -1045,12 +1045,12 @@ window.RECENT_DATA = {
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 66,
-          "model": "Gemma 4 26B A4B Q6_K",
+          "rank": 65,
+          "model": "Gemma 4 31B QAT-Q4_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
-          "score": 47.3,
-          "scoreRaw": 47.3,
+          "score": 47.4,
+          "scoreRaw": 47.4,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1085,8 +1085,8 @@ window.RECENT_DATA = {
           "model": "Qwen3.6 35B A3B Q8_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Alibaba",
-          "score": 43.4,
-          "scoreRaw": 43.4,
+          "score": 43.3,
+          "scoreRaw": 43.3,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1094,8 +1094,8 @@ window.RECENT_DATA = {
           "model": "Nemotron 3 Ultra",
           "agent": "英文写作 · high",
           "provider": "NVIDIA",
-          "score": 42.4,
-          "scoreRaw": 42.4,
+          "score": 42.3,
+          "scoreRaw": 42.3,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1130,8 +1130,8 @@ window.RECENT_DATA = {
           "model": "Qwen3.6 35B A3B Q4_K_M",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Alibaba",
-          "score": 38.6,
-          "scoreRaw": 38.6,
+          "score": 38.7,
+          "scoreRaw": 38.7,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1202,8 +1202,8 @@ window.RECENT_DATA = {
           "model": "Laguna S 2.1 UD Q4_K_M",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Poolside",
-          "score": 35.4,
-          "scoreRaw": 35.4,
+          "score": 35.5,
+          "scoreRaw": 35.5,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1211,12 +1211,12 @@ window.RECENT_DATA = {
           "model": "Gemma 4 26B A4B QAT-Q4_0",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Google",
-          "score": 34.8,
-          "scoreRaw": 34.8,
+          "score": 34.9,
+          "scoreRaw": 34.9,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 84,
+          "rank": 85,
           "model": "Gemma 4 26B A4B QAT-Q4_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
@@ -1247,8 +1247,8 @@ window.RECENT_DATA = {
           "model": "Nemotron 3.5 Lightning",
           "agent": "英文写作 · high",
           "provider": "NVIDIA",
-          "score": 30.9,
-          "scoreRaw": 30.9,
+          "score": 30.1,
+          "scoreRaw": 30.1,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1364,8 +1364,8 @@ window.RECENT_DATA = {
           "model": "Flint V1.0",
           "agent": "英文写作 · high",
           "provider": "Recursive",
-          "score": 20.8,
-          "scoreRaw": 20.8,
+          "score": 20.7,
+          "scoreRaw": 20.7,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1409,8 +1409,8 @@ window.RECENT_DATA = {
           "model": "Qwen3.6 35B A3B Q4_K_M",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Alibaba",
-          "score": 17.0,
-          "scoreRaw": 17.0,
+          "score": 16.9,
+          "scoreRaw": 16.9,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1418,8 +1418,8 @@ window.RECENT_DATA = {
           "model": "Nemotron 3 Nano Omni 30B A3B Q8_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "NVIDIA",
-          "score": 16.8,
-          "scoreRaw": 16.8,
+          "score": 16.7,
+          "scoreRaw": 16.7,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1478,20 +1478,20 @@ window.RECENT_DATA = {
         },
         {
           "rank": 114,
-          "model": "Gemma 4 E4B Q8_0",
-          "agent": "英文写作 · on* · 本地运行",
+          "model": "Gemma 4 E4B Q4_K_M",
+          "agent": "英文写作 · disabled · 本地运行",
           "provider": "Google",
           "score": 12.2,
           "scoreRaw": 12.2,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 115,
-          "model": "Gemma 4 E4B Q4_K_M",
-          "agent": "英文写作 · disabled · 本地运行",
+          "rank": 114,
+          "model": "Gemma 4 E4B Q8_0",
+          "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
-          "score": 12.1,
-          "scoreRaw": 12.1,
+          "score": 12.2,
+          "scoreRaw": 12.2,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1526,22 +1526,22 @@ window.RECENT_DATA = {
           "model": "Gemma 4 E2B Q8_0",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Google",
-          "score": 9.8,
-          "scoreRaw": 9.8,
-          "source": "https://aiwritingbenchmark.com/leaderboard/"
-        },
-        {
-          "rank": 120,
-          "model": "Gemma 4 E2B Q4_K_M",
-          "agent": "英文写作 · on* · 本地运行",
-          "provider": "Google",
-          "score": 9.6,
-          "scoreRaw": 9.6,
+          "score": 9.9,
+          "scoreRaw": 9.9,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
           "rank": 120,
           "model": "Gemma 4 E4B Q4_K_M",
+          "agent": "英文写作 · on* · 本地运行",
+          "provider": "Google",
+          "score": 9.7,
+          "scoreRaw": 9.7,
+          "source": "https://aiwritingbenchmark.com/leaderboard/"
+        },
+        {
+          "rank": 121,
+          "model": "Gemma 4 E2B Q4_K_M",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
           "score": 9.6,
@@ -1657,70 +1657,77 @@ window.RECENT_DATA = {
     },
     "terminal-science": {
       "source": "https://www.vals.ai/benchmarks/terminal-bench-science",
-      "updatedAt": "2026-11-19",
+      "updatedAt": "2026-12-02",
       "dateLabel": "原榜更新",
       "rows": [
         {
           "model": "GPT-6.2 Astra",
           "agent": "Mini-SWE-agent",
-          "score": 71.43,
-          "scoreRaw": 71.43,
+          "score": 81.43,
+          "scoreRaw": 81.43,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "Gemini 4 Neon",
           "agent": "Mini-SWE-agent",
-          "score": 62.86,
-          "scoreRaw": 62.86,
+          "score": 68.57,
+          "scoreRaw": 68.57,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "GPT-6 Astra",
           "agent": "Mini-SWE-agent",
-          "score": 62.86,
-          "scoreRaw": 62.86,
+          "score": 68.57,
+          "scoreRaw": 68.57,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "GPT-6.2 Sol",
           "agent": "Mini-SWE-agent",
-          "score": 58.57,
-          "scoreRaw": 58.57,
+          "score": 67.14,
+          "scoreRaw": 67.14,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "Claude Fable 5.2",
           "agent": "Mini-SWE-agent",
-          "score": 55.71,
-          "scoreRaw": 55.71,
+          "score": 60.0,
+          "scoreRaw": 60.0,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "GPT-6.1 Sol",
           "agent": "Mini-SWE-agent",
-          "score": 52.86,
-          "scoreRaw": 52.86,
+          "score": 57.14,
+          "scoreRaw": 57.14,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "Claude Opus 5.5",
           "agent": "Mini-SWE-agent",
-          "score": 47.14,
-          "scoreRaw": 47.14,
+          "score": 50.0,
+          "scoreRaw": 50.0,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "Claude Sonnet 5.5",
           "agent": "Mini-SWE-agent",
-          "score": 47.14,
-          "scoreRaw": 47.14,
+          "score": 50.0,
+          "scoreRaw": 50.0,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "Gemini 4 Argon",
           "agent": "Mini-SWE-agent",
-          "score": 44.29,
-          "scoreRaw": 44.29,
+          "score": 48.57,
+          "scoreRaw": 48.57,
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
+        },
+        {
+          "model": "MiniMax-M4",
+          "agent": "Mini-SWE-agent",
+          "score": 40.0,
+          "scoreRaw": 40.0,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
@@ -1733,22 +1740,22 @@ window.RECENT_DATA = {
         {
           "model": "Wonder Full",
           "agent": "Mini-SWE-agent",
-          "score": 37.14,
-          "scoreRaw": 37.14,
+          "score": 38.57,
+          "scoreRaw": 38.57,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "Kimi K3.1 Pro",
           "agent": "Mini-SWE-agent",
-          "score": 31.43,
-          "scoreRaw": 31.43,
+          "score": 34.29,
+          "scoreRaw": 34.29,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "GPT-6 Sol",
           "agent": "Mini-SWE-agent",
-          "score": 30.0,
-          "scoreRaw": 30.0,
+          "score": 31.43,
+          "scoreRaw": 31.43,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
@@ -1759,6 +1766,13 @@ window.RECENT_DATA = {
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
+          "model": "GPT-5.6 Sol",
+          "agent": "Mini-SWE-agent",
+          "score": 24.29,
+          "scoreRaw": 24.29,
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
+        },
+        {
           "model": "Wonder",
           "agent": "Mini-SWE-agent",
           "score": 22.86,
@@ -1766,28 +1780,42 @@ window.RECENT_DATA = {
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
-          "model": "GPT-5.6 Sol",
-          "agent": "Mini-SWE-agent",
-          "score": 20.0,
-          "scoreRaw": 20.0,
-          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
-        },
-        {
           "model": "Claude Fable 5",
           "agent": "Mini-SWE-agent",
-          "score": 15.71,
-          "scoreRaw": 15.71,
+          "score": 17.14,
+          "scoreRaw": 17.14,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
           "model": "Qwen 3.8 Max",
+          "agent": "Mini-SWE-agent",
+          "score": 14.29,
+          "scoreRaw": 14.29,
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
+        },
+        {
+          "model": "Grok 4.6",
           "agent": "Mini-SWE-agent",
           "score": 12.86,
           "scoreRaw": 12.86,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
-          "model": "Grok 4.6",
+          "model": "Grok 4.7",
+          "agent": "Mini-SWE-agent",
+          "score": 11.43,
+          "scoreRaw": 11.43,
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
+        },
+        {
+          "model": "Claude Haiku 5.5",
+          "agent": "Mini-SWE-agent",
+          "score": 11.43,
+          "scoreRaw": 11.43,
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
+        },
+        {
+          "model": "GPT-5.6 Terra",
           "agent": "Mini-SWE-agent",
           "score": 11.43,
           "scoreRaw": 11.43,
@@ -1795,27 +1823,6 @@ window.RECENT_DATA = {
         },
         {
           "model": "Muse Spark 1.3 Max",
-          "agent": "Mini-SWE-agent",
-          "score": 10.0,
-          "scoreRaw": 10.0,
-          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
-        },
-        {
-          "model": "Grok 4.7",
-          "agent": "Mini-SWE-agent",
-          "score": 10.0,
-          "scoreRaw": 10.0,
-          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
-        },
-        {
-          "model": "Claude Haiku 5.5",
-          "agent": "Mini-SWE-agent",
-          "score": 10.0,
-          "scoreRaw": 10.0,
-          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
-        },
-        {
-          "model": "GPT-5.6 Terra",
           "agent": "Mini-SWE-agent",
           "score": 10.0,
           "scoreRaw": 10.0,
@@ -1837,6 +1844,20 @@ window.RECENT_DATA = {
         },
         {
           "model": "Gemini 3.5 Flash",
+          "agent": "Mini-SWE-agent",
+          "score": 5.71,
+          "scoreRaw": 5.71,
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
+        },
+        {
+          "model": "Gemini 3.6 Flash",
+          "agent": "Mini-SWE-agent",
+          "score": 5.71,
+          "scoreRaw": 5.71,
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
+        },
+        {
+          "model": "Step 5 Preview",
           "agent": "Mini-SWE-agent",
           "score": 5.71,
           "scoreRaw": 5.71,
@@ -1885,13 +1906,6 @@ window.RECENT_DATA = {
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
-          "model": "Gemini 3.6 Flash",
-          "agent": "Mini-SWE-agent",
-          "score": 4.29,
-          "scoreRaw": 4.29,
-          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
-        },
-        {
           "model": "Claude Opus 4.8",
           "agent": "Mini-SWE-agent",
           "score": 4.29,
@@ -1913,14 +1927,14 @@ window.RECENT_DATA = {
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
-          "model": "Inkling 2 Small",
+          "model": "Gemini 3.1 Pro Preview (02/26)",
           "agent": "Mini-SWE-agent",
           "score": 2.86,
           "scoreRaw": 2.86,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
-          "model": "Step 5 Preview",
+          "model": "Inkling 2 Small",
           "agent": "Mini-SWE-agent",
           "score": 2.86,
           "scoreRaw": 2.86,
@@ -1941,14 +1955,14 @@ window.RECENT_DATA = {
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
-          "model": "Gemini 3.1 Pro Preview (02/26)",
+          "model": "Beam 1.0",
           "agent": "Mini-SWE-agent",
           "score": 1.43,
           "scoreRaw": 1.43,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {
-          "model": "Beam 1.0",
+          "model": "DeepSeek V4.1 Flash",
           "agent": "Mini-SWE-agent",
           "score": 1.43,
           "scoreRaw": 1.43,
@@ -1977,13 +1991,6 @@ window.RECENT_DATA = {
         },
         {
           "model": "GPT-5.6 Luna",
-          "agent": "Mini-SWE-agent",
-          "score": 0.0,
-          "scoreRaw": 0.0,
-          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
-        },
-        {
-          "model": "DeepSeek V4.1 Flash",
           "agent": "Mini-SWE-agent",
           "score": 0.0,
           "scoreRaw": 0.0,

@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-02T15:36:55+00:00",
+  "capturedAt": "2026-12-03T20:10:14+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -220,7 +220,7 @@ window.EXTENDED_DATA = {
     },
     "frontiercs2": {
       "source": "https://frontier-cs.org/",
-      "updatedAt": "2026-11-24T19:33:39.758819+00:00",
+      "updatedAt": "2026-12-02T21:11:51.902764+00:00",
       "dateLabel": "结果文件生成",
       "metric": "超过参考实现的任务比例 %",
       "description": "48 个计算机科学研究任务；每项通过需在所有隐藏测试中超过论文参考实现。缺运行记录或缺判定的任务仍计入分母，只统计明确通过的任务。结果反映模型与编程智能体组合。",
@@ -283,6 +283,14 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "Antigravity · Gemini 4 Neon",
+          "agent": "FrontierCS 2 · 48 项",
+          "score": 50.0,
+          "scoreRaw": 50.0,
+          "passed": 24,
+          "source": "https://frontier-cs.org/"
+        },
+        {
+          "model": "Claude Code · Happy Llama",
           "agent": "FrontierCS 2 · 48 项",
           "score": 50.0,
           "scoreRaw": 50.0,
@@ -477,7 +485,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-02T15:36:55+00:00",
+      "updatedAt": "2026-12-03T20:10:14+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -1002,7 +1010,7 @@ window.EXTENDED_DATA = {
           "score": 40.0,
           "scoreRaw": 40.0,
           "source": "https://artificialanalysis.ai/models/step-5",
-          "cost": 2.53
+          "cost": 1.48
         },
         {
           "model": "Claude Fable 5.1 (Low, Default Fallback)",
@@ -1400,6 +1408,15 @@ window.EXTENDED_DATA = {
           "cost": 0.33
         },
         {
+          "model": "Tencent Hy4 Flash",
+          "provider": "Tencent",
+          "agent": "Artificial Analysis",
+          "score": 24.0,
+          "scoreRaw": 24.0,
+          "source": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "cost": 0.0562
+        },
+        {
           "model": "Agnes 2.5 Pro Theta",
           "provider": "Sapiens AI",
           "agent": "Artificial Analysis",
@@ -1705,6 +1722,15 @@ window.EXTENDED_DATA = {
           "score": 11.0,
           "scoreRaw": 11.0,
           "source": "https://artificialanalysis.ai/models/midm-k-3-0-pro"
+        },
+        {
+          "model": "MiniCPM5-15B-A2.5B",
+          "provider": "OpenBMB",
+          "agent": "Artificial Analysis",
+          "score": 11.0,
+          "scoreRaw": 11.0,
+          "source": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+          "cost": 0
         },
         {
           "model": "Inkling (High)",

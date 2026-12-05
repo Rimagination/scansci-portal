@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-03T20:10:14+00:00",
+  "capturedAt": "2026-12-05T01:46:38+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -485,7 +485,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-03T20:10:14+00:00",
+      "updatedAt": "2026-12-05T01:46:38+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -851,6 +851,15 @@ window.EXTENDED_DATA = {
           "cost": 2.45
         },
         {
+          "model": "MiniMax-M4",
+          "provider": "MiniMax",
+          "agent": "Artificial Analysis",
+          "score": 47.0,
+          "scoreRaw": 47.0,
+          "source": "https://artificialanalysis.ai/models/minimax-m4",
+          "cost": 1.74
+        },
+        {
           "model": "Kimi K3.1 Pro",
           "provider": "Kimi",
           "agent": "Artificial Analysis",
@@ -966,6 +975,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 43.0,
           "source": "https://artificialanalysis.ai/models/qwen4-max",
           "cost": 3.27
+        },
+        {
+          "model": "GLM-5.4 (Max)",
+          "provider": "Z AI",
+          "agent": "Artificial Analysis",
+          "score": 42.0,
+          "scoreRaw": 42.0,
+          "source": "https://artificialanalysis.ai/models/glm-5-4",
+          "cost": 5.08
         },
         {
           "model": "Claude Sonnet 5.5 (High, Default Fallback)",
@@ -1397,6 +1415,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 25.0,
           "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
           "cost": 0.0918
+        },
+        {
+          "model": "Qwen4 35B A3B (Xhigh)",
+          "provider": "Alibaba",
+          "agent": "Artificial Analysis",
+          "score": 25.0,
+          "scoreRaw": 25.0,
+          "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "cost": 0.55
         },
         {
           "model": "GPT-5.6 Luna (Max)",

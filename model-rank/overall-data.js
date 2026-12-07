@@ -1,9 +1,9 @@
 window.OVERALL_DATA = {
-  "capturedAt": "2026-12-06T00:57:20+00:00",
+  "capturedAt": "2026-12-07T01:10:57+00:00",
   "groups": {
     "aihot": {
       "source": "https://aihot.news/leaderboard",
-      "updatedAt": "2026-12-06T00:06:29.814Z",
+      "updatedAt": "2026-12-07T00:06:07.392Z",
       "dateLabel": "原榜更新",
       "rows": [
         {
@@ -30,8 +30,8 @@ window.OVERALL_DATA = {
           "model": "Gemini 4 Neon",
           "agent": "AIHOT 综合",
           "provider": "Google",
-          "score": 78.1,
-          "scoreRaw": 78.1,
+          "score": 78.2,
+          "scoreRaw": 78.2,
           "releaseDate": "2026-11-18",
           "benchmarkCount": 31,
           "coveragePercent": 77,

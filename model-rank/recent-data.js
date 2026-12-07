@@ -1,5 +1,5 @@
 window.RECENT_DATA = {
-  "capturedAt": "2026-12-06T00:57:18+00:00",
+  "capturedAt": "2026-12-07T01:10:55+00:00",
   "groups": {
     "swescience": {
       "source": "https://swescience.github.io/",
@@ -456,7 +456,7 @@ window.RECENT_DATA = {
     },
     "english-writing": {
       "source": "https://aiwritingbenchmark.com/leaderboard/",
-      "updatedAt": "2026-12-05T22:53:57.122194Z",
+      "updatedAt": "2026-12-05T23:28:15.277604Z",
       "dateLabel": "原榜更新",
       "rows": [
         {
@@ -986,8 +986,8 @@ window.RECENT_DATA = {
           "model": "DeepSeek V4 Flash",
           "agent": "英文写作 · enabled",
           "provider": "DeepSeek",
-          "score": 51.1,
-          "scoreRaw": 51.1,
+          "score": 51.2,
+          "scoreRaw": 51.2,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1094,8 +1094,8 @@ window.RECENT_DATA = {
           "model": "Nemotron 3 Ultra",
           "agent": "英文写作 · high",
           "provider": "NVIDIA",
-          "score": 41.9,
-          "scoreRaw": 41.9,
+          "score": 41.8,
+          "scoreRaw": 41.8,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1117,12 +1117,12 @@ window.RECENT_DATA = {
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 73,
+          "rank": 74,
           "model": "Gemma 4 31B Q8_0",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Google",
-          "score": 39.5,
-          "scoreRaw": 39.5,
+          "score": 39.4,
+          "scoreRaw": 39.4,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
@@ -1148,12 +1148,12 @@ window.RECENT_DATA = {
           "model": "Gemma 4 12B QAT-Q4_0",
           "agent": "英文写作 · on* · 本地运行",
           "provider": "Google",
-          "score": 37.8,
-          "scoreRaw": 37.8,
+          "score": 37.9,
+          "scoreRaw": 37.9,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {
-          "rank": 77,
+          "rank": 78,
           "model": "MiniMax M3.1 Flash",
           "agent": "英文写作 · high",
           "provider": "MiniMax",
@@ -1391,8 +1391,8 @@ window.RECENT_DATA = {
           "model": "Qwen3.8 27B Q8_0",
           "agent": "英文写作 · disabled · 本地运行",
           "provider": "Alibaba",
-          "score": 17.5,
-          "scoreRaw": 17.5,
+          "score": 17.6,
+          "scoreRaw": 17.6,
           "source": "https://aiwritingbenchmark.com/leaderboard/"
         },
         {

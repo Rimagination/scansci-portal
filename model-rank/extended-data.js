@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-07T01:11:00+00:00",
+  "capturedAt": "2026-12-08T06:26:20+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -493,7 +493,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-07T01:11:00+00:00",
+      "updatedAt": "2026-12-08T06:26:20+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -859,7 +859,7 @@ window.EXTENDED_DATA = {
           "cost": 2.45
         },
         {
-          "model": "MiniMax-M4",
+          "model": "MiniMax-M4 (Max)",
           "provider": "MiniMax",
           "agent": "Artificial Analysis",
           "score": 47.0,
@@ -1093,6 +1093,15 @@ window.EXTENDED_DATA = {
           "cost": 0.14
         },
         {
+          "model": "GLM-5.4 (High)",
+          "provider": "Z AI",
+          "agent": "Artificial Analysis",
+          "score": 36.0,
+          "scoreRaw": 36.0,
+          "source": "https://artificialanalysis.ai/models/glm-5-4-high",
+          "cost": 3.3
+        },
+        {
           "model": "Grok 4.7 (High)",
           "provider": "SpaceXAI",
           "agent": "Artificial Analysis",
@@ -1170,7 +1179,8 @@ window.EXTENDED_DATA = {
           "agent": "Artificial Analysis",
           "score": 33.0,
           "scoreRaw": 33.0,
-          "source": "https://artificialanalysis.ai/models/ling-3-2-flash"
+          "source": "https://artificialanalysis.ai/models/ling-3-2-flash",
+          "cost": 0.76
         },
         {
           "model": "GPT-5.6 Terra (Max)",
@@ -1225,6 +1235,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 31.0,
           "source": "https://artificialanalysis.ai/models/grok-4-7-low",
           "cost": 2.92
+        },
+        {
+          "model": "GLM-5.4 (Low)",
+          "provider": "Z AI",
+          "agent": "Artificial Analysis",
+          "score": 31.0,
+          "scoreRaw": 31.0,
+          "source": "https://artificialanalysis.ai/models/glm-5-4-low",
+          "cost": 2.71
         },
         {
           "model": "Gemini 3.8 Flash (High)",

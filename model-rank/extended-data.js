@@ -1,9 +1,9 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-08T06:26:20+00:00",
+  "capturedAt": "2026-12-09T04:06:24+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
-      "updatedAt": "2026-11-29T09:53:23+00:00",
+      "updatedAt": "2026-11-29T09:53:24+00:00",
       "dateLabel": "源文件修改",
       "metric": "超越论文 SOTA 比例 %",
       "description": "90 个科学机器学习任务；仅包含完整赛道。超过论文基准 10% 的有效任务计为超越，达标比例包含超越的任务。模型、智能体与执行预算共同影响成绩。",
@@ -493,7 +493,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-08T06:26:20+00:00",
+      "updatedAt": "2026-12-09T04:06:24+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -1012,6 +1012,15 @@ window.EXTENDED_DATA = {
           "cost": 4.56
         },
         {
+          "model": "Muse Ember 1.1 (Max)",
+          "provider": "Meta",
+          "agent": "Artificial Analysis",
+          "score": 41.0,
+          "scoreRaw": 41.0,
+          "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
+          "cost": 0.0773
+        },
+        {
           "model": "GPT-6.2 Sol (Low)",
           "provider": "OpenAI",
           "agent": "Artificial Analysis",
@@ -1477,6 +1486,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 24.0,
           "source": "https://artificialanalysis.ai/models/tencent-hy4-flash",
           "cost": 0.0562
+        },
+        {
+          "model": "Solar Mini 4.5",
+          "provider": "Upstage",
+          "agent": "Artificial Analysis",
+          "score": 24.0,
+          "scoreRaw": 24.0,
+          "source": "https://artificialanalysis.ai/models/solar-mini-4-5",
+          "cost": 1.02
         },
         {
           "model": "Agnes 2.5 Pro Theta",

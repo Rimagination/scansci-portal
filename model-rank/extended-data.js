@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-09T04:06:24+00:00",
+  "capturedAt": "2026-12-10T08:16:46+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -493,7 +493,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-09T04:06:24+00:00",
+      "updatedAt": "2026-12-10T08:16:46+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -985,6 +985,15 @@ window.EXTENDED_DATA = {
           "cost": 3.27
         },
         {
+          "model": "MiniMax-M4 (Xhigh)",
+          "provider": "MiniMax",
+          "agent": "Artificial Analysis",
+          "score": 42.0,
+          "scoreRaw": 42.0,
+          "source": "https://artificialanalysis.ai/models/minimax-m4-xhigh",
+          "cost": 1.81
+        },
+        {
           "model": "GLM-5.4 (Max)",
           "provider": "Z AI",
           "agent": "Artificial Analysis",
@@ -1010,6 +1019,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 41.0,
           "source": "https://artificialanalysis.ai/models/muse-wonder-high",
           "cost": 4.56
+        },
+        {
+          "model": "MiniMax-M4 (Medium)",
+          "provider": "MiniMax",
+          "agent": "Artificial Analysis",
+          "score": 41.0,
+          "scoreRaw": 41.0,
+          "source": "https://artificialanalysis.ai/models/minimax-m4-medium",
+          "cost": 1.43
         },
         {
           "model": "Muse Ember 1.1 (Max)",
@@ -1046,6 +1064,24 @@ window.EXTENDED_DATA = {
           "scoreRaw": 40.0,
           "source": "https://artificialanalysis.ai/models/step-5",
           "cost": 1.48
+        },
+        {
+          "model": "MiniMax-M4 (High)",
+          "provider": "MiniMax",
+          "agent": "Artificial Analysis",
+          "score": 40.0,
+          "scoreRaw": 40.0,
+          "source": "https://artificialanalysis.ai/models/minimax-m4-high",
+          "cost": 1.57
+        },
+        {
+          "model": "MiniMax-M4 (Low)",
+          "provider": "MiniMax",
+          "agent": "Artificial Analysis",
+          "score": 40.0,
+          "scoreRaw": 40.0,
+          "source": "https://artificialanalysis.ai/models/minimax-m4-low",
+          "cost": 1.32
         },
         {
           "model": "Claude Fable 5.1 (Low, Default Fallback)",
@@ -1698,6 +1734,14 @@ window.EXTENDED_DATA = {
           "scoreRaw": 16.0,
           "source": "https://artificialanalysis.ai/models/qwen3-8-27b-low",
           "cost": 1.91
+        },
+        {
+          "model": "Nanbeige4.3-3B",
+          "provider": "Nanbeige",
+          "agent": "Artificial Analysis",
+          "score": 15.0,
+          "scoreRaw": 15.0,
+          "source": "https://artificialanalysis.ai/models/nanbeige4-3-3b"
         },
         {
           "model": "Apodex 1.1",

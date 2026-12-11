@@ -1,9 +1,9 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-10T08:16:46+00:00",
+  "capturedAt": "2026-12-11T09:42:53+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
-      "updatedAt": "2026-11-29T09:53:24+00:00",
+      "updatedAt": "2026-11-29T09:53:23+00:00",
       "dateLabel": "源文件修改",
       "metric": "超越论文 SOTA 比例 %",
       "description": "90 个科学机器学习任务；仅包含完整赛道。超过论文基准 10% 的有效任务计为超越，达标比例包含超越的任务。模型、智能体与执行预算共同影响成绩。",
@@ -493,7 +493,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-10T08:16:46+00:00",
+      "updatedAt": "2026-12-11T09:42:53+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -1560,6 +1560,15 @@ window.EXTENDED_DATA = {
           "cost": 0.1
         },
         {
+          "model": "Qwen4 35B A3B (High)",
+          "provider": "Alibaba",
+          "agent": "Artificial Analysis",
+          "score": 23.0,
+          "scoreRaw": 23.0,
+          "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-high",
+          "cost": 0.41
+        },
+        {
           "model": "Mistral Large 4 (Medium)",
           "provider": "Mistral",
           "agent": "Artificial Analysis",
@@ -1567,6 +1576,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 23.0,
           "source": "https://artificialanalysis.ai/models/mistral-large-4-medium",
           "cost": 1.41
+        },
+        {
+          "model": "Qwen4 35B A3B (Low)",
+          "provider": "Alibaba",
+          "agent": "Artificial Analysis",
+          "score": 23.0,
+          "scoreRaw": 23.0,
+          "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-low",
+          "cost": 0.39
         },
         {
           "model": "DeepSeek V4 Pro 0813 (Max)",
@@ -1776,6 +1794,15 @@ window.EXTENDED_DATA = {
           "score": 14.0,
           "scoreRaw": 14.0,
           "source": "https://artificialanalysis.ai/models/k2-horizon-32b"
+        },
+        {
+          "model": "Qwen4 35B A3B (Non-reasoning)",
+          "provider": "Alibaba",
+          "agent": "Artificial Analysis",
+          "score": 14.0,
+          "scoreRaw": 14.0,
+          "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-non-reasoning",
+          "cost": 0.65
         },
         {
           "model": "Nemotron 3.5 Super VL",

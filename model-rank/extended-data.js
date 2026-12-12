@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-11T09:42:53+00:00",
+  "capturedAt": "2026-12-12T10:06:28+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -493,7 +493,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-11T09:42:53+00:00",
+      "updatedAt": "2026-12-12T10:06:28+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -507,6 +507,33 @@ window.EXTENDED_DATA = {
           "scoreRaw": 65.0,
           "source": "https://artificialanalysis.ai/models/claude-fable-5-2",
           "cost": 26.54
+        },
+        {
+          "model": "GPT-6.3 Astra (Max)",
+          "provider": "OpenAI",
+          "agent": "Artificial Analysis",
+          "score": 64.0,
+          "scoreRaw": 64.0,
+          "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "cost": 6.13
+        },
+        {
+          "model": "GPT-6.3 Astra (Persistent)",
+          "provider": "OpenAI",
+          "agent": "Artificial Analysis",
+          "score": 63.0,
+          "scoreRaw": 63.0,
+          "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent",
+          "cost": 18.53
+        },
+        {
+          "model": "GPT-6.3 Astra (Xhigh)",
+          "provider": "OpenAI",
+          "agent": "Artificial Analysis",
+          "score": 62.0,
+          "scoreRaw": 62.0,
+          "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
+          "cost": 2.74
         },
         {
           "model": "GPT-6.2 Astra (Xhigh)",
@@ -552,6 +579,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 62.0,
           "source": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
           "cost": 9.08
+        },
+        {
+          "model": "GPT-6.3 Astra (High)",
+          "provider": "OpenAI",
+          "agent": "Artificial Analysis",
+          "score": 61.0,
+          "scoreRaw": 61.0,
+          "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-high",
+          "cost": 1.95
         },
         {
           "model": "Gemini 4 Carbon (High)",
@@ -614,7 +650,16 @@ window.EXTENDED_DATA = {
           "score": 57.0,
           "scoreRaw": 57.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-astra",
-          "cost": 6.24
+          "cost": 7.09
+        },
+        {
+          "model": "GPT-6.3 Astra (Medium)",
+          "provider": "OpenAI",
+          "agent": "Artificial Analysis",
+          "score": 57.0,
+          "scoreRaw": 57.0,
+          "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-medium",
+          "cost": 1.01
         },
         {
           "model": "GPT-6.2 Astra (Medium)",
@@ -659,7 +704,7 @@ window.EXTENDED_DATA = {
           "score": 55.0,
           "scoreRaw": 55.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-astra-xhigh",
-          "cost": 3.66
+          "cost": 3.91
         },
         {
           "model": "Gemini 4 Neon (Medium)",
@@ -686,7 +731,7 @@ window.EXTENDED_DATA = {
           "score": 55.0,
           "scoreRaw": 55.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-1-sol",
-          "cost": 1.27
+          "cost": 1.46
         },
         {
           "model": "GPT-6.2 Sol (High)",
@@ -704,7 +749,7 @@ window.EXTENDED_DATA = {
           "score": 55.0,
           "scoreRaw": 55.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-astra-high",
-          "cost": 3.24
+          "cost": 3.45
         },
         {
           "model": "Gemini 4 Carbon (Low)",
@@ -740,7 +785,7 @@ window.EXTENDED_DATA = {
           "score": 52.0,
           "scoreRaw": 52.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-xhigh",
-          "cost": 0.76
+          "cost": 0.85
         },
         {
           "model": "GPT-6.2 Sol (Medium)",
@@ -758,7 +803,7 @@ window.EXTENDED_DATA = {
           "score": 52.0,
           "scoreRaw": 52.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-astra-medium",
-          "cost": 2.73
+          "cost": 3
         },
         {
           "model": "Claude Opus 5.5 (High, Default Fallback)",
@@ -803,7 +848,7 @@ window.EXTENDED_DATA = {
           "score": 50.0,
           "scoreRaw": 50.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-high",
-          "cost": 0.59
+          "cost": 0.64
         },
         {
           "model": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
@@ -892,7 +937,7 @@ window.EXTENDED_DATA = {
           "score": 46.0,
           "scoreRaw": 46.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-medium",
-          "cost": 0.36
+          "cost": 0.38
         },
         {
           "model": "GPT-6.2 Astra (Low)",
@@ -937,7 +982,7 @@ window.EXTENDED_DATA = {
           "score": 44.0,
           "scoreRaw": 44.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-sol",
-          "cost": 2.47
+          "cost": 3.28
         },
         {
           "model": "Muse Wonder (Max)",
@@ -947,6 +992,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 44.0,
           "source": "https://artificialanalysis.ai/models/muse-wonder",
           "cost": 6.95
+        },
+        {
+          "model": "GPT-6.3 Astra (Low)",
+          "provider": "OpenAI",
+          "agent": "Artificial Analysis",
+          "score": 43.0,
+          "scoreRaw": 43.0,
+          "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
+          "cost": 0.39
         },
         {
           "model": "Claude Fable 5.1 (Medium, Default Fallback)",
@@ -964,7 +1018,7 @@ window.EXTENDED_DATA = {
           "score": 43.0,
           "scoreRaw": 43.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-astra-low",
-          "cost": 1.42
+          "cost": 1.54
         },
         {
           "model": "GPT-6.1 Terra (High)",
@@ -1117,7 +1171,7 @@ window.EXTENDED_DATA = {
           "score": 37.0,
           "scoreRaw": 37.0,
           "source": "https://artificialanalysis.ai/models/claude-haiku-5-5",
-          "cost": 0.41
+          "cost": 1.87
         },
         {
           "model": "Muse Spark 1.3 (Max)",
@@ -1135,7 +1189,7 @@ window.EXTENDED_DATA = {
           "score": 36.0,
           "scoreRaw": 36.0,
           "source": "https://artificialanalysis.ai/models/muse-ember",
-          "cost": 0.14
+          "cost": 0.18
         },
         {
           "model": "GLM-5.4 (High)",
@@ -1153,7 +1207,7 @@ window.EXTENDED_DATA = {
           "score": 35.0,
           "scoreRaw": 35.0,
           "source": "https://artificialanalysis.ai/models/grok-4-7-high",
-          "cost": 6.18
+          "cost": 9.39
         },
         {
           "model": "Claude Haiku 5.5 (Xhigh)",
@@ -1162,7 +1216,7 @@ window.EXTENDED_DATA = {
           "score": 35.0,
           "scoreRaw": 35.0,
           "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh",
-          "cost": 0.25
+          "cost": 1.09
         },
         {
           "model": "Claude Opus 5.5 (Low, Default Fallback)",
@@ -1180,7 +1234,7 @@ window.EXTENDED_DATA = {
           "score": 35.0,
           "scoreRaw": 35.0,
           "source": "https://artificialanalysis.ai/models/grok-4-7",
-          "cost": 7.77
+          "cost": 12.43
         },
         {
           "model": "Tencent Hy4",
@@ -1198,7 +1252,7 @@ window.EXTENDED_DATA = {
           "score": 35.0,
           "scoreRaw": 35.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-low",
-          "cost": 0.16
+          "cost": 0.17
         },
         {
           "model": "Muse Ember (Xhigh)",
@@ -1207,7 +1261,7 @@ window.EXTENDED_DATA = {
           "score": 34.0,
           "scoreRaw": 34.0,
           "source": "https://artificialanalysis.ai/models/muse-ember-xhigh",
-          "cost": 0.12
+          "cost": 0.15
         },
         {
           "model": "Qwen3.8 Max (0902)",
@@ -1234,7 +1288,7 @@ window.EXTENDED_DATA = {
           "score": 32.0,
           "scoreRaw": 32.0,
           "source": "https://artificialanalysis.ai/models/gpt-5-6-terra",
-          "cost": 3.73
+          "cost": 3.87
         },
         {
           "model": "GLM-5.3 (Max)",
@@ -1279,7 +1333,7 @@ window.EXTENDED_DATA = {
           "score": 31.0,
           "scoreRaw": 31.0,
           "source": "https://artificialanalysis.ai/models/grok-4-7-low",
-          "cost": 2.92
+          "cost": 3.72
         },
         {
           "model": "GLM-5.4 (Low)",
@@ -1306,7 +1360,7 @@ window.EXTENDED_DATA = {
           "score": 31.0,
           "scoreRaw": 31.0,
           "source": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
-          "cost": 4.68
+          "cost": 6.26
         },
         {
           "model": "Inkling 2 Small",
@@ -1316,6 +1370,14 @@ window.EXTENDED_DATA = {
           "scoreRaw": 31.0,
           "source": "https://artificialanalysis.ai/models/inkling-2-small",
           "cost": 1.18
+        },
+        {
+          "model": "Beam 2.0 (Pre-RL Checkpoint)",
+          "provider": "Reflection",
+          "agent": "Artificial Analysis",
+          "score": 31.0,
+          "scoreRaw": 31.0,
+          "source": "https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint"
         },
         {
           "model": "GPT-6.1 Terra (Non-reasoning)",
@@ -1333,7 +1395,7 @@ window.EXTENDED_DATA = {
           "score": 30.0,
           "scoreRaw": 30.0,
           "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-high",
-          "cost": 0.16
+          "cost": 0.66
         },
         {
           "model": "MiMo-V2.6-Pro",
@@ -1343,6 +1405,14 @@ window.EXTENDED_DATA = {
           "scoreRaw": 30.0,
           "source": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
           "cost": 0.26
+        },
+        {
+          "model": "Nex N3-Flash-Preview (max)",
+          "provider": "MOSS AI",
+          "agent": "Artificial Analysis",
+          "score": 30.0,
+          "scoreRaw": 30.0,
+          "source": "https://artificialanalysis.ai/models/nex-n3-flash-preview"
         },
         {
           "model": "Ling 3.1 Flash 1019",
@@ -1422,7 +1492,7 @@ window.EXTENDED_DATA = {
           "score": 28.0,
           "scoreRaw": 28.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-luna",
-          "cost": 0.15
+          "cost": 0.2
         },
         {
           "model": "Qwen3.8-Flash-Next",
@@ -1494,7 +1564,7 @@ window.EXTENDED_DATA = {
           "score": 25.0,
           "scoreRaw": 25.0,
           "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
-          "cost": 0.0918
+          "cost": 0.34
         },
         {
           "model": "Qwen4 35B A3B (Xhigh)",
@@ -1512,7 +1582,7 @@ window.EXTENDED_DATA = {
           "score": 24.0,
           "scoreRaw": 24.0,
           "source": "https://artificialanalysis.ai/models/gpt-5-6-luna",
-          "cost": 0.33
+          "cost": 0.34
         },
         {
           "model": "Tencent Hy4 Flash",
@@ -1557,7 +1627,7 @@ window.EXTENDED_DATA = {
           "score": 23.0,
           "scoreRaw": 23.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh",
-          "cost": 0.1
+          "cost": 0.14
         },
         {
           "model": "Qwen4 35B A3B (High)",
@@ -1627,7 +1697,7 @@ window.EXTENDED_DATA = {
           "score": 21.0,
           "scoreRaw": 21.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-luna-high",
-          "cost": 0.0729
+          "cost": 0.0845
         },
         {
           "model": "DeepSeek V4 Pro 0813 (High)",
@@ -1680,7 +1750,7 @@ window.EXTENDED_DATA = {
           "score": 19.0,
           "scoreRaw": 19.0,
           "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-low",
-          "cost": 0.0438
+          "cost": 0.12
         },
         {
           "model": "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
@@ -1706,7 +1776,7 @@ window.EXTENDED_DATA = {
           "score": 18.0,
           "scoreRaw": 18.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-luna-medium",
-          "cost": 0.0422
+          "cost": 0.0459
         },
         {
           "model": "Qwen3.8 27B (Medium)",
@@ -1908,7 +1978,7 @@ window.EXTENDED_DATA = {
           "score": 10.0,
           "scoreRaw": 10.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-luna-low",
-          "cost": 0.0051
+          "cost": 0.0056
         },
         {
           "model": "Inkling Small (High)",
@@ -1926,7 +1996,7 @@ window.EXTENDED_DATA = {
           "score": 9.0,
           "scoreRaw": 9.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-luna-non-reasoning",
-          "cost": 0.0714
+          "cost": 0.0985
         },
         {
           "model": "A.X-K2",

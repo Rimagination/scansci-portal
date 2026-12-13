@@ -30,6 +30,7 @@ const els = {
   miniProgramNoticePopover: document.getElementById("miniProgramNoticePopover"),
   onlineToolsView: document.getElementById("onlineToolsView"),
   gamesView: document.getElementById("gamesView"),
+  gameCinema: document.getElementById("gameCinema"),
   openSourceView: document.getElementById("openSourceView"),
   easymdView: document.getElementById("easymdView"),
   easymdRoot: document.getElementById("easymdRoot"),
@@ -192,6 +193,7 @@ function setPortalView(view, options = {}) {
   if (els.stats) els.stats.hidden = Boolean(title);
   if (els.miniProgramNotice) els.miniProgramNotice.hidden = Boolean(title);
   if (nextView !== "online") els.miniProgramNoticePopover?.hidePopover?.();
+  if (nextView !== "games" && els.gameCinema?.open) els.gameCinema.close();
   if (els.gamesView) els.gamesView.hidden = nextView !== "games";
   if (els.filters) els.filters.hidden = nextView !== "online" || state.viewMode === "favorites";
   if (els.openSourceView) els.openSourceView.hidden = nextView !== "open-source";
@@ -1063,7 +1065,42 @@ function onOpenToolClick(event) {
   }
 }
 
+function bindGameTrailer() {
+  const dialog = els.gameCinema;
+  const link = els.gamesView?.querySelector(".game-trailer");
+  if (!link || !dialog?.showModal) return;
+
+  const video = dialog.querySelector("video");
+  const error = dialog.querySelector("p");
+  link.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    error.hidden = true;
+    dialog.showModal();
+    // Start playback in the user's click, without preloading the MP4 on the portal.
+    video.poster = els.gamesView.querySelector(".game-feature__art img").src;
+    video.src = link.href;
+    video.play().catch(() => {
+      // If autoplay is restricted, keep the native play control available.
+      if (video.error) error.hidden = false;
+    });
+  });
+  video.addEventListener("error", () => { if (dialog.open) error.hidden = false; });
+  dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  });
+  window.addEventListener("pagehide", () => { if (dialog.open) dialog.close(); });
+}
+
 function bindEvents() {
+  bindGameTrailer();
   initCardOrdering();
   if (els.openMiniProgramNoticeBtn && els.miniProgramNoticePopover) {
     const trigger = els.openMiniProgramNoticeBtn;

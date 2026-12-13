@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://skills.scansci.com" crossorigin />
   <link rel="preconnect" href="https://acti.scansci.com" crossorigin />
   <link rel="icon" type="image/webp" sizes="192x192" href="/assets/brand/scansci-app-icon-clean.webp" />
-  <link rel="stylesheet" href="/styles.css?v=20261213-keyart" />
+  <link rel="stylesheet" href="/styles.css?v=20261213-trailer" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -271,6 +271,9 @@
               <a class="game-play" href="/games/tsinghua.html" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5q0-2 2-1l13 7.5q1.7 1 0 2L8 20.5q-2 1-2-1Z"/></svg>在线玩
               </a>
+              <a class="game-trailer" href="/games/tsinghua-trailer.mp4" aria-haspopup="dialog" aria-controls="gameCinema" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor" stroke="none"/></svg>观看宣传片
+              </a>
               <a href="/games/tsinghua.bin" download="清华园行动_川柏同学.html">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载离线版<small>10.7 MB</small>
               </a>
@@ -278,6 +281,16 @@
             <div class="game-feature__hint">手机推荐横屏　·　离线版用浏览器打开</div>
           </div>
         </article>
+        <dialog id="gameCinema" class="game-cinema" aria-labelledby="cinemaTitle">
+          <header>
+            <h2 id="cinemaTitle">清华园行动<span>迟到的老师</span></h2>
+            <button type="button" aria-label="关闭宣传片" autofocus>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+            </button>
+          </header>
+          <video controls playsinline preload="none" aria-label="清华园行动宣传片"></video>
+          <p role="status" hidden>视频暂时无法播放，<a href="/games/tsinghua-trailer.mp4" target="_blank" rel="noopener">在新窗口打开</a></p>
+        </dialog>
       </section>
 
       <section id="onlineToolsView" class="portal-view" data-portal-view="online">
@@ -402,7 +415,7 @@
   </div>
 
   <script src="/anon-prompt.js?v=20260616b"></script>
-  <script src="/app.js?v=20261213-games"></script>
+  <script src="/app.js?v=20261213-trailer"></script>
   <noscript>
     <section class="noscript-catalog" aria-label="ScanSci 轻工具目录">
       <h2>ScanSci 轻工具目录</h2>

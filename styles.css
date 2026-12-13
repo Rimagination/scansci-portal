@@ -1425,7 +1425,7 @@ html.dark #easymdRoot { --background: #16221d; --foreground: #e6eee8; --primary:
   position: relative;
   isolation: isolate;
   min-height: clamp(48px, 5cqw, 66px);
-  padding: 0 2.2cqw;
+  padding: 0 1.55cqw;
   color: #fff;
   text-decoration: none;
   white-space: nowrap;
@@ -1487,4 +1487,53 @@ html.dark #easymdRoot { --background: #16221d; --foreground: #e6eee8; --primary:
   .game-feature__actions a { font-size: 14px; padding: 0 5px; gap: .25em; }
   .game-feature__actions .game-play { font-size: 15px; }
 }
+.game-feature__actions .game-trailer svg { color: #ffda72; }
+@container (max-width: 530px) {
+  .game-feature__actions { flex-wrap: wrap; row-gap: 2px; }
+  .game-feature__actions a:not([download]) { flex: 1 0 0; }
+  .game-feature__actions a[download] { flex-basis: 100%; font-size: 14px; color: #f1f7f8; }
+  .game-feature__actions a[download]::before { content: none; }
+  .game-feature__actions a[download]:hover { color: #ffda72; }
+  .game-feature__hint { margin-top: 0; }
+}
+
+body:has(.game-cinema[open]) { overflow: hidden; }
+.game-cinema {
+  width: min(1120px, 95vw, calc((100vh - 96px) * 16 / 9));
+  width: min(1120px, 95vw, calc((100dvh - 96px) * 16 / 9));
+  max-width: none;
+  max-height: 96dvh;
+  padding: 0;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  color: #fff;
+  background: #07191c;
+  box-shadow: 0 24px 96px #0009;
+}
+.game-cinema::backdrop { background: #01080dea; }
+.game-cinema header, .game-cinema h2, .game-cinema button {
+  display: flex;
+  align-items: center;
+}
+.game-cinema header { justify-content: space-between; padding: 3px 6px 3px 18px; }
+.game-cinema h2 {
+  gap: 12px;
+  margin: 0;
+  font: 800 clamp(15px, 1.4vw, 20px)/1.2 var(--font-head);
+}
+.game-cinema h2 span { color: #ffda72; font-size: .85em; font-weight: 500; }
+.game-cinema button {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.game-cinema button:hover, .game-cinema button:focus-visible { background: #ffffff20; }
+.game-cinema video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.game-cinema p { margin: 12px; text-align: center; font-size: 14px; }
+.game-cinema a { color: #ffda72; }
 

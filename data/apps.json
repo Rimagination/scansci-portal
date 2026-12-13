@@ -1,6 +1,27 @@
 {
   "apps": [
     {
+      "id": "coverlab",
+      "name": "CoverLab",
+      "description": "浏览科学期刊封面的三维复刻与原创设计，拖动滑杆对照原刊，查看无字原画与论文来源。",
+      "summary": "对照原刊，欣赏复刻与原创封面。",
+      "cover": "./assets/covers/coverlab.webp",
+      "cover_title": "CoverLab",
+      "cover_subtitle": "科学封面画廊",
+      "url": "https://coverlab.scansci.com/",
+      "category": "科学封面画廊",
+      "status": "NEW",
+      "tags": [
+        "期刊封面",
+        "三维复刻",
+        "原创设计",
+        "3D Cover",
+        "Nature",
+        "Science",
+        "Cell"
+      ]
+    },
+    {
       "id": "model-rank",
       "name": "科研模型榜",
       "description": "汇总公开基准，比较 AI 模型在文献、写作、数据分析等场景的表现。",

@@ -1368,3 +1368,92 @@ html.dark #easymdRoot { --background: #16221d; --foreground: #e6eee8; --primary:
   .developer-about-popover { padding: 24px 16px 20px; }
   .developer-about-popover:popover-open { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
+
+/* Games live outside the sortable tool catalog. Load the still only on this tab. */
+#gamesView { container-type: inline-size; margin-top: 16px; }
+.game-feature {
+  position: relative;
+  isolation: isolate;
+  max-width: 1280px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #071e20;
+  box-shadow: var(--shadow);
+  color: #fff;
+}
+.game-feature__art {
+  position: absolute;
+  inset: 0 0 0 18%;
+  z-index: -1;
+  overflow: hidden;
+  --shade: linear-gradient(90deg, #071e20 1%, rgba(7,30,32,.94) 20%, rgba(7,30,32,.72) 32%, rgba(7,30,32,0) 55%),
+           linear-gradient(0deg, rgba(4,28,26,.26), transparent 42%);
+}
+.game-feature__art::before, .game-feature__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.game-feature__art::before {
+  /* The trailer still has cinema bars. Keep them outside the visible area. */
+  background: url("/games/garden.jpg") 53% 50% / cover no-repeat;
+  transform: scale(1.22);
+}
+.game-feature__art::after { background: var(--shade); }
+.game-feature__info { padding: clamp(36px, 5cqw, 74px); }
+.game-feature__byline, .game-feature__actions, .game-feature__actions a {
+  display: flex;
+  align-items: center;
+}
+.game-feature__byline { gap: 14px; font-size: 14px; color: #b2fa70; font-weight: 700; }
+.game-feature__byline span { color: #d0e4e2; font-weight: 500; }
+.game-feature h2 {
+  color: #fbfff7;
+  font: 900 clamp(44px, 6.2cqw, 80px)/1.12 var(--font-head);
+  transform: skew(-9deg);
+  margin: 18px 0;
+  letter-spacing: -.045em;
+}
+.game-feature p { max-width: min(36cqw, 390px); font-size: 16px; color: #e1edea; margin: 0; line-height: 1.8; }
+.game-feature__actions { flex-wrap: wrap; gap: 12px; margin: 30px 0 16px; }
+.game-feature__actions a {
+  min-height: 50px;
+  border: 1px solid #ffffff69;
+  border-radius: 10px;
+  color: #fff;
+  background: #061d20c9;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0 18px;
+  gap: 8px;
+  justify-content: center;
+}
+.game-feature__actions svg { width: 19px; height: 19px; }
+.game-feature__actions small { color: #d6e6e4; font-size: 13px; font-weight: 500; }
+.game-feature__actions .game-play { background: #b2fa70; color: #0a2922; border-color: transparent; min-width: 145px; }
+.game-feature__actions a:hover { border-color: #b2fa70; background: #17393c; }
+.game-feature__actions .game-play:hover { background: #d1ffa2; }
+.game-feature__actions a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.game-feature__hint { font-size: 13px; line-height: 1.6; max-width: 27em; color: #bed4d1; text-shadow: 0 1px 4px #071e20; }
+.portal-main:has(#gamesView:not([hidden])) .main-head { display: flex; align-items: center; }
+.portal-main:has(#gamesView:not([hidden])) .main-head-meta { display: none; }
+.portal-main:has(#gamesView:not([hidden])) .main-head-actions { order: 0; }
+@container (max-width: 830px) {
+  .game-feature__art {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 2.15;
+    --shade: linear-gradient(0deg,#071e20,transparent 29%);
+  }
+  .game-feature__info { padding: 0 clamp(20px,5cqw,32px) 26px; }
+  .game-feature h2 { margin: 10px 0 14px; font-size: clamp(35px,10cqw,52px); }
+  .game-feature p { max-width: 42em; font-size: 15px; line-height: 1.65; }
+  .game-feature__actions { margin: 20px 0 12px; gap: 10px; }
+  .game-feature__actions a { flex: 1 0 auto; padding: 0 12px; min-height: 46px; font-size: 15px; }
+  .game-feature__actions .game-play { min-width: 104px; }
+  .game-feature__byline { font-size: 13px; }
+}
+@container (max-width: 335px) {
+  .game-feature__actions a { flex-basis: 100%; }
+}

@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://skills.scansci.com" crossorigin />
   <link rel="preconnect" href="https://acti.scansci.com" crossorigin />
   <link rel="icon" type="image/webp" sizes="192x192" href="/assets/brand/scansci-app-icon-clean.webp" />
-  <link rel="stylesheet" href="/styles.css?v=20261104-compact-header-v2" />
+  <link rel="stylesheet" href="/styles.css?v=20261213-games" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -166,6 +166,9 @@
           <a class="sidebar-nav-item" href="/wild/" aria-label="最野科研人" title="最野科研人">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera sidebar-icon" aria-hidden="true" focusable="false"><path d="M14 4h-4l-2 3H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4l-2-3Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><strong>最野科研人</strong><span>影像图鉴</span>
           </a>
+          <a class="sidebar-nav-item" href="/#games" data-view="games" aria-label="娱乐游戏" title="娱乐游戏">
+            <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 6h10c2.6 0 3.6 1.9 4 4l1 6c.6 3.5-2.1 4.7-4.3 2.5L15.2 16H8.8l-2.5 2.5C4.1 20.7 1.4 19.5 2 16l1-6c.4-2.1 1.4-4 4-4Z"/><path d="M6 11h4m-2-2v4m7-1h.01M18 10h.01"/></svg><strong>娱乐游戏</strong><span>Games</span>
+          </a>
           <button class="sidebar-nav-item" type="button" data-nav-action="favorites" aria-label="收藏" title="收藏" aria-pressed="false">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bookmark sidebar-icon" aria-hidden="true" focusable="false"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg><strong>收藏</strong><span>Favorites</span>
           </button>
@@ -255,6 +258,26 @@
         </header>
         <div id="easymdRoot" class="scansci-easymd" aria-busy="true"><p class="easymd-loading" role="status">正在打开编辑器…</p></div>
         <noscript>启用 JavaScript 后可以使用编辑器。</noscript>
+      </section>
+
+      <section id="gamesView" class="portal-view" data-portal-view="games" aria-label="娱乐游戏" hidden>
+        <article class="game-feature" aria-labelledby="garden-title">
+          <div class="game-feature__art" role="img" aria-label="机械鸭和 98 号重装兵飞过清华园"></div>
+          <div class="game-feature__info">
+            <div class="game-feature__byline">单人 · 3D 校园冒险<span>@川柏同学</span></div>
+            <h2 id="garden-title">清华园行动</h2>
+            <p>从二校门出发，飞越清华学堂，去大礼堂营救川柏老师。也可以自由逛园，寻找藏在教室和树梢的纪念品。</p>
+            <div class="game-feature__actions">
+              <a class="game-play" href="/games/tsinghua.html" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5q0-2 2-1l13 7.5q1.7 1 0 2L8 20.5q-2 1-2-1Z"/></svg>在线玩
+              </a>
+              <a href="/games/tsinghua.html" download="清华园行动_川柏同学.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载离线版<small>10.7 MB</small>
+              </a>
+            </div>
+            <div class="game-feature__hint">手机推荐横屏。离线版请用浏览器打开。</div>
+          </div>
+        </article>
       </section>
 
       <section id="onlineToolsView" class="portal-view" data-portal-view="online">
@@ -379,7 +402,7 @@
   </div>
 
   <script src="/anon-prompt.js?v=20260616b"></script>
-  <script src="/app.js?v=20261114-home-webp-v1"></script>
+  <script src="/app.js?v=20261213-games"></script>
   <noscript>
     <section class="noscript-catalog" aria-label="ScanSci 轻工具目录">
       <h2>ScanSci 轻工具目录</h2>

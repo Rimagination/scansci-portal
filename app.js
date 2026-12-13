@@ -29,6 +29,7 @@ const els = {
   openMiniProgramNoticeBtn: document.getElementById("openMiniProgramNoticeBtn"),
   miniProgramNoticePopover: document.getElementById("miniProgramNoticePopover"),
   onlineToolsView: document.getElementById("onlineToolsView"),
+  gamesView: document.getElementById("gamesView"),
   openSourceView: document.getElementById("openSourceView"),
   easymdView: document.getElementById("easymdView"),
   easymdRoot: document.getElementById("easymdRoot"),
@@ -95,6 +96,7 @@ function isMiniProgramPopupOpen() {
 }
 
 function viewFromLocation() {
+  if (window.location.hash === "#games") return "games";
   if (/^\/easymd(?:\/|$)/.test(window.location.pathname) || window.location.hash === "#easymd") return "easymd";
   if (window.location.hash === "#materials") return "materials";
   return window.location.hash === "#open-source" ? "open-source" : "online";
@@ -103,7 +105,7 @@ function viewFromLocation() {
 function urlForView(view) {
   if (view === "easymd") return "/easymd/";
   const query = window.location.pathname === "/" ? window.location.search : "";
-  const hash = view === "materials" ? "#materials" : view === "open-source" ? "#open-source" : "#online-tools";
+  const hash = view === "online" ? "#online-tools" : `#${view}`;
   return `/${query}${hash}`;
 }
 
@@ -169,8 +171,9 @@ function updateNavViewState(view) {
 }
 
 function setPortalView(view, options = {}) {
-  const nextView = ["online", "materials", "open-source", "easymd"].includes(view) ? view : "online";
+  const nextView = ["online", "materials", "games", "open-source", "easymd"].includes(view) ? view : "online";
   const { updateHash = true } = options;
+  if (nextView !== "online") state.viewMode = "all";
   if (state.currentView !== nextView) state.activeFilter = "all";
   finishCardDrag(false);
   state.currentView = nextView;
@@ -181,15 +184,20 @@ function setPortalView(view, options = {}) {
     els.onlineToolsView.dataset.portalView = nextView;
     els.onlineToolsView.setAttribute("aria-label", nextView === "materials" ? "素材库" : "在线轻工具");
   }
-  if (els.catalogTitle) els.catalogTitle.hidden = nextView !== "materials";
-  if (els.stats) els.stats.hidden = nextView === "materials";
-  if (els.miniProgramNotice) els.miniProgramNotice.hidden = nextView === "materials";
-  if (nextView !== "online") els.miniProgramNoticePopover?.hidePopover();
+  const title = { materials: "素材库", games: "娱乐游戏" }[nextView];
+  if (els.catalogTitle) {
+    els.catalogTitle.hidden = !title;
+    if (title) els.catalogTitle.textContent = title;
+  }
+  if (els.stats) els.stats.hidden = Boolean(title);
+  if (els.miniProgramNotice) els.miniProgramNotice.hidden = Boolean(title);
+  if (nextView !== "online") els.miniProgramNoticePopover?.hidePopover?.();
+  if (els.gamesView) els.gamesView.hidden = nextView !== "games";
   if (els.filters) els.filters.hidden = nextView !== "online" || state.viewMode === "favorites";
   if (els.openSourceView) els.openSourceView.hidden = nextView !== "open-source";
   if (els.easymdView) els.easymdView.hidden = nextView !== "easymd";
   document.body.classList.toggle("is-easymd", nextView === "easymd");
-  document.title = nextView === "easymd" ? "EasyMD | ScanSci" : nextView === "materials" ? "素材库 | ScanSci" : "ScanSci | 学术工具门户";
+  document.title = title ? `${title} | ScanSci` : nextView === "easymd" ? "EasyMD | ScanSci" : "ScanSci | 学术工具门户";
   if (nextView === "easymd") void loadEasyMD();
   updateNavViewState(nextView);
 

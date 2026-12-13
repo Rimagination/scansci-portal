@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-12T10:06:28+00:00",
+  "capturedAt": "2026-12-13T07:57:55+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -493,7 +493,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-12T10:06:28+00:00",
+      "updatedAt": "2026-12-13T07:57:55+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -1408,7 +1408,7 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "Nex N3-Flash-Preview (max)",
-          "provider": "MOSS AI",
+          "provider": "Shanghai Innovation Institute",
           "agent": "Artificial Analysis",
           "score": 30.0,
           "scoreRaw": 30.0,

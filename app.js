@@ -1065,17 +1065,42 @@ function onOpenToolClick(event) {
   }
 }
 
+function bindTrailerPreview(link, dialog) {
+  const preview = link.querySelector("video");
+  if (!preview || !("IntersectionObserver" in window)) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  function syncPreview() {
+    if (!visible || document.hidden || dialog.open || reducedMotion.matches) {
+      preview.pause();
+      return;
+    }
+    if (!preview.hasAttribute("src")) preview.src = preview.dataset.src;
+    preview.muted = true;
+    preview.play().catch(() => {}); // The still remains clickable if autoplay is blocked.
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPreview();
+  }).observe(link);
+  reducedMotion.addEventListener?.("change", syncPreview);
+  document.addEventListener("visibilitychange", syncPreview);
+  dialog.addEventListener("close", syncPreview);
+}
+
 function bindGameTrailer() {
   const dialog = els.gameCinema;
   const link = els.gamesView?.querySelector(".game-trailer");
   if (!link || !dialog?.showModal) return;
 
+  bindTrailerPreview(link, dialog);
   const video = dialog.querySelector("video");
   const error = dialog.querySelector("p");
   link.addEventListener("click", (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     error.hidden = true;
+    link.querySelector("video")?.pause();
     dialog.showModal();
     // Start playback in the user's click, without preloading the MP4 on the portal.
     video.poster = els.gamesView.querySelector(".game-feature__art img").src;

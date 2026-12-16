@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-15T14:40:11+00:00",
+  "capturedAt": "2026-12-16T08:55:45+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -220,7 +220,7 @@ window.EXTENDED_DATA = {
     },
     "frontiercs2": {
       "source": "https://frontier-cs.org/",
-      "updatedAt": "2026-12-12T22:19:25.523032+00:00",
+      "updatedAt": "2026-12-16T05:11:58.252830+00:00",
       "dateLabel": "结果文件生成",
       "metric": "超过参考实现的任务比例 %",
       "description": "48 个计算机科学研究任务；每项通过需在所有隐藏测试中超过论文参考实现。缺运行记录或缺判定的任务仍计入分母，只统计明确通过的任务。结果反映模型与编程智能体组合。",
@@ -319,6 +319,14 @@ window.EXTENDED_DATA = {
           "score": 45.83,
           "scoreRaw": 45.833333333333336,
           "passed": 22,
+          "source": "https://frontier-cs.org/"
+        },
+        {
+          "model": "DeepSeek V4.1 Flash 1214 (DSH)",
+          "agent": "FrontierCS 2 · 48 项",
+          "score": 41.67,
+          "scoreRaw": 41.666666666666664,
+          "passed": 20,
           "source": "https://frontier-cs.org/"
         },
         {
@@ -501,7 +509,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-15T14:40:11+00:00",
+      "updatedAt": "2026-12-16T08:55:45+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -1099,6 +1107,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 41.0,
           "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
           "cost": 0.0773
+        },
+        {
+          "model": "DeepSeek V4.1 Flash 1214 (Max)",
+          "provider": "DeepSeek",
+          "agent": "Artificial Analysis",
+          "score": 41.0,
+          "scoreRaw": 41.0,
+          "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "cost": 0.86
         },
         {
           "model": "GPT-6.2 Sol (Low)",
@@ -2117,7 +2134,7 @@ window.EXTENDED_DATA = {
           "score": 4.0,
           "scoreRaw": 4.0,
           "source": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
-          "cost": 0.16
+          "cost": 0.15
         },
         {
           "model": "Gemma 4 31B (Reasoning)",

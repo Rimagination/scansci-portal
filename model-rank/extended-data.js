@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-16T08:55:45+00:00",
+  "capturedAt": "2026-12-17T00:55:36+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -509,7 +509,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-16T08:55:45+00:00",
+      "updatedAt": "2026-12-17T00:55:36+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -1065,7 +1065,7 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "GLM-5.4 (Max)",
-          "provider": "Z AI",
+          "provider": "Z.ai",
           "agent": "Artificial Analysis",
           "score": 42.0,
           "scoreRaw": 42.0,
@@ -1218,7 +1218,7 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "GLM-5.4 (High)",
-          "provider": "Z AI",
+          "provider": "Z.ai",
           "agent": "Artificial Analysis",
           "score": 36.0,
           "scoreRaw": 36.0,
@@ -1317,7 +1317,7 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "GLM-5.3 (Max)",
-          "provider": "Z AI",
+          "provider": "Z.ai",
           "agent": "Artificial Analysis",
           "score": 32.0,
           "scoreRaw": 32.0,
@@ -1362,7 +1362,7 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "GLM-5.4 (Low)",
-          "provider": "Z AI",
+          "provider": "Z.ai",
           "agent": "Artificial Analysis",
           "score": 31.0,
           "scoreRaw": 31.0,
@@ -1495,7 +1495,7 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "GLM-5.3-Flash (Max)",
-          "provider": "Z AI",
+          "provider": "Z.ai",
           "agent": "Artificial Analysis",
           "score": 28.0,
           "scoreRaw": 28.0,
@@ -1692,7 +1692,7 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "GLM-5.3 (Low)",
-          "provider": "Z AI",
+          "provider": "Z.ai",
           "agent": "Artificial Analysis",
           "score": 23.0,
           "scoreRaw": 23.0,

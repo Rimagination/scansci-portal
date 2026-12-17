@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-17T00:55:36+00:00",
+  "capturedAt": "2026-12-17T22:47:37+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -509,7 +509,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-17T00:55:36+00:00",
+      "updatedAt": "2026-12-17T22:47:37+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -1145,6 +1145,15 @@ window.EXTENDED_DATA = {
           "cost": 1.48
         },
         {
+          "model": "Mistral 5 Flash (Max)",
+          "provider": "Mistral",
+          "agent": "Artificial Analysis",
+          "score": 40.0,
+          "scoreRaw": 40.0,
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "cost": 0.83
+        },
+        {
           "model": "MiniMax-M4 (High)",
           "provider": "MiniMax",
           "agent": "Artificial Analysis",
@@ -1206,6 +1215,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 37.0,
           "source": "https://artificialanalysis.ai/models/muse-spark-1-3",
           "cost": 2.39
+        },
+        {
+          "model": "Mistral 5 Nano (Max)",
+          "provider": "Mistral",
+          "agent": "Artificial Analysis",
+          "score": 36.0,
+          "scoreRaw": 36.0,
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "cost": 0.48
         },
         {
           "model": "Muse Ember (Max)",

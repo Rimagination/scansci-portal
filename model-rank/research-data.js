@@ -1,5 +1,5 @@
 window.RESEARCH_DATA = {
-  "capturedAt": "2026-12-18T08:45:42+00:00",
+  "capturedAt": "2026-12-18T08:47:32+00:00",
   "groups": {
     "aihot-science": {
       "source": "https://aihot.news/leaderboard/category/reasoning",
@@ -6700,7 +6700,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-18T08:45:41+00:00",
+      "updatedAt": "2026-12-18T08:47:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -6957,7 +6957,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-18T08:45:41+00:00",
+      "updatedAt": "2026-12-18T08:47:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7214,7 +7214,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-18T08:45:41+00:00",
+      "updatedAt": "2026-12-18T08:47:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7471,7 +7471,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。研究级物理推理，可在离线环境中执行代码。完整集和困难子集分别排名。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-18T08:45:41+00:00",
+      "updatedAt": "2026-12-18T08:47:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7728,7 +7728,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。研究级物理推理，可在离线环境中执行代码。完整集和困难子集分别排名。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-18T08:45:41+00:00",
+      "updatedAt": "2026-12-18T08:47:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7905,7 +7905,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "深度调研系统的报告质量，按专家制定的评分细则评测信息召回、分析和表达。当前采用 GPT-5.5 评审，与历史版分开排名。",
-      "updatedAt": "2026-12-18T08:45:42+00:00",
+      "updatedAt": "2026-12-18T08:47:32+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8142,7 +8142,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "深度调研系统的报告质量，按专家制定的评分细则评测信息召回、分析和表达。历史版采用 Gemini 2.5 Pro 评审，已停止接收新提交。",
-      "updatedAt": "2026-12-18T08:45:42+00:00",
+      "updatedAt": "2026-12-18T08:47:32+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8284,7 +8284,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "上海人工智能实验室等发布。按官网总表设置对深度检索、创意生成、计算实验、湿实验和实验推理五项分数取平均，保留原表指定的单项值。",
-      "updatedAt": "2026-12-18T08:45:42+00:00",
+      "updatedAt": "2026-12-18T08:47:32+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8426,7 +8426,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "依据实验信息回答选择题，采用原榜 Experimental Reasoning 的多选项问答准确率。与预测未公开实验结果的任务不同。",
-      "updatedAt": "2026-12-18T08:45:42+00:00",
+      "updatedAt": "2026-12-18T08:47:32+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },

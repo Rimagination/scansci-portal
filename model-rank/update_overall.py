@@ -83,7 +83,13 @@ def arena():
                 with urlopen(Request(url, headers=HEADERS), timeout=60) as response:
                     blob = response.read(20_000_001)
                 if len(blob) > 20_000_000: raise ValueError('Arena snapshot unexpectedly large')
-                records = parquet.read_table(BytesIO(blob), filters=[('category', '=', 'overall')]).to_pylist()
+                # A single file is enough here. Close it before process shutdown
+                # without leaving a dataset scanner or prefetch workers alive.
+                with parquet.ParquetFile(BytesIO(blob), pre_buffer=False) as source:
+                    columns = ['category', 'model_name', 'organization', 'rating', 'rating_lower',
+                               'rating_upper', 'rank', 'vote_count', 'leaderboard_publish_date']
+                    records = [row for batch in source.iter_batches(columns=columns, use_threads=False)
+                               for row in batch.to_pylist() if row.get('category') == 'overall']
                 break
             except (OSError, ValueError):
                 pass

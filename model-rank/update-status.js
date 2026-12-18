@@ -25,9 +25,9 @@ window.UPDATE_STATUS = {
     "message": "swescience OK\npaperbench OK\nscifigure OK\nwriting OK\nscicon OK\nterminal_science OK\nspu OK"
   },
   "overall": {
-    "ok": false,
-    "attemptedAt": "2026-12-18T08:45:35+00:00",
-    "message": "terminate called without an active exception"
+    "ok": true,
+    "attemptedAt": "2026-12-18T08:46:41+00:00",
+    "message": "aihot OK 50\narena OK 430"
   },
   "literature": {
     "ok": true,

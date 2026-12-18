@@ -3,6 +3,7 @@ import json
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from contextlib import nullcontext
 from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -56,12 +57,16 @@ if parquet:
                 'rating': row['score'], 'rating_lower': row['ratingLower'], 'rating_upper': row['ratingUpper'],
                 'rank': row['rank'], 'vote_count': row['votes'], 'leaderboard_publish_date': groups['arena']['updatedAt']}
                for row in groups['arena']['rows'][:10]]
-    table = SimpleNamespace(to_pylist=lambda: records)
+    table = SimpleNamespace(to_pylist=lambda: records + [dict(records[0], category='math')])
+    def batches(columns, use_threads):
+        assert not use_threads and 'category' in columns
+        return [table]
+    reader = nullcontext(SimpleNamespace(iter_batches=batches))
     with patch.object(update_overall, 'urlopen', side_effect=lambda *a, **k: BytesIO(b'parquet')) as download, \
-         patch.object(parquet, 'read_table', side_effect=[ValueError('truncated snapshot'), table]):
+         patch.object(parquet, 'ParquetFile', side_effect=[ValueError('truncated snapshot'), reader]):
         assert len(update_overall.arena()['rows']) == 10 and download.call_count == 2
     with patch.object(update_overall, 'urlopen', side_effect=lambda *a, **k: BytesIO(b'parquet')), \
-         patch.object(parquet, 'read_table', side_effect=ValueError('truncated snapshot')), \
+         patch.object(parquet, 'ParquetFile', side_effect=ValueError('truncated snapshot')), \
          patch.object(update_overall, 'arena_page', return_value={'num_rows_total': 10, 'rows': [{'row': row} for row in records]}):
         assert len(update_overall.arena()['rows']) == 10
 

@@ -33,7 +33,7 @@
 
 运行 `python -B update_all.py research` 可单独更新 `research-data.js`。同一来源的分项通过完整性校验后一起替换。新数据缺列、条目数异常减少或来源不可用时，保留该来源的上次有效成绩并记录失败。用 `python -B check_research.py` 检查数据和失败回退。
 
-- [AIHOT 科研](https://aihot.news/leaderboard/category/reasoning) 使用科研分类评分，价格换算与综合榜一致。[Vals Science Index](https://www.vals.ai/benchmarks/science_index) 为三个科研任务基准的等权均值。
+- [AIHOT 科研](https://aihot.news/leaderboard/category/reasoning) 使用科研分类评分。优先从原站总榜页面包含的科研分榜数据读取，失败时回退到科研分类页的排名表。仅展示原站当前排名条目，价格换算与综合榜一致。[Vals Science Index](https://www.vals.ai/benchmarks/science_index) 为三个科研任务基准的等权均值。
 - [Epoch AI, Capabilities & benchmarking](https://epoch.ai/benchmarks) 提供[公开数据包](https://epoch.ai/data/benchmark_data.zip)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。GPQA Diamond、FrontierMath v2 第 1 至 3 级与第 4 级采用元数据指定的跨评分器最高分，乘 100 并按分值排序。保留原始模型标识，日期取已记录的最近评测启动时间。
 - Artificial Analysis 的 [HLE-Diamond](https://artificialanalysis.ai/evaluations/hle-diamond) 展示全卷、推理及知识成绩。[CritPt v2](https://artificialanalysis.ai/evaluations/critpt-v2) 分完整集与困难子集。两者读取公开评测页展示的配置。原综合榜继续使用 API。
 - [DeepResearch Bench II](https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard) 读取官方 Space 公布的报告总分、信息召回、分析和表达成绩。GPT-5.5 当前榜与 Gemini 2.5 历史榜独立展示。

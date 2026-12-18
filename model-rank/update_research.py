@@ -66,8 +66,72 @@ def board(url, rows, description, minimum, date=None, label='原榜更新', fixe
                 dateLabel=label if date else '数据采集', fixed=fixed)
 
 
+def aihot_published_research(page):
+    """Read AIHOT's own research board from its public multi-board snapshot."""
+    raw = after(page, 'window.__reactRouterContext.streamController.enqueue(')
+    pool = json.loads(raw)
+    if not isinstance(pool, list) or not 5 <= len(pool) <= 100000:
+        raise ValueError('Invalid AIHOT data table')
+
+    # AIHOT serializes its router data as an indexed JSON list. Only resolve
+    # fields used by the public ranking, without running any supplied code.
+    def read(index):
+        if index == -5:  # undefined
+            return None
+        if type(index) is not int or not 0 <= index < len(pool):
+            raise ValueError('Unexpected AIHOT reference')
+        value = pool[index]
+        if isinstance(value, dict):
+            return {pool[int(key[1:])]: ref for key, ref in value.items()}
+        return value
+
+    def field(parent, key):
+        return read(parent[key])
+
+    def display_price(value):
+        if value is None:
+            return None
+        if not isinstance(value, (int, float)) or not 0 <= value < 1e7:
+            raise ValueError('Invalid AIHOT price')
+        return round(value, 4 if value < 0.1 else 2)
+
+    data = field(field(read(0), 'loaderData'), 'leaderboard-boards')
+    updated = field(field(data, 'run'), 'generatedAt')
+    models = field(data, 'models')
+    boards = [read(i) for i in field(data, 'boards')]
+    science = next(b for b in boards if field(field(b, 'board'), 'key') == 'reasoning')
+    url = 'https://aihot.news/leaderboard/category/reasoning'
+    rows = []
+    for index in field(science, 'entries'):
+        item = read(index)
+        slug, rank = field(item, 'slug'), field(item, 'rank')
+        info = field(models, slug)
+        model = field(info, 'model')
+        if not re.fullmatch('[a-z0-9-]+', slug) or rank != len(rows)+1 or field(model, 'slug') != slug:
+            raise ValueError('Unexpected AIHOT ranking')
+        coverage = field(item, 'coverage')
+        count = field(item, 'sourceCount')
+        if not 0 <= coverage <= 1 or not isinstance(count, int) or count < 1:
+            raise ValueError('Invalid AIHOT coverage')
+        prices = field(info, 'price') or {}
+        cache, inp, out = [display_price(field(prices,k)) if k in prices else None
+                           for k in ('cachedCny', 'inputCny', 'outputCny')]
+        cost = None if None in (cache, inp, out) else (cache * 7 + inp * 2 + out) / 10
+        rows.append(entry(field(model,'name'), 'AIHOT 科研', field(item,'score'),
+                          f'https://aihot.news/leaderboard/{slug}?from=reasoning',
+                          rank=rank, provider=field(model,'provider'), releaseDate=field(model,'releasedAt'),
+                          benchmarkCount=count, coveragePercent=int(coverage*100 + 0.5),
+                          cachePrice=cache, inputPrice=inp, outputPrice=out, cost=cost))
+    if len(rows) < 50:
+        raise ValueError('Incomplete AIHOT research board')
+    return dict(source=url, updatedAt=updated, rows=rows)
+
+
 def aihot_science():
-    data = aihot(science=True)
+    try:
+        data = aihot_published_research(fetch('https://aihot.news/leaderboard'))
+    except (ValueError, OSError, TypeError, KeyError, IndexError, StopIteration):
+        data = aihot(science=True)
     return {'aihot-science': board(data['source'], data['rows'],
             'AIHOT 科研分类的标准化评分，含数学、物理、逻辑和科研工作流等评测。不同模型的评测覆盖率有差异，分差小于 3 分时名次可能变化。',
             40, data['updatedAt'])}

@@ -45,8 +45,8 @@ window.UPDATE_STATUS = {
     "message": "naturebench OK\nfrontiercs2 OK\naa-index OK"
   },
   "research": {
-    "ok": false,
-    "attemptedAt": "2026-12-18T08:42:19+00:00",
-    "message": "aihot-science HTTPError HTTP Error 522: Connection Timeout with Origin Server"
+    "ok": true,
+    "attemptedAt": "2026-12-18T08:44:28+00:00",
+    "message": "aihot-science 50\nvals-science 33\ngpqa 357 fm13 140 fm4 96\nhle 31 hle-reason 31 hle-knowledge 31\ncrit-hard 31 crit-full 31\ndrb 14 drb-legacy 19\nsgi 19 sgi-reasoning 19\nsle 9\nfs-research 8 fs-olympiad 8\npaperbanana 6\nspu-private 13"
   }
 };

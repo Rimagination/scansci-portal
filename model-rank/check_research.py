@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from unittest.mock import patch
 import update_research as u
 
 
@@ -28,6 +29,10 @@ for key, board in groups.items():
         assert all(0 <= r['coveragePercent'] <= 100 and '科研' in r['agent'] for r in rows)
     if key in ('fs-olympiad','fs-research','paperbanana','spu-private'):
         assert board['fixed']
+
+with patch.object(u, 'fetch', return_value='missing router data'), patch.object(u, 'aihot', return_value=groups['aihot-science']) as backup:
+    assert u.aihot_science()['aihot-science']['rows'] == groups['aihot-science']['rows']
+    backup.assert_called_once_with(science=True)
 
 maps = [{row['model']: row['scoreRaw'] for row in groups[k]['rows']} for k in ('hle','hle-reason','hle-knowledge')]
 for name, overall in maps[0].items():

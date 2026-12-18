@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.error import HTTPError
 import update_overall
 
 path = Path(__file__).parent / 'overall-data.js'
@@ -30,6 +31,13 @@ for i in range(1, 11):
 html = table + '</table><script>"generatedAt","2026-10-27T00:05:59Z"</script>'
 update_overall.fetch = lambda _: html
 fixture = update_overall.aihot()
+science_html = '<h1>科研推理大模型排行榜</h1>' + html.replace('"><strong>', '?from=reasoning"><strong>')
+timeout = HTTPError('https://aihot.news/leaderboard/category/reasoning', 522, 'timeout', {}, None)
+with patch.object(update_overall, 'fetch', side_effect=[timeout, science_html]) as request, patch.object(update_overall.time, 'sleep') as pause:
+    category = update_overall.aihot(science=True)
+    assert request.call_count == 2 and pause.call_count == 1
+    assert category['rows'][0]['source'].endswith('/model-1?from=reasoning')
+    assert category['rows'][0]['agent'] == 'AIHOT 科研'
 assert len(fixture['rows']) == 10 and fixture['rows'][0]['benchmarkCount'] == 4
 assert fixture['rows'][0]['cost'] == 1.4
 assert fixture['rows'][1]['score'] == 78 and fixture['rows'][1]['cachePrice'] is None and fixture['rows'][1]['cost'] is None

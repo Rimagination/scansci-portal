@@ -1,5 +1,5 @@
 """Fetch general leaderboards independently, retaining prior snapshots on failure."""
-import json, math, re, sys
+import json, math, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from io import BytesIO
@@ -24,7 +24,14 @@ def aihot(science=False):
     url = 'https://aihot.news/leaderboard'
     if science:
         url += '/category/reasoning'
-    html = fetch(url)
+    for attempt in range(3):
+        try:
+            html = fetch(url)
+            break
+        except OSError as exc:
+            if attempt == 2 or getattr(exc, 'code', 500) < 500:
+                raise
+            time.sleep(5 * 3 ** attempt)
     if science and '科研推理大模型排行榜' not in html:
         raise ValueError('AIHOT research category missing')
     match = re.search(r'"generatedAt"\s*,\s*"([^"\\]+)"', html.replace('\\"', '"'))

@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-17T22:47:37+00:00",
+  "capturedAt": "2026-12-18T08:40:17+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -509,7 +509,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-17T22:47:37+00:00",
+      "updatedAt": "2026-12-18T08:40:17+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.0,
@@ -1179,6 +1179,14 @@ window.EXTENDED_DATA = {
           "scoreRaw": 39.0,
           "source": "https://artificialanalysis.ai/models/claude-fable-5-1-low",
           "cost": 4.47
+        },
+        {
+          "model": "DeepSeek V4.1 Flash 1214 (High)",
+          "provider": "DeepSeek",
+          "agent": "Artificial Analysis",
+          "score": 39.0,
+          "scoreRaw": 39.0,
+          "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214-high"
         },
         {
           "model": "GPT-6.1 Terra (Medium)",

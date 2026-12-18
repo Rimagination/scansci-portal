@@ -1,5 +1,5 @@
 window.OVERALL_DATA = {
-  "capturedAt": "2026-12-18T08:33:46+00:00",
+  "capturedAt": "2026-12-18T08:40:13+00:00",
   "groups": {
     "aihot": {
       "source": "https://aihot.news/leaderboard",

@@ -21,12 +21,12 @@ window.UPDATE_STATUS = {
   },
   "recent": {
     "ok": true,
-    "attemptedAt": "2026-12-17T22:47:29+00:00",
+    "attemptedAt": "2026-12-18T08:33:31+00:00",
     "message": "swescience OK\npaperbench OK\nscifigure OK\nwriting OK\nscicon OK\nterminal_science OK\nspu OK"
   },
   "overall": {
     "ok": true,
-    "attemptedAt": "2026-12-17T22:47:32+00:00",
+    "attemptedAt": "2026-12-18T08:33:40+00:00",
     "message": "aihot OK 50\narena OK 430"
   },
   "literature": {
@@ -43,5 +43,10 @@ window.UPDATE_STATUS = {
     "ok": true,
     "attemptedAt": "2026-12-17T22:47:35+00:00",
     "message": "naturebench OK\nfrontiercs2 OK\naa-index OK"
+  },
+  "research": {
+    "ok": true,
+    "attemptedAt": "2026-12-18T08:33:27+00:00",
+    "message": "aihot-science 50\nvals-science 33\ngpqa 357 fm13 140 fm4 96\nhle 31 hle-reason 31 hle-knowledge 31\ncrit-hard 31 crit-full 31\ndrb 14 drb-legacy 19\nsgi 19 sgi-reasoning 19\nsle 9\nfs-research 8 fs-olympiad 8\npaperbanana 6\nspu-private 13"
   }
 };

@@ -29,8 +29,8 @@ def score(value):
         raise ValueError('Invalid score')
     return result
 
-def pack(source, date, label, rows):
-    if not date or len(rows) < 5:
+def pack(source, date, label, rows, minimum=5):
+    if not date or len(rows) < minimum:
         raise ValueError('Missing source date or incomplete leaderboard')
     rows.sort(key=lambda row: -row['scoreRaw'])
     return {'source': source, 'updatedAt': date, 'dateLabel': label, 'rows': rows}
@@ -56,10 +56,10 @@ def paperbench():
     return {'paperbench-science': pack(url, page.times[0], '原文发布', result)}
 
 def scifigure():
-    url = 'https://arxiv.org/html/2609.08155v1'
+    url = 'https://arxiv.org/html/2609.08155v2'
     page = table_page(url)
     result = {}
-    for key, table_id, anchor in [('scifigure-image', 'S6.T3.6', 'S6.T3'), ('scifigure-caption', 'S6.T4.6', 'S6.T4')]:
+    for key, table_id, anchor in [('scifigure-image', 'S6.T2.6', 'S6.T2'), ('scifigure-caption', 'S6.T3.6', 'S6.T3')]:
         table = next((t for t in page.tables if t['id'] == table_id), None)
         if not table: raise ValueError('SciFigure2Code table missing: ' + table_id)
         table_rows = [[c['text'] for c in row] for row in table['rows']]
@@ -71,7 +71,21 @@ def scifigure():
             if len(row) != 9: raise ValueError('Incomplete SciFigure2Code row')
             value = score(row[8])
             rows.append({'model': row[0], 'agent': 'SciFigure2Code', 'score': value, 'scoreRaw': value, 'source': url + '#' + anchor})
-        result[key] = pack(url + '#' + anchor, '2026-09-08', '论文发布', rows)
+        result[key] = pack(url + '#' + anchor, '2026-11-10', '论文 v2 发布', rows, 14)
+    source = url + '#S8.T5'
+    table = next(t for t in page.tables if t['id'] == 'S8.T5.6')
+    records = [[c['text'] for c in row] for row in table['rows']]
+    if records[1][:2] != ['Model', 'Exec.'] or records[1][-3:] != ['Tgt.', 'Isol.', 'Overall']:
+        raise ValueError('SciFigure2Code full-figure headers changed')
+    rows = []
+    for row in records[2:]:
+        valid, total = map(int, row[1].split('/'))
+        if total != 328 or not 0 <= valid <= total:
+            raise ValueError('Unexpected panel count')
+        value = score(row[-1])
+        rows.append({'model': row[0], 'agent': f'复合图 · 目标匹配 {score(row[-3])}% · 子图隔离 {score(row[-2])}%',
+                     'score': value, 'scoreRaw': value, 'executionRate': 100 * valid / total, 'source': source})
+    result['scifigure-full'] = pack(source, '2026-11-10', '论文 v2 发布', rows, 4)
     return result
 
 def writing():
@@ -167,7 +181,7 @@ def main():
         old = {}
     groups = old.get('groups', {})
     failed = []
-    for keys, load in [(('swescience',), swescience), (('paperbench-science',), paperbench), (('scifigure-image','scifigure-caption'), scifigure), (('english-writing',), writing), (('sciconbench',), scicon), (('terminal-science',), terminal_science), (('spu',), spu)]:
+    for keys, load in [(('swescience',), swescience), (('paperbench-science',), paperbench), (('scifigure-image','scifigure-caption','scifigure-full'), scifigure), (('english-writing',), writing), (('sciconbench',), scicon), (('terminal-science',), terminal_science), (('spu',), spu)]:
         try:
             groups.update(load())
             print(load.__name__, 'OK', flush=True)

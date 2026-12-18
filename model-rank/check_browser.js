@@ -33,7 +33,9 @@ async page => {
     await page.locator('[data-benchmark="aa-index"]').waitFor();
   }
   const categories = await page.locator('[data-category]').evaluateAll(nodes => nodes.map(node => node.dataset.category));
+  check(categories.length === 11, 'Expected eleven task categories');
   let families = 0, variants = 0;
+  const seen = new Set();
   for (const category of categories) {
     await page.locator(`[data-category="${category}"]`).click();
     const count = await page.locator('[data-benchmark]').count();
@@ -47,6 +49,7 @@ async page => {
         } else {
           check(await page.locator('#rows tr').count() >= 5, 'Artificial Analysis results are incomplete');
         }
+        seen.add(selected);
         continue;
       }
       const items = await page.locator('[data-variant] option').evaluateAll(nodes => nodes.map(node => node.value));
@@ -55,11 +58,18 @@ async page => {
         const rows = await page.locator('#rows tr').count();
         const contents = await page.locator('#rows').innerText();
         check(rows > 0 && !contents.includes('暂无符合条件') && !contents.includes('NaN'), `${category}/${item} has no usable results`);
+        seen.add(item);
+        check(await page.locator('.board-state').count() === 1, 'Missing status for ' + item);
+        check(await page.locator('.board-meta a[href^="https://"]').count(), 'Missing source for ' + item);
+        const expected = await page.evaluate(key => window.RESEARCH_DATA.groups[key]?.rows.length, item);
+        if (expected) check(rows === expected, 'Missing research entries for ' + item);
         variants++;
       }
     }
   }
   await page.locator('[data-category="prediction"]').click();
+  const missing = await page.evaluate(ids => Object.keys(window.RESEARCH_DATA.groups).filter(key => !ids.includes(key)), [...seen]);
+  check(!missing.length && seen.size >= 65, 'Unreachable boards: ' + missing + ' size ' + seen.size);
   const spu = await page.evaluate(() => window.RECENT_DATA.groups.spu);
   check((await page.locator('#rows tr').count()) === spu.rows.length, 'SPU rows are missing');
   for (const name of ['95% 置信区间', '已评分任务', '超随机阈值']) check(await page.getByRole('columnheader', { name, exact: true }).count(), `SPU ${name} is missing`);
@@ -76,6 +86,8 @@ async page => {
   await page.locator('[data-category="reproduction"]').click();
   for (const name of ['完整复现率', '建模', '执行', '验证']) check(await page.getByRole('columnheader', { name, exact: true }).count(), `PaperBench ${name} is missing`);
   await page.locator('[data-category="writing"]').click();
+  check(await page.locator('th').filter({hasText:'信息召回'}).isVisible(), 'Missing research report metrics');
+  await page.locator('[data-benchmark="litreview-utility"]').click();
   check((await page.locator('#rows').innerText()).includes('人类'), 'LitReview Arena human reference is missing');
   await page.locator('[data-benchmark="english-writing"]').click();
   check((await page.locator('#rows tr').count()) >= 100, 'English writing results were truncated');
@@ -94,10 +106,30 @@ async page => {
   await page.locator('[data-category="prediction"]').click();
   check((await page.locator('#rows tr').count()) === spu.rows.length, 'SPU mobile results are missing');
   await page.locator('[data-category="visualization"]').click();
+  await page.locator('[data-benchmark="figcode-python"]').click();
   await page.locator('[data-variant]').selectOption('figcode-r');
   check((await page.locator('#rows tr').count()) === 24, 'FigCode R results are missing');
+  await page.locator('[data-category="math"]').click();
+  await page.locator('[data-variant]').selectOption('fm4');
+  await page.reload();
+  await page.locator('[data-variant]').waitFor();
+  check(await page.locator('[data-variant]').inputValue() === 'fm4', 'Variant not restored');
+  await page.locator('[data-category="reasoning"]').click();
+  await page.locator('[data-benchmark="gpqa"]').click();
+  const raw = await page.evaluate(() => window.RESEARCH_DATA.groups.gpqa.rows[0].rawModel);
+  await page.locator('#search').fill(raw);
+  check(await page.locator('#rows .score').count() >= 1, 'Raw ID search failed');
+  for (const width of [320,390,768,1280]) {
+    await page.setViewportSize({width, height:820});
+    for (const category of categories) {
+      await page.locator('[data-category="'+category+'"]').click();
+      check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Page overflow: '+category+' '+width);
+      if (width<=390) check(await page.evaluate(() => document.querySelector('#rows .score').getBoundingClientRect().right<=innerWidth), 'Mobile score is off screen: '+category);
+    }
+  }
+  await page.setViewportSize({width:390,height:844});
   const dimensions = await page.evaluate(() => ({ viewport: window.innerWidth, content: document.documentElement.scrollWidth }));
   check(dimensions.content <= dimensions.viewport, `Mobile page overflows: ${JSON.stringify(dimensions)}`);
   check(errors.length === 0, `Browser errors: ${errors.join('; ')}`);
-  return { categories: categories.length, families, variants, errors, dimensions };
+  return { categories: categories.length, families, variants, unique: seen.size, errors, dimensions };
 }

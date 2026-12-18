@@ -7,11 +7,15 @@ let overallData = window.OVERALL_DATA;
 let literatureExtraData = window.LITERATURE_EXTRA_DATA;
 let visualExtraData = window.VISUAL_EXTRA_DATA;
 let extendedData = window.EXTENDED_DATA;
+let researchData = window.RESEARCH_DATA;
 const categories = [
   {id:'overall', label:'综合能力', title:'综合能力', description:'比较模型的通用能力与用户偏好。'},
+  {id:'reasoning', label:'科学推理', title:'科学推理'},
+  {id:'agents', label:'科研智能体', title:'科研智能体'},
+  {id:'math', label:'数学能力', title:'数学能力'},
   {id:'literature', label:'文献检索', title:'文献检索', description:'从海量论文中，找到真正相关的研究。', icon:'search'},
   {id:'reading', label:'论文阅读', title:'论文阅读', description:'关注模型对科学论文与证据的理解能力。', icon:'book'},
-  {id:'writing', label:'学术写作', title:'文献综合', description:'关注文献综合、引用和研究对比表的生成。', icon:'pen'},
+  {id:'writing', label:'学术写作', title:'学术写作', description:'关注文献综合、引用和研究对比表的生成。', icon:'pen'},
   {id:'analysis', label:'数据分析', title:'科研数据分析', description:'从真实科研任务出发，看看智能体在分析与编程中的表现。', icon:'chart'},
   {id:'prediction', label:'实验预测', title:'实验预测', description:'比较智能体对真实实验结果的预测能力。'},
   {id:'reproduction', label:'论文复现', title:'论文复现', description:'从论文到代码和实验，关注研究结果的复现能力。', icon:'layers'},
@@ -20,21 +24,55 @@ const categories = [
 const extra = (id,name,source,url,variant,metric,detail) => ({id,name,extra:source,url,variant,metric,detail,family:name});
 const litUrl='https://arxiv.org/html/2608.21374v2#S4.T1', rqaUrl='https://arxiv.org/html/2509.00496v2#S3.T3';
 const figUrl='https://arxiv.org/html/2610.10066v1#S4.T7', chart2Url='https://aclanthology.org/2026.acl-long.616/', tideUrl='https://arxiv.org/html/2604.22192v2#S3.T1';
+const research = (id, name, url, metric, variant=null) => extra(id,name,'research',url,variant,metric);
+const drbUrl = 'https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard';
+const drb = [
+  research('drb','DeepResearch Bench II',drbUrl,'报告综合分','GPT-5.5 评审'),
+  research('drb-legacy','DeepResearch Bench II',drbUrl,'报告综合分','Gemini 2.5 评审 · 历史')
+];
+const hleUrl='https://artificialanalysis.ai/evaluations/hle-diamond';
+const critUrl='https://artificialanalysis.ai/evaluations/critpt-v2';
+const fsUrl='https://openai.com/index/frontierscience/';
+const fmUrl='https://epoch.ai/frontiermath/tiers-1-4';
+const sgiUrl='https://internscience.github.io/SGI-Page/';
 const benchmarks = {
+ reasoning:[
+  research('aihot-science','AIHOT 科研','https://aihot.news/leaderboard/category/reasoning','AIHOT 科研评分'),
+  research('hle','HLE-Diamond',hleUrl,'准确率 %','全部题目'),
+  research('hle-reason','HLE-Diamond',hleUrl,'准确率 %','推理'),
+  research('hle-knowledge','HLE-Diamond',hleUrl,'准确率 %','知识'),
+  research('gpqa','GPQA Diamond','https://epoch.ai/benchmarks/gpqa-diamond','准确率 %'),
+  research('crit-hard','CritPt v2',critUrl+'?critpt-subset=hard','研究级物理得分 %','困难子集'),
+  research('crit-full','CritPt v2',critUrl,'研究级物理得分 %','完整集'),
+  research('fs-research','FrontierScience',fsUrl,'准确率 %','科研任务'),
+  research('fs-olympiad','FrontierScience',fsUrl,'准确率 %','竞赛题')
+ ],
+ agents:[
+  research('vals-science','Vals Science Index','https://www.vals.ai/benchmarks/science_index','综合得分 %'),
+  research('sle','Science’s Last Exam','https://sciences-last-exam.org/leaderboard','六项综合分'),
+  research('sgi','SGI-Bench',sgiUrl,'SGI-Score')
+ ],
+ math:[
+  research('fm13','FrontierMath v2',fmUrl,'准确率 %','Tier 1–3 · 基础至进阶'),
+  research('fm4','FrontierMath v2',fmUrl,'准确率 %','Tier 4 · 研究级')
+ ],
  overall:[extra('aa-index','Artificial Analysis','extended','https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index',null,'Intelligence Index','Artificial Analysis 的独立综合评测；来源及指数版本见原榜。'), {id:'aihot',name:'AIHOT 综合',metric:'AIHOT 评分',detail:'AIHOT 汇总多家第三方评测，按编程、科研、办公、知识问答和真人盲选加权；评分为标准化指标。',url:'https://aihot.news/leaderboard',overall:true}, {id:'arena',name:'Arena · 文本盲选',metric:'Arena 评分',detail:'Arena 官方文本风格控制榜，依据用户盲选计算评分；主要反映对话偏好，包含历史模型。',url:'https://arena.ai/leaderboard/chat/text',overall:true}],
- literature:[{id:'inspire',name:'INSPIRE · 2026',metric:'nDCG@10',detail:'针对开放科研问题检索相关论文；476 个计算机科学问题，成绩来自 2026-09-27 预印本表 2。',url:'https://arxiv.org/html/2609.33233v1#S4.T2'}, extra('autoresearch-deep','AutoResearchBench','literature','https://cheryou.github.io/autoresearchbench.github.io/#leaderboard','定位指定论文','准确率 %'), extra('autoresearch-wide','AutoResearchBench','literature','https://cheryou.github.io/autoresearchbench.github.io/#leaderboard','查找论文集合','IoU %'), {id:'sciconbench',name:'SciConBench · 文献综合',metric:'证据 F1',detail:'基于医学系统综述检索并综合科学结论。',url:'https://sciconbench.cs.princeton.edu/',recent:true}, {id:'literature',name:'PaperFindingBench',metric:'调整后的微平均 F1',detail:'根据描述查找相关论文；指标以百分制显示。',url:'https://allenai.org/asta/bench'}],
- reading:[extra('scidocbench','SciDocBench','literature','https://github.com/InternLM/SciDocBench#leaderboard',null,'综合分 / 100'), {id:'sciconbench',name:'SciConBench · 文献综合',metric:'证据 F1',detail:'依据医学系统综述衡量科学证据检索与综合；最新评测月的部分模型覆盖篇数不同。',url:'https://sciconbench.cs.princeton.edu/',recent:true}, {id:'reading',name:'LitQA2-FullText',metric:'问答正确率',detail:'查找并阅读科学论文全文，回答文献问题。',url:'https://allenai.org/asta/bench'}],
- writing:[extra('litreview-utility','LitReview Arena','literature',litUrl,'总体效用','专家偏好 Elo'), extra('litreview-coverage','LitReview Arena','literature',litUrl,'文献覆盖','专家偏好 Elo'), extra('litreview-support','LitReview Arena','literature',litUrl,'论据支持','专家偏好 Elo'), extra('litreview-structure','LitReview Arena','literature',litUrl,'论文结构','专家偏好 Elo'), extra('litreview-suggestions','LitReview Arena','literature',litUrl,'研究建议','专家偏好 Elo'), extra('researchqa-coverage','ResearchQA','literature',rqaUrl,'规则覆盖','覆盖率 %'), extra('researchqa-preference','ResearchQA','literature',rqaUrl,'裁判偏好','偏好 Elo'), {id:'sciconbench',name:'SciConBench · 文献综合',metric:'证据 F1',detail:'依据医学系统综述衡量科学结论综合。',url:'https://sciconbench.cs.princeton.edu/',recent:true}, {id:'english-writing',name:'英文写作参考',metric:'AI 评审分',detail:'一般英文写作质量参考，展示原榜全部已评分模型与量化配置，排名采用全部写作类别的原榜名次。',url:'https://aiwritingbenchmark.com/leaderboard/',recent:true}, {id:'writing',name:'ScholarQA-CS2',metric:'综合分',detail:'计算机科学文献综述，衡量内容和引用的覆盖与准确性。',url:'https://allenai.org/asta/bench'}, {id:'tables',name:'ArxivDIGESTables-Clean',metric:'表格评分',detail:'基于相关论文生成文献对比表，与论文发表的表格对照。',url:'https://allenai.org/asta/bench'}],
+ literature:[...drb, {id:'inspire',name:'INSPIRE · 2026',metric:'nDCG@10',detail:'针对开放科研问题检索相关论文；476 个计算机科学问题，成绩来自 2026-09-27 预印本表 2。',url:'https://arxiv.org/html/2609.33233v1#S4.T2'}, extra('autoresearch-deep','AutoResearchBench','literature','https://cheryou.github.io/autoresearchbench.github.io/#leaderboard','定位指定论文','准确率 %'), extra('autoresearch-wide','AutoResearchBench','literature','https://cheryou.github.io/autoresearchbench.github.io/#leaderboard','查找论文集合','IoU %'), {id:'sciconbench',name:'SciConBench · 文献综合',metric:'证据 F1',detail:'基于医学系统综述检索并综合科学结论。',url:'https://sciconbench.cs.princeton.edu/',recent:true}, {id:'literature',name:'PaperFindingBench',metric:'调整后的微平均 F1',detail:'根据描述查找相关论文；指标以百分制显示。',url:'https://allenai.org/asta/bench'}],
+ reading:[{id:'sciconbench',name:'SciConBench · 文献综合',metric:'证据 F1',detail:'依据医学系统综述衡量科学证据检索与综合；最新评测月的部分模型覆盖篇数不同。',url:'https://sciconbench.cs.princeton.edu/',recent:true}, extra('scidocbench','SciDocBench','literature','https://github.com/InternLM/SciDocBench#leaderboard',null,'综合分 / 100'), {id:'reading',name:'LitQA2-FullText',metric:'问答正确率',detail:'查找并阅读科学论文全文，回答文献问题。',url:'https://allenai.org/asta/bench'}],
+ writing:[...drb, extra('litreview-utility','LitReview Arena','literature',litUrl,'总体效用','专家偏好 Elo'), extra('litreview-coverage','LitReview Arena','literature',litUrl,'文献覆盖','专家偏好 Elo'), extra('litreview-support','LitReview Arena','literature',litUrl,'论据支持','专家偏好 Elo'), extra('litreview-structure','LitReview Arena','literature',litUrl,'论文结构','专家偏好 Elo'), extra('litreview-suggestions','LitReview Arena','literature',litUrl,'研究建议','专家偏好 Elo'), extra('researchqa-coverage','ResearchQA','literature',rqaUrl,'规则覆盖','覆盖率 %'), extra('researchqa-preference','ResearchQA','literature',rqaUrl,'裁判偏好','偏好 Elo'), {id:'sciconbench',name:'SciConBench · 文献综合',metric:'证据 F1',detail:'依据医学系统综述衡量科学结论综合。',url:'https://sciconbench.cs.princeton.edu/',recent:true}, {id:'english-writing',name:'英文写作参考',metric:'AI 评审分',detail:'一般英文写作质量参考，展示原榜全部已评分模型与量化配置，排名采用全部写作类别的原榜名次。',url:'https://aiwritingbenchmark.com/leaderboard/',recent:true}, {id:'writing',name:'ScholarQA-CS2',metric:'综合分',detail:'计算机科学文献综述，衡量内容和引用的覆盖与准确性。',url:'https://allenai.org/asta/bench'}, {id:'tables',name:'ArxivDIGESTables-Clean',metric:'表格评分',detail:'基于相关论文生成文献对比表，与论文发表的表格对照。',url:'https://allenai.org/asta/bench'}],
  analysis:[{id:'terminal-science',name:'Terminal-Bench Science',metric:'任务完成率',detail:'Vals AI 对 70 项多学科科研工作流的评测，涵盖数据处理与建模等任务；仅显示 Mini-SWE-agent 配置。',url:'https://www.vals.ai/benchmarks/terminal-bench-science',recent:true}, extra('naturebench','NatureBench','extended','https://frontisai.github.io/NatureBench/',null,'超越论文 SOTA 比例 %'), {id:'swescience',name:'SWE-bench Science',metric:'任务完成率',detail:'科学软件仓库级问题修复，可参考科研编程能力。',url:'https://swescience.github.io/',recent:true}, {id:'science',name:'ScienceAgentBench',metric:'正确率',detail:'102 个科研数据分析任务 · SAB Self-Debug 配置；原榜已暂停新增模型。',url:'https://hal.cs.princeton.edu/scienceagentbench'}, {id:'discovery',name:'DiscoveryBench',metric:'发现评分',detail:'评估数据驱动的科学发现与已发表研究结果的复现。',url:'https://allenai.org/asta/bench'}],
- prediction:[{id:'spu',name:'Science Prediction Universe · SPU',metric:'任务调整后 Spearman 相关系数',detail:'预测化学、材料、生物和医学中的真实湿实验结果。此表为 100 项公开任务的结果，不含 16 项私有任务；各配置实际评分的任务数量不同，组内排名仍有不确定性。原文测试中，除标注 medium 的配置外均使用 max 推理。',url:'https://www.unipat.ai/blog/SciencePredictionUniverse',recent:true}],
+ prediction:[{id:'spu',name:'Science Prediction Universe · SPU 公开任务',metric:'任务调整后 Spearman 相关系数',detail:'预测化学、材料、生物和医学中的真实湿实验结果。此表为 100 项公开任务的结果，不含 16 项私有任务；各配置实际评分的任务数量不同，组内排名仍有不确定性。原文测试中，除标注 medium 的配置外均使用 max 推理。',url:'https://www.unipat.ai/blog/SciencePredictionUniverse',recent:true},research('spu-private','SPU · 私有任务','https://arxiv.org/html/2611.15049v1#S3.T2','平均 Spearman 系数'),research('sgi-reasoning','SGI-Bench · 实验推理',sgiUrl,'准确率 %')],
  reproduction:[{id:'paperbench-science',name:'PaperBench Science',metric:'部分复现分',detail:'93 项论文复现任务；完整复现率为得分严格高于 90% 的任务比例，阶段分与部分复现分分别展示。',url:'https://pipelinelab.ai/blog/paperbench-expanded/',recent:true}, extra('frontiercs2','FrontierCS 2','extended','https://frontier-cs.org/',null,'超过参考实现的任务比例 %'), {id:'reproduction',name:'CORE-Bench Hard',metric:'任务正确率',detail:'依据论文和代码环境复现计算研究的结果。',url:'https://allenai.org/asta/bench'}],
- visualization:[...['Python','MATLAB','R','LaTeX'].map(language=>extra('figcode-'+language.toLowerCase(),'FigCodeBench','visual',figUrl,language,'MMOS', '2026 年论文固定结果；根据参考图生成可执行代码，四种语言分开评测。MMOS 为三个多模态评审的平均分。')), ...[['direct','原图复现'],['custom-raw','文本表格辅助'],['custom-figure','表格图片辅助'],['edit','图表编辑'],['longtable','长表转图']].map(([id,label])=>extra('chart2code-'+id,'Chart2Code · ACL','visual',chart2Url,label,'图像评分','ACL 2026 正式版固定结果；图像评分由模型评审，代码评分和执行率一并展示。低执行率可能影响图像评分。项目网站和其他论文版本的任务数不同。')), extra('charttide-high','ChartMimic · 2026 重测','visual',tideUrl,'高层评分','高层评分','CharTide 论文对 ChartMimic v2 Direct Mimic 的统一重测，600 张图；高层为 GPT-4o 图文一致性评分，与旧版榜单分开。'), extra('charttide-low','ChartMimic · 2026 重测','visual',tideUrl,'低层评分','低层评分','CharTide 论文对 ChartMimic v2 Direct Mimic 的统一重测，600 张图；低层为四维 F1，与旧版榜单分开。'), extra('tablebench-viz','TableBench · 可视化','visual','https://tablebench.github.io/',null,'可视化 Pass@1 %','表格数据转图的可视化子集；榜单混合产品、智能体和模型配置。886 题为整个基准规模。'), {id:'scifigure-image',name:'SciFigure2Code · 原图复现',metric:'综合分',detail:'论文图表生成可编辑绘图代码，337 个图表的图像输入结果；论文固定结果。',url:'https://arxiv.org/html/2609.08155v1#S6.T3',recent:true}, {id:'scifigure-caption',name:'SciFigure2Code · 图文复现',metric:'综合分',detail:'论文图表与文字说明共同输入，生成可编辑绘图代码；与纯图输入单独比较。',url:'https://arxiv.org/html/2609.08155v1#S6.T4',recent:true}, {id:'chart-direct',name:'ChartMimic · 原图复现',metric:'综合分',detail:'根据科学图表生成代码并复现原图，综合评价图表细节和整体效果。',url:'https://chartmimic.github.io/'}, {id:'chart-custom',name:'ChartMimic · 按要求修改',metric:'综合分',detail:'根据参考图表和修改要求生成绘图代码，评价修改后的图表效果。',url:'https://chartmimic.github.io/'}]
+ visualization:[
+  research('paperbanana','PaperBananaBench','https://arxiv.org/html/2601.23265v2#S4.T1','方法示意图综合分'),
+  ...[['full','复合图定位与复现','S8.T5','在 285 张复合图中定位并复现 328 个子图。目标匹配和子图隔离另列，不计入综合分。'],['image','原图复现','S6.T2','337 个子图，仅输入图像。'],['caption','图文复现','S6.T3','337 个子图，输入图像、图注与内容摘要。']].map(([id,variant,anchor,detail])=>({id:'scifigure-'+id,name:'SciFigure2Code',family:'SciFigure2Code',variant,metric:'综合分',detail,url:'https://arxiv.org/html/2609.08155v2#'+anchor,recent:true})),
+  ...['Python','MATLAB','R','LaTeX'].map(language=>extra('figcode-'+language.toLowerCase(),'FigCodeBench','visual',figUrl,language,'MMOS', '2026 年论文固定结果；根据参考图生成可执行代码，四种语言分开评测。MMOS 为三个多模态评审的平均分。')), ...[['direct','原图复现'],['custom-raw','文本表格辅助'],['custom-figure','表格图片辅助'],['edit','图表编辑'],['longtable','长表转图']].map(([id,label])=>extra('chart2code-'+id,'Chart2Code · ACL','visual',chart2Url,label,'图像评分','ACL 2026 正式版固定结果；图像评分由模型评审，代码评分和执行率一并展示。低执行率可能影响图像评分。项目网站和其他论文版本的任务数不同。')), extra('charttide-high','ChartMimic · 2026 重测','visual',tideUrl,'高层评分','高层评分','CharTide 论文对 ChartMimic v2 Direct Mimic 的统一重测，600 张图；高层为 GPT-4o 图文一致性评分，与旧版榜单分开。'), extra('charttide-low','ChartMimic · 2026 重测','visual',tideUrl,'低层评分','低层评分','CharTide 论文对 ChartMimic v2 Direct Mimic 的统一重测，600 张图；低层为四维 F1，与旧版榜单分开。'), extra('tablebench-viz','TableBench · 可视化','visual','https://tablebench.github.io/',null,'可视化 Pass@1 %','表格数据转图的可视化子集；榜单混合产品、智能体和模型配置。886 题为整个基准规模。'), {id:'chart-direct',name:'ChartMimic · 原图复现',metric:'综合分',detail:'根据科学图表生成代码并复现原图，综合评价图表细节和整体效果。',url:'https://chartmimic.github.io/'}, {id:'chart-custom',name:'ChartMimic · 按要求修改',metric:'综合分',detail:'根据参考图表和修改要求生成绘图代码，评价修改后的图表效果。',url:'https://chartmimic.github.io/'}]
 };
 const logos = {OpenAI:'assets/openai.png',Anthropic:'assets/anthropic.png',DeepSeek:'assets/deepseek.png',Google:'assets/google.png',Qwen:'assets/qwen.png','Moonshot AI':'assets/moonshot.webp',MiniMax:'assets/minimax.png','Z.ai':'assets/zhipu.png',NVIDIA:'assets/nvidia.png',Meta:'assets/meta.svg',xAI:'assets/xai.svg',Xiaomi:'assets/mimo.svg',StepFun:'assets/stepfun.svg'};
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const $ = s => document.querySelector(s);
 let selected = 'overall', selectedBenchmark = benchmarks.overall[0].id, currentRows = [], searchQuery = '', selectedView = 'ranking';
-function provider(row){ const text=`${row.provider||''} ${row.model}`.toLowerCase(); if(/claude|anthropic|\b(?:fable|opus)\b/.test(text))return 'Anthropic'; if(/gemini|google/.test(text))return 'Google'; if(/deepseek/.test(text))return 'DeepSeek'; if(/qwen|alibaba/.test(text))return 'Qwen'; if(/moonshot|\bkimi/.test(text))return 'Moonshot AI'; if(/minimax/.test(text))return 'MiniMax'; if(/z\.ai|\bglm/.test(text))return 'Z.ai'; if(/nvidia|nemotron/.test(text))return 'NVIDIA'; if(/openai|\bgpt-|\bo[1-9]/.test(text))return 'OpenAI'; if(/\bmeta\b|\bmuse\b/.test(text))return 'Meta'; if(/\bxai\b|\bgrok\b/.test(text))return 'xAI'; if(/xiaomi|\bmimo/.test(text))return 'Xiaomi'; if(/stepfun|\bstep\s*\d/.test(text))return 'StepFun'; return row.provider||''; }
+function provider(row){ const text=`${row.provider||''} ${row.model}`.toLowerCase(); if(/claude|anthropic|\b(?:fable|opus)\b/.test(text))return 'Anthropic'; if(/gemini|google/.test(text))return 'Google'; if(/deepseek/.test(text))return 'DeepSeek'; if(/qwen|alibaba/.test(text))return 'Qwen'; if(/moonshot|\bkimi/.test(text))return 'Moonshot AI'; if(/minimax/.test(text))return 'MiniMax'; if(/z\.ai|\bglm/.test(text))return 'Z.ai'; if(/nvidia|nemotron/.test(text))return 'NVIDIA'; if(/openai|\bgpt-|\bastra (medium|max)|\bo[1-9]/.test(text))return 'OpenAI'; if(/\bmeta\b|\bmuse\b/.test(text))return 'Meta'; if(/\bxai\b|\bgrok\b/.test(text))return 'xAI'; if(/xiaomi|\bmimo/.test(text))return 'Xiaomi'; if(/stepfun|\bstep\s*\d/.test(text))return 'StepFun'; return row.provider||''; }
 const providerLogo = row => logos[provider(row)] || 'assets/unknown-model.svg';
 function modelDisplayName(raw){
  const prefix=/^(anthropic|openai|google)\//i, knownPrefix=prefix.test(raw);
@@ -65,13 +103,29 @@ function modelBenchmarkRows(rows){
  return rows.filter(r=>r.agent==='ReAct' && typeof r.model==='string' && r.model.trim() && !['none/none','mockllm/model','未公开模型'].includes(r.model.trim().toLowerCase()));
 }
 function renderNav(){ $('#nav').innerHTML = categories.map(c=>`<button type="button" class="nav-btn ${c.id===selected?'active':''}" data-category="${c.id}" ${c.id===selected?'aria-current="page"':''}>${c.label}</button>`).join(''); }
-function extraSnapshot(type){return type==='literature'?literatureExtraData:type==='visual'?visualExtraData:extendedData;}
+const isAIHot = id => id==='aihot'||id==='aihot-science';
+const fixedIds = new Set(['inspire','paperbench-science','spu']);
+function boardStatus(b,data) {
+ if(b.id==='science'||b.id==='drb-legacy')return ['paused','暂停更新'];
+ if(data.fixed||fixedIds.has(b.id)||/^(scifigure|chart2code|figcode|charttide|researchqa|litreview)-/.test(b.id))return ['fixed','固定结果'];
+ if(b.id.startsWith('chart-')||['literature','reading','writing','discovery','reproduction','tables','autoresearch-deep','autoresearch-wide','scidocbench','swescience','tablebench-viz','sgi','sgi-reasoning'].includes(b.id))return ['sync','跟随原榜'];
+ return ['live','持续更新'];
+}
+function boardMetadata(b,data,sourceTime,failed){
+ const [state,label]=boardStatus(b,data);
+ const source=b.id==='arena'||b.id==='inspire'?b.url:data.source||b.url;
+ const epoch=['gpqa','fm13','fm4'].includes(b.id);
+ const license=epoch?'<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Epoch AI · CC BY 4.0</a>':'';
+ const info=failed?'<span class="update-error">更新失败，显示上次成功采集的结果</span>':'';
+ return `<div class="board-meta"><span class="board-state ${state}">${label}</span><span>${escapeHTML(sourceTime)}</span><a href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">${data.fixed||state==='fixed'?'查看来源':'查看原榜'} ↗</a>${license}${info}</div>`;
+}
+function extraSnapshot(type){return type==='research'?researchData: type==='literature'?literatureExtraData:type==='visual'?visualExtraData:extendedData;}
 function benchmarkToolbar(b, options, isScience, isChart, data){
  const visible=options.filter((o,i)=>!o.family||options.findIndex(item=>item.family===o.family)===i);
  const controls=visible.map(o=>{const active=o.id===b.id||!!o.family&&o.family===b.family;return `<button type="button" data-benchmark="${active?b.id:o.id}" class="${active?'active':''}" aria-pressed="${active}">${escapeHTML(o.name)}</button>`}).join('');
  const variants=b.family?options.filter(o=>o.family===b.family):[];
  const variantControl=variants.length>1?`<label class="variant-label"><span>测评项</span><select data-variant aria-label="选择 ${escapeHTML(b.name)} 测评项">${variants.map(o=>`<option value="${escapeHTML(o.id)}" ${o.id===b.id?'selected':''}>${escapeHTML(o.variant)}</option>`).join('')}</select></label>`:'';
- const note=b.id==='aihot'?'AIHOT 的第三方评测综合分，覆盖不同能力，分数不是百分比。只展示原榜列出的模型；新模型需先被原榜纳入。':b.id==='arena'?'Arena 风格控制文本榜依据真人盲选评估对话偏好；评分和票数来自官方数据集，并不直接衡量科研能力。':b.id==='inspire'?'论文结果快照：统一检索工具和预算，原始 nDCG@10（0–1）越高越好；限计算机科学。':b.id==='sciconbench'?'医学系统综述上的证据综合，F1 转为百分制。仅显示原榜最新评测月份的结果；不同模型覆盖的综述篇数可能不同。':b.id==='english-writing'?'一般英文写作综合成绩，AI 裁判评分；不能代替学术引用与研究内容的准确性评估。':b.id==='terminal-science'?'Vals AI 评测 70 个多学科研究工作流，包含数据处理、模型校准与仿真；成绩反映模型与 Mini-SWE-agent 的组合。':b.id==='spu'?'智能体在每项任务中预测实验结果排序，每次最多运行 8 小时。分数为按任务难度调整的 Spearman 相关系数；随机排序平均为 0。超随机阈值指超过该任务随机排序的 95% 分位数。':b.id==='swescience'?'测试科学软件问题修复，模型与其编程智能体配置共同决定成绩；任务与科研数据分析不同。':b.id==='paperbench-science'?'测试 93 篇科学论文的复现；部分复现分为原始公布的评估指标，不等同于完整复现率。':b.id.startsWith('scifigure-')?'论文固定结果，评估图表视觉呈现及可执行绘图代码，不代表恢复原始数据。':isScience?'102 个科研数据分析任务；使用 SAB Self-Debug 配置。原榜 2026/10/05 提示部分成本被重复计算，且受影响程度不同。':isChart?'原榜综合评估图表细节与 GPT-4o 对整体效果的评价；执行率为绘图代码成功执行的比例。':'展示底层模型明确的 ReAct 记录。提交时间、代码版本和运行参数可能不同，请查看原始记录；原始指标按 0–100 显示。';
+ const note=isAIHot(b.id)?'AIHOT 的第三方评测综合分，覆盖不同能力，分数不是百分比。只展示原榜列出的模型；新模型需先被原榜纳入。':b.id==='arena'?'Arena 风格控制文本榜依据真人盲选评估对话偏好；评分和票数来自官方数据集，并不直接衡量科研能力。':b.id==='inspire'?'论文结果快照：统一检索工具和预算，原始 nDCG@10（0–1）越高越好；限计算机科学。':b.id==='sciconbench'?'医学系统综述上的证据综合，F1 转为百分制。仅显示原榜最新评测月份的结果；不同模型覆盖的综述篇数可能不同。':b.id==='english-writing'?'一般英文写作综合成绩，AI 裁判评分；不能代替学术引用与研究内容的准确性评估。':b.id==='terminal-science'?'Vals AI 评测 70 个多学科研究工作流，包含数据处理、模型校准与仿真；成绩反映模型与 Mini-SWE-agent 的组合。':b.id==='spu'?'智能体在每项任务中预测实验结果排序，每次最多运行 8 小时。分数为按任务难度调整的 Spearman 相关系数；随机排序平均为 0。超随机阈值指超过该任务随机排序的 95% 分位数。':b.id==='swescience'?'测试科学软件问题修复，模型与其编程智能体配置共同决定成绩；任务与科研数据分析不同。':b.id==='paperbench-science'?'测试 93 篇科学论文的复现；部分复现分为原始公布的评估指标，不等同于完整复现率。':b.id.startsWith('scifigure-')?'论文固定结果，评估图表视觉呈现及可执行绘图代码，不代表恢复原始数据。':isScience?'102 个科研数据分析任务；使用 SAB Self-Debug 配置。原榜 2026/10/05 提示部分成本被重复计算，且受影响程度不同。':isChart?'原榜综合评估图表细节与 GPT-4o 对整体效果的评价；执行率为绘图代码成功执行的比例。':'展示底层模型明确的 ReAct 记录。提交时间、代码版本和运行参数可能不同，请查看原始记录；原始指标按 0–100 显示。';
  const detail=data?.description||b.detail||'查看原榜了解评测方法。', source=data?.source||b.url;
  return `<div class="benchmark-toolbar"><div class="benchmark-select" aria-label="选择基准">${controls}</div>${variantControl}<details class="benchmark-info"><summary>评测说明</summary><div class="benchmark-info-body"><strong>${escapeHTML(b.name)}</strong><p>${escapeHTML(detail)}</p>${b.extra?'':`<p>${escapeHTML(note)}</p>`}<p>不同基准的任务和指标各不相同，请在相同基准与条件下比较。</p><a href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">查看基准 ↗</a></div></details></div>`;
 }
@@ -94,38 +148,50 @@ function render(){
  const dated=isRecent||isOverall||isExtra;
  const recentDate=dated?(/^\d{4}-\d{2}(?:-\d{2})?$/.test(data.updatedAt)||data.dateLabel.includes('发布')?data.updatedAt.slice(0,10):`${submissionDate({submittedAt:data.updatedAt})}（北京时间）`):'';
  const sourceTime=isInspire?`论文发布时间 ${data.publishedAt||'未提供'}`:dated?`${data.dateLabel} ${recentDate}`:isScience?(traceDates.length===currentRows.length?`所列记录最新上传 ${submissionDate({submittedAt:traceDates[traceDates.length-1]})}（北京时间）`:'原榜记录上传时间暂不可用'):isChart?(chartUpdate?`数据文件提交 ${submissionDate({submittedAt:chartUpdate.date})}（北京时间）`:'数据文件提交时间暂不可用'):dates.length?`所列模型最新提交 ${submissionDate({submittedAt:dates[dates.length-1]})}（北京时间）`:'原榜未提供提交时间';
- const status=isExtra?(collection.failed?.includes(b.id)?' · 来源更新失败，使用已保存数据':''):isRecent?(recentData.failed?.includes(b.id)?' · 来源更新失败，使用已保存数据':''):isOverall?(overallData.failed?.includes(b.id)?' · 来源更新失败，使用已保存数据':''):(latest&&!latest.ok?' · 来源更新失败，使用已保存数据':'');
+ const failedList=isExtra?collection.failed:isRecent?recentData.failed:isOverall?overallData.failed:null;
+ const failed=failedList?.includes(b.id)||(!failedList?.length&&latest?.ok===false);
  const metric=data.metric||b.metric, hasExecution=isChart||currentRows.some(r=>Number.isFinite(r.executionRate)), hasCode=currentRows.some(r=>Number.isFinite(r.codeScore)), paper=b.id==='paperbench-science', nature=b.id==='naturebench';
- const isAA=b.id==='aa-index', aihot=b.id==='aihot', hasFrontier=isScience||aihot||isAA;
+ const isAA=b.id==='aa-index', aihot=isAIHot(b.id), hasFrontier=isScience||aihot||isAA;
  const switcher=hasFrontier?`<div class="view-switch" role="group" aria-label="选择视图"><button type="button" data-view="ranking" aria-pressed="${selectedView==='ranking'}">榜单</button><button type="button" data-view="frontier" aria-pressed="${selectedView==='frontier'}">斩杀线</button></div>`:'';
- const head=`<div class="card-head"><div><div class="card-title">模型与系统排行榜 <span class="count">${currentRows.length}</span></div><div class="card-sub">${escapeHTML(metric)} · ${escapeHTML(sourceTime)}${status}${b.id==='spu'?' · 覆盖任务不同，组内排名仍有不确定性':''}</div></div><div class="card-controls">${selectedView==='ranking'?'<input id="search" class="search" type="search" placeholder="搜索模型或配置" aria-label="搜索模型或配置">':''}${switcher}</div></div>`;
+ const head=`<div class="card-head"><div><div class="card-title">${escapeHTML(b.name)} <span class="count">${currentRows.length}</span></div>${boardMetadata(b,data,sourceTime,failed)}${b.id.startsWith('spu')?'<div class="card-sub">各配置完成的任务数不同，名次有不确定性。</div>':''}</div><div class="card-controls">${selectedView==='ranking'?'<input id="search" class="search" type="search" placeholder="搜索模型或配置" aria-label="搜索模型或配置">':''}${switcher}</div></div>`;
  if(hasFrontier && selectedView==='frontier'){
    const rows=isScience?currentRows:currentRows.filter(r=>Number.isFinite(r.cost)&&(isAA?r.cost>=0:r.cost>0));
    const missing=currentRows.length-rows.length;
-   const summary=isAA?`按 Artificial Analysis 的每题加权成本与 Intelligence Index 比较。阴影中的模型存在成本不高、评分不低的选择。${missing?` ${missing} 个配置缺少成本，未纳入图表。`:''}`:aihot?`斩杀线连接各价格下的最高综合评分，阴影中的模型存在价格不高、评分不低的选择。价格按缓存命中、输入、输出 7∶2∶1 折算；${missing} 个价格未核验的模型未纳入图表。`:'斩杀线连接各成本下的最佳结果；阴影中的模型可找到成本不高、正确率不低的选择。原榜提示部分成本被高估且影响程度不同，斩杀线仅供参考。';
+   const summary=isAA?`按 Artificial Analysis 的每题加权成本与 Intelligence Index 比较。阴影中的模型存在成本不高、评分不低的选择。${missing?` ${missing} 个配置缺少成本，未纳入图表。`:''}`:aihot?`斩杀线连接各价格下的最高评分，阴影中的模型存在价格不高、评分不低的选择。价格按缓存命中、输入、输出 7∶2∶1 折算；${missing} 个价格未核验的模型未纳入图表。`:'斩杀线连接各成本下的最佳结果；阴影中的模型可找到成本不高、正确率不低的选择。原榜提示部分成本被高估且影响程度不同，斩杀线仅供参考。';
    const footer=isAA?'数据来源：<a href="https://artificialanalysis.ai/models?cost=intelligence-vs-cost-per-task" target="_blank" rel="noopener noreferrer">Artificial Analysis 官方成本图 ↗</a>。每题成本由原榜按实际评测的 Token 用量及价格计算。':aihot?'价格和评分按 AIHOT 页面展示的数值计算，折算价为近似值；DeepSeek V4.1 Flash 1017 为非高峰价，高峰期价格翻倍。实际费用取决于用量、缓存命中率及服务商定价。':'原榜 2026/10/05 提示成本存在重复计算；请结合原始运行条件比较。';
    $('#content').innerHTML=toolbar+`<section class="card frontier-card">${head}<div class="frontier-summary">${summary}</div><div class="chart-scroll"><div class="chart-frame" id="chart"></div></div><div id="frontier-capsules" class="frontier-capsules"></div><div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div><div class="table-foot">${footer}</div></section>`;
    drawChart(rows,metric);
  }else{
-   $('#content').innerHTML=toolbar+`<section class="card">${head}<div class="table-wrap"><table><thead><tr><th>排名</th><th>模型 / 测试配置</th>${b.id==='aihot'?'<th>上线日期</th><th>评测覆盖</th>':b.id==='arena'?'<th>投票数</th>':''}<th>${escapeHTML(metric)} ↑</th>${b.id==='spu'?'<th>95% 置信区间</th><th>已评分任务</th><th>超随机阈值</th>':''}${isScience?'<th>总成本</th>':''}${hasExecution?'<th>执行率</th>':''}${hasCode?'<th>代码评分</th>':''}${nature?'<th>达到论文 SOTA</th>':''}${paper?'<th>完整复现率</th><th>建模</th><th>执行</th><th>验证</th>':''}</tr></thead><tbody id="rows"></tbody></table></div><div class="table-foot">${isScience?`记录时间为原榜运行轨迹文件的上传时间；原榜 2026/10/05 提示部分成本被高估且影响程度不同。${traceHistory?` <a href="${escapeHTML(traceHistory)}" target="_blank" rel="noopener noreferrer">查看原始记录 ↗</a>`:''}`:isChart?`时间为原数据文件最近提交时间；执行率来自相同任务的官方榜单。${chartUpdate?.url?` <a href="${escapeHTML(chartUpdate.url)}" target="_blank" rel="noopener noreferrer">查看文件历史 ↗</a>`:''}`:isExtra?escapeHTML(data.description||b.detail||'评测条件与原始记录见来源。'):isRecent||isOverall?escapeHTML(b.detail):isInspire?'论文表 2 的固定结果，适用计算机科学任务。':'仅展示底层模型明确的 ReAct 记录；提交时间、代码版本和运行参数可能不同。'}</div></section>`;
+   $('#content').innerHTML=toolbar+`<section class="card">${head}<div class="table-wrap"><table><thead><tr><th>排名</th><th>模型 / 测试配置</th>${isAIHot(b.id)?'<th>上线日期</th><th>评测覆盖</th>':b.id==='arena'?'<th>投票数</th>':''}<th class="score-heading">${escapeHTML(metric)} ↑</th>${b.id==='spu'?'<th>95% 置信区间</th><th>已评分任务</th><th>超随机阈值</th>':''}${b.id.startsWith('drb')?'<th>信息召回</th><th>分析</th><th>表达</th>':''}${isScience?'<th>总成本</th>':''}${hasExecution?'<th>执行率</th>':''}${hasCode?'<th>代码评分</th>':''}${nature?'<th>达到论文 SOTA</th>':''}${paper?'<th>完整复现率</th><th>建模</th><th>执行</th><th>验证</th>':''}</tr></thead><tbody id="rows"></tbody></table></div><div class="table-foot">${isScience?`记录时间为原榜运行轨迹文件的上传时间；原榜 2026/10/05 提示部分成本被高估且影响程度不同。${traceHistory?` <a href="${escapeHTML(traceHistory)}" target="_blank" rel="noopener noreferrer">查看原始记录 ↗</a>`:''}`:isChart?`时间为原数据文件最近提交时间；执行率来自相同任务的官方榜单。${chartUpdate?.url?` <a href="${escapeHTML(chartUpdate.url)}" target="_blank" rel="noopener noreferrer">查看文件历史 ↗</a>`:''}`:isExtra?escapeHTML(data.description||b.detail||'评测条件与原始记录见来源。'):isRecent||isOverall?escapeHTML(b.detail):isInspire?'论文表 2 的固定结果，适用计算机科学任务。':'仅展示底层模型明确的 ReAct 记录；提交时间、代码版本和运行参数可能不同。'}</div></section>`;
    $('#search').value=searchQuery; renderRows(searchQuery); $('#search').addEventListener('input',e=>{searchQuery=e.target.value;renderRows(searchQuery)});
  }
 
 }
 function renderRows(query){
  const q=query.trim().toLowerCase(), isScience=selectedBenchmark==='science', isChart=selectedBenchmark.startsWith('chart-'), isInspire=selectedBenchmark==='inspire', choice=benchmarks[selected].find(b=>b.id===selectedBenchmark), isRecent=!!choice?.recent, isOverall=!!choice?.overall, isAsta=!isScience&&!isChart&&!isInspire&&!isRecent&&!isOverall&&!choice?.extra, hasExecution=isChart||currentRows.some(r=>Number.isFinite(r.executionRate)), hasCode=currentRows.some(r=>Number.isFinite(r.codeScore)), paper=selectedBenchmark==='paperbench-science', nature=selectedBenchmark==='naturebench'; let lastRank=0;
- const ranked=currentRows.map((r,i)=>{const prev=currentRows[i-1];const value=r.scoreRaw??r.score;const rank=(isOverall||selectedBenchmark==='english-writing'||selectedBenchmark==='spu')&&Number.isInteger(r.rank)?r.rank:prev&&value===(prev.scoreRaw??prev.score)?lastRank:i+1;lastRank=rank;return {...r,rank}});
- const rows=ranked.filter(r=>`${r.model} ${modelDisplayName(r.model)} ${r.agent} ${provider(r)}`.toLowerCase().includes(q));
+ const ranked=currentRows.map((r,i)=>{const prev=currentRows[i-1];const value=r.scoreRaw??r.score;const rank=(isOverall||choice?.extra==='research'||selectedBenchmark==='english-writing'||selectedBenchmark==='spu')&&Number.isInteger(r.rank)?r.rank:prev&&value===(prev.scoreRaw??prev.score)?lastRank:i+1;lastRank=rank;return {...r,rank}});
+ const rows=ranked.filter(r=>`${r.model} ${r.rawModel||''} ${modelDisplayName(r.model)} ${r.agent} ${provider(r)}`.toLowerCase().includes(q));
  const cell=(value,suffix='',precision=2)=>`<td class="cost">${Number.isFinite(value)?value.toFixed(precision)+suffix:'—'}</td>`;
  $('#rows').innerHTML=rows.length?rows.map(r=>{
-   const p=provider(r), logo=`<img class="provider-logo" src="${providerLogo(r)}" alt="">`;
+   const p=provider(r), logo=Object.hasOwn(logos,p)
+     ? `<img class="provider-logo" src="${providerLogo(r)}" alt="">`
+     : `<span class="provider-logo provider-initial" aria-hidden="true">${escapeHTML(Array.from(p||r.model)[0].toUpperCase())}</span>`;
    const url=isScience?scienceData.source:r.source, title=modelDisplayName(r.model), date=isAsta?submissionDate(r):'';
    const agent=hasExecution?String(r.agent).replace(/ · 执行率 [\d.]+%/,''):r.agent;
-   const detail=`${agent}${p?' · '+p:''}${selectedBenchmark==='spu'?` · 已评分 ${r.scoredTasks}/${r.totalTasks} 项`:''}${r.sourceDate?' · '+r.sourceDate:''}${selectedBenchmark==='aihot'&&r.cost==null?' · 价格缺失或待核验':''}${isAsta?(date?` · 提交 ${date}（北京时间）`:' · 提交时间未提供'):''}`;
-   const extra=selectedBenchmark==='aihot'?`<td class="cost">${escapeHTML(r.releaseDate)}</td><td class="cost">${r.benchmarkCount} 项 · ${r.coveragePercent}%</td>`:selectedBenchmark==='arena'?`<td class="cost">${r.votes.toLocaleString()}</td>`:'';
-   const score=r.score.toFixed(isInspire||selectedBenchmark==='spu'?3:selectedBenchmark==='aihot'?1:selectedBenchmark==='arena'?0:2);
-   return `<tr><td class="rank ${r.rank<=3?'top':''}">${String(r.rank).padStart(2,'0')}</td><td><div class="model-cell">${logo}<span><a class="model-name model-source" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" title="原始标识：${escapeHTML(r.model)}" aria-label="查看 ${escapeHTML(title)} 的原始记录">${escapeHTML(title)}</a><span class="model-sub">${escapeHTML(detail)}</span></span></div></td>${extra}<td class="score"${selectedBenchmark==='arena'?` title="原榜评分区间：${r.ratingLower.toFixed(0)}–${r.ratingUpper.toFixed(0)}"`:''}>${score}${isScience?'%':''}</td>${selectedBenchmark==='spu'?`<td class="cost">${r.scoreLow.toFixed(3)}–${r.scoreHigh.toFixed(3)}</td><td class="cost">${r.scoredTasks} / ${r.totalTasks}</td><td class="cost">${r.aboveChance} (${r.aboveChancePercent}%)</td>`:''}${isScience?`<td class="cost">$${r.cost.toFixed(2)}</td>`:''}${hasExecution?cell(r.executionRate,'%',1):''}${hasCode?cell(r.codeScore):''}${nature?cell(r.matchRate,'%',2):''}${paper?cell(r.fullRate,'%',2)+cell(r.modeling,'',1)+cell(r.execution,'',1)+cell(r.validation,'',1):''}</tr>`;
- }).join(''):`<tr><td colspan="${3+(selectedBenchmark==='aihot'?2:selectedBenchmark==='arena'?1:0)+(selectedBenchmark==='spu'?3:0)+(isScience?1:0)+(hasExecution?1:0)+(hasCode?1:0)+(nature?1:0)+(paper?4:0)}">${currentRows.length?'没有找到匹配的结果。':'暂无符合条件的模型结果。'}</td></tr>`;
+   const detail=`${agent}${p?' · '+p:''}${selectedBenchmark==='spu'?` · 已评分 ${r.scoredTasks}/${r.totalTasks} 项`:''}${r.sourceDate?' · '+r.sourceDate:''}${isAIHot(selectedBenchmark)&&r.cost==null?' · 价格缺失或待核验':''}${isAsta?(date?` · 提交 ${date}（北京时间）`:' · 提交时间未提供'):''}`;
+   const extra=isAIHot(selectedBenchmark)?`<td class="cost">${escapeHTML(r.releaseDate)}</td><td class="cost">${r.benchmarkCount} 项 · ${r.coveragePercent}%</td>`:selectedBenchmark==='arena'?`<td class="cost">${r.votes.toLocaleString()}</td>`:'';
+   const score=r.score.toFixed(isInspire||selectedBenchmark.startsWith('spu')?3:isAIHot(selectedBenchmark)?1:selectedBenchmark==='arena'?0:2);
+   return `<tr><td class="rank ${r.rank<=3?'top':''}">${String(r.rank).padStart(2,'0')}</td><td><div class="model-cell">${logo}<span><a class="model-name model-source" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" title="原始标识：${escapeHTML(r.rawModel||r.model)}" aria-label="查看 ${escapeHTML(title)} 的原始记录">${escapeHTML(title)}</a><span class="model-sub">${escapeHTML(detail)}</span></span></div></td>${extra}<td class="score"${selectedBenchmark==='arena'?` title="原榜评分区间：${r.ratingLower.toFixed(0)}–${r.ratingUpper.toFixed(0)}"`:''}>${score}${isScience?'%':''}</td>${selectedBenchmark==='spu'?`<td class="cost">${r.scoreLow.toFixed(3)}–${r.scoreHigh.toFixed(3)}</td><td class="cost">${r.scoredTasks} / ${r.totalTasks}</td><td class="cost">${r.aboveChance} (${r.aboveChancePercent}%)</td>`:''}${isScience?`<td class="cost">$${r.cost.toFixed(2)}</td>`:''}${selectedBenchmark.startsWith('drb')?cell(r.recall)+cell(r.analysis)+cell(r.presentation):''}${hasExecution?cell(r.executionRate,'%',1):''}${hasCode?cell(r.codeScore):''}${nature?cell(r.matchRate,'%',2):''}${paper?cell(r.fullRate,'%',2)+cell(r.modeling,'',1)+cell(r.execution,'',1)+cell(r.validation,'',1):''}</tr>`;
+ }).join(''):`<tr><td colspan="${3+(selectedBenchmark.startsWith('drb')?3:0)+(isAIHot(selectedBenchmark)?2:selectedBenchmark==='arena'?1:0)+(selectedBenchmark==='spu'?3:0)+(isScience?1:0)+(hasExecution?1:0)+(hasCode?1:0)+(nature?1:0)+(paper?4:0)}">${currentRows.length?'没有找到匹配的结果。':'暂无符合条件的模型结果。'}</td></tr>`;
+ const labels=[...document.querySelectorAll('.table-wrap th')].map(th=>th.textContent);
+ for(const row of document.querySelectorAll('#rows tr')){
+   const summary=[...row.querySelectorAll('td.cost')].map(td=>labels[td.cellIndex]+' '+td.textContent);
+   if(!summary.length)continue;
+   const info=document.createElement('span');
+   info.className='mobile-details';
+   info.textContent=summary.join(' · ');
+   row.querySelector('.model-sub').after(info);
+ }
 }
 function paretoFrontier(rows){
  const sorted=[...rows].sort((a,b)=>a.cost-b.cost||b.score-a.score); let best=-Infinity;
@@ -171,7 +237,7 @@ function sizeChartMarkers(points){
  return sizes;
 }
 function drawChart(rows,metric){
- const isAA=selectedBenchmark==='aa-index', aihot=selectedBenchmark==='aihot', isScience=selectedBenchmark==='science';
+ const isAA=selectedBenchmark==='aa-index', aihot=isAIHot(selectedBenchmark), isScience=selectedBenchmark==='science';
  if(!rows.length){$('#chart').innerHTML=`<p class="frontier-summary">${isAA?'当前快照暂无每题成本，可查看下方官方成本图。':'暂无可比较的价格数据。'}</p>`;return;}
  const scoreUnit=isScience?'%':'', currency=aihot?'¥':'$';
  const costLabel=isAA?'每题成本':aihot?'折算价':'总成本';
@@ -226,21 +292,38 @@ function drawChart(rows,metric){
  chart.addEventListener('keydown',e=>{if(e.key==='Escape')tooltip.hidden=true});
  $('#frontier-capsules').addEventListener('click',e=>{const capsule=e.target.closest('[data-capsule]');if(!capsule)return;const target=chart.querySelector(`[data-point="${capsule.dataset.capsule}"]`);target?.scrollIntoView({block:'nearest',inline:'nearest'});target?.focus()});
 }
-$('#nav').addEventListener('click',e=>{const button=e.target.closest('[data-category]'); if(button){selected=button.dataset.category;selectedBenchmark=benchmarks[selected][0].id;searchQuery='';selectedView='ranking';render()}});
-$('#content').addEventListener('click',e=>{const view=e.target.closest('[data-view]');if(view){selectedView=view.dataset.view;render();return}const button=e.target.closest('[data-benchmark]');if(button){selectedBenchmark=button.dataset.benchmark;searchQuery='';selectedView='ranking';render()}});
-$('#content').addEventListener('change',e=>{if(e.target.matches('[data-variant]')){selectedBenchmark=e.target.value;searchQuery='';selectedView='ranking';render()}});
+function navigate(category,id){
+ selected=category;
+ selectedBenchmark=id||benchmarks[category][0].id;
+ searchQuery='';selectedView='ranking';
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+selected+'/'+selectedBenchmark);
+ render();
+}
+function readLocation(){
+ const [category,id]=location.hash.slice(1).split('/');
+ if(categories.some(c=>c.id===category)){
+   selected=category;
+   selectedBenchmark=benchmarks[category].find(b=>b.id===id)?.id||benchmarks[category][0].id;
+   selectedView='ranking';searchQuery='';
+ }
+ render();
+}
+window.addEventListener('hashchange',readLocation);
+$('#nav').addEventListener('click',e=>{const button=e.target.closest('[data-category]'); if(button){navigate(button.dataset.category)}});
+$('#content').addEventListener('click',e=>{const view=e.target.closest('[data-view]');if(view){selectedView=view.dataset.view;render();return}const button=e.target.closest('[data-benchmark]');if(button){navigate(selected,button.dataset.benchmark)}});
+$('#content').addEventListener('change',e=>{if(e.target.matches('[data-variant]')){navigate(selected,e.target.value)}});
 let chartResize;
 window.addEventListener('resize',()=>{if(selectedView==='frontier'&&$('#chart')){cancelAnimationFrame(chartResize);chartResize=requestAnimationFrame(render)}});
-render();
+readLocation();
 
 // Reload locally updated snapshots while the page remains open.
 async function reloadSnapshots(){
- const before=[scienceData?.capturedAt,astaData?.capturedAt,chartData?.capturedAt,inspireData?.capturedAt,recentData?.capturedAt,overallData?.capturedAt,literatureExtraData?.capturedAt,visualExtraData?.capturedAt,extendedData?.capturedAt,JSON.stringify(window.UPDATE_STATUS)];
- for(const file of ['data.js','asta-data.js','chart-data.js','inspire-data.js','recent-data.js','overall-data.js','literature-extra-data.js','visual-extra-data.js','extended-data.js','update-status.js']){
+ const before=[scienceData?.capturedAt,astaData?.capturedAt,chartData?.capturedAt,inspireData?.capturedAt,recentData?.capturedAt,overallData?.capturedAt,literatureExtraData?.capturedAt,visualExtraData?.capturedAt,extendedData?.capturedAt,researchData?.capturedAt,JSON.stringify(window.UPDATE_STATUS)];
+ for(const file of ['data.js','asta-data.js','chart-data.js','inspire-data.js','recent-data.js','overall-data.js','literature-extra-data.js','visual-extra-data.js','extended-data.js','research-data.js','update-status.js']){
    await new Promise(resolve=>{const script=document.createElement('script');script.src=file+'?refresh='+Date.now();script.onload=script.onerror=()=>{script.remove();resolve()};document.head.appendChild(script)});
  }
- scienceData=window.BENCHMARK_DATA;astaData=window.ASTA_DATA;chartData=window.CHART_DATA;inspireData=window.INSPIRE_DATA;recentData=window.RECENT_DATA;overallData=window.OVERALL_DATA;literatureExtraData=window.LITERATURE_EXTRA_DATA;visualExtraData=window.VISUAL_EXTRA_DATA;extendedData=window.EXTENDED_DATA;
- const after=[scienceData?.capturedAt,astaData?.capturedAt,chartData?.capturedAt,inspireData?.capturedAt,recentData?.capturedAt,overallData?.capturedAt,literatureExtraData?.capturedAt,visualExtraData?.capturedAt,extendedData?.capturedAt,JSON.stringify(window.UPDATE_STATUS)];
+ scienceData=window.BENCHMARK_DATA;astaData=window.ASTA_DATA;chartData=window.CHART_DATA;inspireData=window.INSPIRE_DATA;recentData=window.RECENT_DATA;overallData=window.OVERALL_DATA;literatureExtraData=window.LITERATURE_EXTRA_DATA;visualExtraData=window.VISUAL_EXTRA_DATA;extendedData=window.EXTENDED_DATA;researchData=window.RESEARCH_DATA;
+ const after=[scienceData?.capturedAt,astaData?.capturedAt,chartData?.capturedAt,inspireData?.capturedAt,recentData?.capturedAt,overallData?.capturedAt,literatureExtraData?.capturedAt,visualExtraData?.capturedAt,extendedData?.capturedAt,researchData?.capturedAt,JSON.stringify(window.UPDATE_STATUS)];
  if(JSON.stringify(before)!==JSON.stringify(after))render();
 }
 setInterval(reloadSnapshots,5*60*1000);

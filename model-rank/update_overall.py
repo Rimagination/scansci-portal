@@ -20,9 +20,13 @@ def price(text):
     value = float(text[1:])
     return value if math.isfinite(value) else None
 
-def aihot():
+def aihot(science=False):
     url = 'https://aihot.news/leaderboard'
+    if science:
+        url += '/category/reasoning'
     html = fetch(url)
+    if science and '科研推理大模型排行榜' not in html:
+        raise ValueError('AIHOT research category missing')
     match = re.search(r'"generatedAt"\s*,\s*"([^"\\]+)"', html.replace('\\"', '"'))
     if not match: raise ValueError('AIHOT source generation date missing')
     updated = match.group(1)
@@ -40,7 +44,7 @@ def aihot():
         if len(cells) != 8 or not cells[1]['strongs'] or not cells[1]['smalls'] or not cells[7]['strongs']:
             raise ValueError('Incomplete AIHOT row')
         model, org = cells[1]['strongs'][0], cells[1]['smalls'][0]
-        link = next((x for x in cells[1]['links'] if re.fullmatch(r'/leaderboard/[a-z0-9-]+', x)), None)
+        link = next((x for x in cells[1]['links'] if re.fullmatch(r'/leaderboard/[a-z0-9-]+(?:\?from=reasoning)?', x)), None)
         coverage = re.search(r'(\d+)\s*项评测.*?覆盖\s*(\d+)\s*%', cells[3]['text'])
         if not link or not coverage or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', cells[2]['text']):
             raise ValueError('AIHOT model link, release date or coverage missing')
@@ -50,7 +54,7 @@ def aihot():
         raw_prices = [cell['text'] for cell in cells[4:7]]
         cache, input_price, output = map(price, raw_prices)
         cost = (cache * 7 + input_price * 2 + output) / 10 if None not in (cache, input_price, output) else None
-        rows.append({'rank': int(cells[0]['text']), 'model': model, 'agent': 'AIHOT 综合', 'provider': org, 'score': value, 'scoreRaw': value, 'releaseDate': cells[2]['text'], 'benchmarkCount': int(coverage.group(1)), 'coveragePercent': int(coverage.group(2)), 'cachePrice': cache, 'inputPrice': input_price, 'outputPrice': output, 'cachePriceRaw': raw_prices[0], 'inputPriceRaw': raw_prices[1], 'outputPriceRaw': raw_prices[2], 'cost': cost, 'source': urljoin(url, link)})
+        rows.append({'rank': int(cells[0]['text']), 'model': model, 'agent': 'AIHOT 科研' if science else 'AIHOT 综合', 'provider': org, 'score': value, 'scoreRaw': value, 'releaseDate': cells[2]['text'], 'benchmarkCount': int(coverage.group(1)), 'coveragePercent': int(coverage.group(2)), 'cachePrice': cache, 'inputPrice': input_price, 'outputPrice': output, 'cachePriceRaw': raw_prices[0], 'inputPriceRaw': raw_prices[1], 'outputPriceRaw': raw_prices[2], 'cost': cost, 'source': urljoin(url, link)})
     if len(rows) < 10 or len({r['rank'] for r in rows}) != len(rows) or rows != sorted(rows, key=lambda r:r['rank']):
         raise ValueError('AIHOT overall ranking incomplete or inconsistent')
     return {'source': url, 'updatedAt': updated, 'dateLabel': '原榜更新', 'rows': rows}

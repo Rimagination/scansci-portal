@@ -9,11 +9,11 @@ root = Path(__file__).parent
 raw = (root / 'recent-data.js').read_text(encoding='utf8')
 data = json.loads(raw.removeprefix('window.RECENT_DATA = ').removesuffix(';\n'))
 groups = data['groups']
-expected = {'swescience', 'paperbench-science', 'scifigure-image', 'scifigure-caption', 'english-writing', 'sciconbench', 'terminal-science', 'spu'}
+expected = {'swescience', 'paperbench-science', 'scifigure-image', 'scifigure-caption', 'scifigure-full', 'english-writing', 'sciconbench', 'terminal-science', 'spu'}
 assert expected <= groups.keys()
 for key in expected:
     group = groups[key]
-    assert group['updatedAt'] and group['dateLabel'] and len(group['rows']) >= 5
+    assert group['updatedAt'] and group['dateLabel'] and len(group['rows']) >= (4 if key == 'scifigure-full' else 5)
     assert all(row['source'].startswith('https://') and (-1 if key == 'spu' else 0) <= row['scoreRaw'] <= (1 if key == 'spu' else 100) for row in group['rows'])
     assert all(a['scoreRaw'] >= b['scoreRaw'] for a, b in zip(group['rows'], group['rows'][1:]))
 assert all('篇综述' in row['agent'] for row in groups['sciconbench']['rows'])

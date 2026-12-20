@@ -1,9 +1,9 @@
 window.OVERALL_DATA = {
-  "capturedAt": "2026-12-19T22:05:05+00:00",
+  "capturedAt": "2026-12-20T22:19:55+00:00",
   "groups": {
     "aihot": {
       "source": "https://aihot.news/leaderboard",
-      "updatedAt": "2026-12-19T18:05:14.774Z",
+      "updatedAt": "2026-12-20T18:05:12.898Z",
       "dateLabel": "原榜更新",
       "rows": [
         {
@@ -331,25 +331,6 @@ window.OVERALL_DATA = {
         },
         {
           "rank": 18,
-          "model": "Kimi K3.1 Pro",
-          "agent": "AIHOT 综合",
-          "provider": "Moonshot AI",
-          "score": 67.9,
-          "scoreRaw": 67.9,
-          "releaseDate": "2026-10-23",
-          "benchmarkCount": 34,
-          "coveragePercent": 89,
-          "cachePrice": 1.3,
-          "inputPrice": 13.0,
-          "outputPrice": 68.0,
-          "cachePriceRaw": "¥1.3",
-          "inputPriceRaw": "¥13",
-          "outputPriceRaw": "¥68",
-          "cost": 10.309999999999999,
-          "source": "https://aihot.news/leaderboard/kimi-k-3-1-pro"
-        },
-        {
-          "rank": 19,
           "model": "Qwen4 Max",
           "agent": "AIHOT 综合",
           "provider": "Alibaba",
@@ -366,6 +347,25 @@ window.OVERALL_DATA = {
           "outputPriceRaw": "¥30",
           "cost": 5.35,
           "source": "https://aihot.news/leaderboard/qwen-4-max"
+        },
+        {
+          "rank": 19,
+          "model": "Kimi K3.1 Pro",
+          "agent": "AIHOT 综合",
+          "provider": "Moonshot AI",
+          "score": 67.9,
+          "scoreRaw": 67.9,
+          "releaseDate": "2026-10-23",
+          "benchmarkCount": 34,
+          "coveragePercent": 89,
+          "cachePrice": 1.3,
+          "inputPrice": 13.0,
+          "outputPrice": 68.0,
+          "cachePriceRaw": "¥1.3",
+          "inputPriceRaw": "¥13",
+          "outputPriceRaw": "¥68",
+          "cost": 10.309999999999999,
+          "source": "https://aihot.news/leaderboard/kimi-k-3-1-pro"
         },
         {
           "rank": 20,
@@ -391,8 +391,8 @@ window.OVERALL_DATA = {
           "model": "GPT-5.6 Sol",
           "agent": "AIHOT 综合",
           "provider": "OpenAI",
-          "score": 67.4,
-          "scoreRaw": 67.4,
+          "score": 67.5,
+          "scoreRaw": 67.5,
           "releaseDate": "2026-07-09",
           "benchmarkCount": 24,
           "coveragePercent": 67,

@@ -2,11 +2,15 @@
   <img src="assets/brand/scansci-logo.webp" alt="ScanSci" width="288">
 </p>
 
+<div align="center">
+
 # ScanSci Portal
 
 [简体中文](./README.md) · **English**
 
 **[Open the ScanSci research tools portal](https://www.scansci.com/)** to find papers, research datasets, journal metrics and editable graphics. Each card leads to a tool or its instructions.
+
+</div>
 
 ## Start with a task
 

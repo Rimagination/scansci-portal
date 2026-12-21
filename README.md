@@ -2,11 +2,15 @@
   <img src="assets/brand/scansci-logo.webp" alt="ScanSci" width="288">
 </p>
 
+<div align="center">
+
 # ScanSci Portal
 
 **简体中文** · [English](./README.en.md)
 
 **[打开 ScanSci 科研工具导航](https://www.scansci.com/)**，按任务查找论文、科学数据、期刊信息和绘图素材。每张工具卡片会带你到对应的网站或使用指南。
+
+</div>
 
 ## 先找一件工具
 

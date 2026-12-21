@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/brand/scansci-logo.webp" alt="ScanSci" width="288">
+</p>
+
 # ScanSci Portal
 
 [简体中文](./README.md) · **English**

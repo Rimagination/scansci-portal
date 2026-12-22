@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-20T22:19:57+00:00",
+  "capturedAt": "2026-12-22T01:22:44+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -525,12 +525,30 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-20T22:19:57+00:00",
+      "updatedAt": "2026-12-22T01:22:44+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.1,
       "description": "Artificial Analysis 的独立 Intelligence Index；API 指数版本 v5.1（不含补丁版本），以原榜当前方法为准。",
       "rows": [
+        {
+          "model": "Claude Opus 5.6 (Max, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 65.0,
+          "scoreRaw": 65.0,
+          "source": "https://artificialanalysis.ai/models/claude-opus-5-6",
+          "cost": 11.56
+        },
+        {
+          "model": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 62.0,
+          "scoreRaw": 62.0,
+          "source": "https://artificialanalysis.ai/models/claude-opus-5-6-xhigh",
+          "cost": 3.48
+        },
         {
           "model": "Claude Fable 5.2 (Max, Default Fallback)",
           "provider": "Anthropic",
@@ -550,6 +568,24 @@ window.EXTENDED_DATA = {
           "cost": 8.06
         },
         {
+          "model": "Claude Opus 5.6 (High, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 61.0,
+          "scoreRaw": 61.0,
+          "source": "https://artificialanalysis.ai/models/claude-opus-5-6-high",
+          "cost": 2.2
+        },
+        {
+          "model": "Claude Opus 5.6 (Medium, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 59.0,
+          "scoreRaw": 59.0,
+          "source": "https://artificialanalysis.ai/models/claude-opus-5-6-medium",
+          "cost": 1.62
+        },
+        {
           "model": "GPT-6.3 Astra (Xhigh)",
           "provider": "OpenAI",
           "agent": "Artificial Analysis",
@@ -557,6 +593,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 59.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
           "cost": 3.37
+        },
+        {
+          "model": "Claude Sonnet 5.6 (Max, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 59.0,
+          "scoreRaw": 59.0,
+          "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+          "cost": 7.89
         },
         {
           "model": "Claude Fable 5.2 (Xhigh, Default Fallback)",
@@ -577,6 +622,15 @@ window.EXTENDED_DATA = {
           "cost": 7.52
         },
         {
+          "model": "Claude Opus 5.6 (Low, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 59.0,
+          "scoreRaw": 59.0,
+          "source": "https://artificialanalysis.ai/models/claude-opus-5-6-low",
+          "cost": 1.44
+        },
+        {
           "model": "GPT-6.3 Astra (High)",
           "provider": "OpenAI",
           "agent": "Artificial Analysis",
@@ -593,6 +647,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 58.0,
           "source": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
           "cost": 11
+        },
+        {
+          "model": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 57.0,
+          "scoreRaw": 57.0,
+          "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6-xhigh",
+          "cost": 2.83
         },
         {
           "model": "Gemini 4 Neon (High)",
@@ -638,6 +701,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 54.0,
           "source": "https://artificialanalysis.ai/models/claude-fable-5-2-medium",
           "cost": 4.61
+        },
+        {
+          "model": "Claude Sonnet 5.6 (High, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 54.0,
+          "scoreRaw": 54.0,
+          "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6-high",
+          "cost": 1.42
         },
         {
           "model": "GPT-6.3 Astra (Medium)",
@@ -748,6 +820,15 @@ window.EXTENDED_DATA = {
           "cost": 3.61
         },
         {
+          "model": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 49.0,
+          "scoreRaw": 49.0,
+          "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6-medium",
+          "cost": 0.74
+        },
+        {
           "model": "GPT-6.2 Sol (Medium)",
           "provider": "OpenAI",
           "agent": "Artificial Analysis",
@@ -782,6 +863,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 47.0,
           "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen-high",
           "cost": 2.17
+        },
+        {
+          "model": "Claude Sonnet 5.6 (Low, Default Fallback)",
+          "provider": "Anthropic",
+          "agent": "Artificial Analysis",
+          "score": 46.0,
+          "scoreRaw": 46.0,
+          "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6-low",
+          "cost": 0.56
         },
         {
           "model": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
@@ -918,6 +1008,15 @@ window.EXTENDED_DATA = {
           "cost": 0.99
         },
         {
+          "model": "SubQ Savant 1.5",
+          "provider": "Subquadratic",
+          "agent": "Artificial Analysis",
+          "score": 37.0,
+          "scoreRaw": 37.0,
+          "source": "https://artificialanalysis.ai/models/subq-savant-1-5",
+          "cost": 0.91
+        },
+        {
           "model": "Muse Ember 1.1 (Max)",
           "provider": "Meta",
           "agent": "Artificial Analysis",
@@ -999,6 +1098,24 @@ window.EXTENDED_DATA = {
           "cost": 2.12
         },
         {
+          "model": "Muse Ember 1.1 (Xhigh)",
+          "provider": "Meta",
+          "agent": "Artificial Analysis",
+          "score": 35.0,
+          "scoreRaw": 35.0,
+          "source": "https://artificialanalysis.ai/models/muse-ember-1-1-xhigh",
+          "cost": 0.0733
+        },
+        {
+          "model": "Muse Ember 1.1 (High)",
+          "provider": "Meta",
+          "agent": "Artificial Analysis",
+          "score": 34.0,
+          "scoreRaw": 34.0,
+          "source": "https://artificialanalysis.ai/models/muse-ember-1-1-high",
+          "cost": 0.063
+        },
+        {
           "model": "Grok 4.7 (Xhigh)",
           "provider": "SpaceXAI",
           "agent": "Artificial Analysis",
@@ -1041,7 +1158,7 @@ window.EXTENDED_DATA = {
           "score": 33.0,
           "scoreRaw": 33.0,
           "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
-          "cost": 0.56
+          "cost": 0.58
         },
         {
           "model": "Claude Opus 5.5 (Low, Default Fallback)",
@@ -1328,7 +1445,7 @@ window.EXTENDED_DATA = {
           "score": 15.0,
           "scoreRaw": 15.0,
           "source": "https://artificialanalysis.ai/models/reflection-beam",
-          "cost": 0.41
+          "cost": 0.5
         },
         {
           "model": "Qwen4 35B A3B (Non-reasoning)",

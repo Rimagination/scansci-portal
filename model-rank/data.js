@@ -1,6 +1,6 @@
 window.BENCHMARK_DATA = {
   "source": "https://hal.cs.princeton.edu/scienceagentbench",
-  "capturedAt": "2026-12-20T22:19:49+00:00",
+  "capturedAt": "2026-12-22T01:22:32+00:00",
   "rows": [
     {
       "model": "o3 Medium (April 2025)",

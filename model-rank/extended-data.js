@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-22T01:22:44+00:00",
+  "capturedAt": "2026-12-22T09:01:29+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -525,7 +525,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-22T01:22:44+00:00",
+      "updatedAt": "2026-12-22T09:01:29+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.1,
@@ -909,13 +909,21 @@ window.EXTENDED_DATA = {
           "cost": 1.91
         },
         {
-          "model": "Kimi K3.1 Pro",
+          "model": "Kimi K3.1 Pro (Max)",
           "provider": "Kimi",
           "agent": "Artificial Analysis",
           "score": 43.0,
           "scoreRaw": 43.0,
           "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
           "cost": 4.59
+        },
+        {
+          "model": "Kimi K3.2 Flash",
+          "provider": "Kimi",
+          "agent": "Artificial Analysis",
+          "score": 43.0,
+          "scoreRaw": 43.0,
+          "source": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
         },
         {
           "model": "GPT-6.1 Terra (Xhigh)",
@@ -1220,7 +1228,7 @@ window.EXTENDED_DATA = {
           "score": 29.0,
           "scoreRaw": 29.0,
           "source": "https://artificialanalysis.ai/models/ling-3-2-flash",
-          "cost": 1.05
+          "cost": 4.2
         },
         {
           "model": "Claude Sonnet 5.5 (Medium, Default Fallback)",

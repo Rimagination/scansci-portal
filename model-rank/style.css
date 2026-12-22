@@ -85,3 +85,51 @@
 @media(max-width:350px){.table-wrap .provider-logo{display:none}}
 .provider-initial{display:grid;place-items:center;color:#315f50;background:#edf3ef;border-color:#dfebe3;border-radius:7px;font-weight:700}
 @media(max-width:720px){.table-wrap .score-heading,.table-wrap .score{width:91px}}
+
+/* Keep the selected leaderboard in view once its title scrolls behind the header. */
+.topbar .brand { flex: none; justify-self: start; }
+.brand > span { display: flex; align-items: center; gap: 10px; line-height: 22px; }
+.brand .brand-section { margin-left: 0; }
+.topbar.show-board {
+  /* Equal side tracks keep the title centered independently of the logo. */
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto minmax(190px, 1fr);
+}
+.board-path {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: 12px;
+  color: #52695e;
+  font-size: 15px;
+  line-height: 22px;
+  visibility: hidden;
+  opacity: 0;
+}
+.show-board .board-path { visibility: visible; opacity: 1; }
+#path-category { flex: none; font-weight: 600; }
+.path-arrow { flex: none; width: 24px; height: 20px; color: #588b76; }
+.path-board { display: flex; align-items: center; gap: 10px; min-width: 0; text-wrap: balance; overflow-wrap: anywhere; }
+#path-name { font-size: 16px; font-weight: 700; color: var(--green-dark); }
+#path-variant { font-size: 13px; }
+#path-variant:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .show-board .board-path { transition: opacity .18s ease-out; }
+}
+@media (max-width: 850px) {
+  .path-board { flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.25; }
+}
+@media (max-width: 720px) {
+  .topbar.show-board { grid-template-columns: minmax(38px, 1fr) auto minmax(38px, 1fr); }
+  .show-board .brand > span { display: none; }
+  .board-path { gap: 8px; font-size: 13px; }
+  .path-arrow { width: 20px; }
+  #path-name { font-size: 14px; }
+  #path-variant { font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .board-path { gap: 6px; }
+  .path-arrow { width: 18px; }
+  #path-name { font-size: 13px; }
+}

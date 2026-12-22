@@ -129,14 +129,29 @@ function benchmarkToolbar(b, options, isScience, isChart, data){
  const detail=data?.description||b.detail||'查看原榜了解评测方法。', source=data?.source||b.url;
  return `<div class="benchmark-toolbar"><div class="benchmark-select" aria-label="选择基准">${controls}</div>${variantControl}<details class="benchmark-info"><summary>评测说明</summary><div class="benchmark-info-body"><strong>${escapeHTML(b.name)}</strong><p>${escapeHTML(detail)}</p>${b.extra?'':`<p>${escapeHTML(note)}</p>`}<p>不同基准的任务和指标各不相同，请在相同基准与条件下比较。</p><a href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">查看基准 ↗</a></div></details></div>`;
 }
+const topbar = $('.topbar');
+// The card title is replaced on navigation, view changes and snapshot refreshes.
+const titleObserver = new IntersectionObserver(([entry]) => {
+ const aboveHeader = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? topbar.offsetHeight);
+ topbar.classList.toggle('show-board', !entry.isIntersecting && aboveHeader);
+}, {rootMargin: `-${topbar.offsetHeight}px 0px 0px`});
+
 function render(){
  const c=categories.find(x=>x.id===selected), options=benchmarks[selected], b=options.find(x=>x.id===selectedBenchmark)||options[0]; selectedBenchmark=b.id;
  renderNav(); $('#title').textContent=`${c.title}榜`;
+ titleObserver.disconnect();
+ $('#path-category').textContent=c.label;
+ $('#path-name').textContent=b.name;
+ $('#path-variant').textContent=b.variant||'';
  const isScience=b.id==='science', isChart=b.id.startsWith('chart-'), isInspire=b.id==='inspire', isRecent=!!b.recent, isOverall=!!b.overall, isExtra=!!b.extra;
  const collection=isExtra?extraSnapshot(b.extra):null;
  const data=isExtra?collection?.groups?.[b.id]:isScience?scienceData:isChart?chartData:isInspire?inspireData:isRecent?recentData?.groups?.[b.id]:isOverall?overallData?.groups?.[b.id]:astaData;
  const toolbar=benchmarkToolbar(b,options,isScience,isChart,data);
- if(!data){$('#content').innerHTML=toolbar+`<div class="card empty-card"><h2>数据暂不可用</h2><p>可先查看官方榜单。</p><a href="${escapeHTML(b.url)}" target="_blank" rel="noopener noreferrer">查看原始来源 ↗</a></div>`;return;}
+ if(!data){
+   topbar.classList.remove('show-board');
+   $('#content').innerHTML=toolbar+`<div class="card empty-card"><h2>数据暂不可用</h2><p>可先查看官方榜单。</p><a href="${escapeHTML(b.url)}" target="_blank" rel="noopener noreferrer">查看原始来源 ↗</a></div>`;
+   return;
+ }
  currentRows=isScience||isInspire||isRecent||isOverall||isExtra?data.rows:isChart?data.groups[b.id==='chart-direct'?'direct':'custom']:modelBenchmarkRows(data.groups[b.id]||[]);
  const sourceKey=isExtra?b.extra:isScience?'science':isChart?'chart':isInspire?'inspire':isRecent?'recent':isOverall?'overall':'asta';
  const latest=window.UPDATE_STATUS?.[sourceKey];
@@ -165,7 +180,7 @@ function render(){
    $('#content').innerHTML=toolbar+`<section class="card">${head}<div class="table-wrap"><table><thead><tr><th>排名</th><th>模型 / 测试配置</th>${isAIHot(b.id)?'<th>上线日期</th><th>评测覆盖</th>':b.id==='arena'?'<th>投票数</th>':''}<th class="score-heading">${escapeHTML(metric)} ↑</th>${b.id==='spu'?'<th>95% 置信区间</th><th>已评分任务</th><th>超随机阈值</th>':''}${b.id.startsWith('drb')?'<th>信息召回</th><th>分析</th><th>表达</th>':''}${isScience?'<th>总成本</th>':''}${hasExecution?'<th>执行率</th>':''}${hasCode?'<th>代码评分</th>':''}${nature?'<th>达到论文 SOTA</th>':''}${paper?'<th>完整复现率</th><th>建模</th><th>执行</th><th>验证</th>':''}</tr></thead><tbody id="rows"></tbody></table></div><div class="table-foot">${isScience?`记录时间为原榜运行轨迹文件的上传时间；原榜 2026/10/05 提示部分成本被高估且影响程度不同。${traceHistory?` <a href="${escapeHTML(traceHistory)}" target="_blank" rel="noopener noreferrer">查看原始记录 ↗</a>`:''}`:isChart?`时间为原数据文件最近提交时间；执行率来自相同任务的官方榜单。${chartUpdate?.url?` <a href="${escapeHTML(chartUpdate.url)}" target="_blank" rel="noopener noreferrer">查看文件历史 ↗</a>`:''}`:isExtra?escapeHTML(data.description||b.detail||'评测条件与原始记录见来源。'):isRecent||isOverall?escapeHTML(b.detail):isInspire?'论文表 2 的固定结果，适用计算机科学任务。':'仅展示底层模型明确的 ReAct 记录；提交时间、代码版本和运行参数可能不同。'}</div></section>`;
    $('#search').value=searchQuery; renderRows(searchQuery); $('#search').addEventListener('input',e=>{searchQuery=e.target.value;renderRows(searchQuery)});
  }
-
+ titleObserver.observe($('.card-title'));
 }
 function renderRows(query){
  const q=query.trim().toLowerCase(), isScience=selectedBenchmark==='science', isChart=selectedBenchmark.startsWith('chart-'), isInspire=selectedBenchmark==='inspire', choice=benchmarks[selected].find(b=>b.id===selectedBenchmark), isRecent=!!choice?.recent, isOverall=!!choice?.overall, isAsta=!isScience&&!isChart&&!isInspire&&!isRecent&&!isOverall&&!choice?.extra, hasExecution=isChart||currentRows.some(r=>Number.isFinite(r.executionRate)), hasCode=currentRows.some(r=>Number.isFinite(r.codeScore)), paper=selectedBenchmark==='paperbench-science', nature=selectedBenchmark==='naturebench'; let lastRank=0;

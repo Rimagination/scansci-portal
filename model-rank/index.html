@@ -5,10 +5,19 @@
   <meta name="description" content="比较 AI 模型的科学推理、科研智能体、数学、文献检索、学术写作、实验预测和绘图能力。">
   <title>科研模型榜 | ScanSci</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261218-sci">
+  <link rel="stylesheet" href="style.css?v=20261222-header">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="https://www.scansci.com/" aria-label="ScanSci 首页"><img class="scansci-mark" src="assets/scansci.png" alt=""><span>ScanSci <span class="brand-section">模型榜</span></span></a></header>
+  <header class="topbar">
+    <a class="brand" href="https://www.scansci.com/" aria-label="ScanSci 首页"><img class="scansci-mark" src="assets/scansci.png" alt=""><span>ScanSci <span class="brand-section">模型榜</span></span></a>
+    <div class="board-path">
+      <span id="path-category"></span>
+      <svg class="path-arrow" viewBox="0 0 24 20" aria-hidden="true">
+        <path d="M2 10h20m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="path-board"><strong id="path-name"></strong><span id="path-variant"></span></span>
+    </div>
+  </header>
   <div class="layout">
     <main>
       <nav id="nav" aria-label="科研任务分类"></nav>
@@ -27,7 +36,7 @@
       document.head.appendChild(script);
     }))).then(() => {
       const script = document.createElement('script');
-      script.src = 'app.js?v=20261218-sci';
+      script.src = 'app.js?v=20261222-header';
       document.body.appendChild(script);
     });
   })();

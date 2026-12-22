@@ -4,11 +4,33 @@ async page => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const check = (condition, message) => { if (!condition) throw new Error(message); };
+  const checkHeaderAlignment = async () => {
+    const aligned = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      const header = box('.topbar'), path = box('.board-path');
+      const sameLine = ['.brand-section', '#path-category', '.path-arrow', '.path-board'].every(selector => {
+        const rect = box(selector);
+        return !rect.width || Math.abs(rect.top + rect.height / 2 - header.height / 2) <= 1;
+      });
+      return sameLine && Math.abs(path.left + path.width / 2 - header.width / 2) <= 1 &&
+        box('.brand').right < path.left;
+    });
+    check(aligned, 'The current board must be centered in the header and clear of the brand');
+  };
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('http://127.0.0.1:8765/model-rank/', { waitUntil: 'load' });
   check(await page.locator('[data-benchmark]').first().getAttribute('data-benchmark') === 'aa-index', 'Artificial Analysis is not the first benchmark');
   check(await page.locator('[data-benchmark="aa-index"]').getAttribute('aria-pressed') === 'true', 'Artificial Analysis is not selected on load');
   if (await page.evaluate(() => Boolean(window.EXTENDED_DATA?.groups?.['aa-index']))) {
+    const path = page.locator('.board-path');
+    check(await path.isHidden(), 'Board name repeated at the top of the page');
+    await page.evaluate(() => window.scrollTo({top: 500, behavior: 'instant'}));
+    await path.waitFor({state: 'visible'});
+    await checkHeaderAlignment();
+    check(await path.locator('#path-category').innerText() === '综合能力' &&
+          await path.locator('#path-name').innerText() === 'Artificial Analysis', 'Wrong board in the sticky header');
+    await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+    await path.waitFor({state: 'hidden'});
     check(await page.locator('[data-view="frontier"]').isVisible(), 'Artificial Analysis frontier tab is missing');
     await page.evaluate(() => {
       const board = window.EXTENDED_DATA.groups['aa-index'];
@@ -114,6 +136,13 @@ async page => {
   await page.reload();
   await page.locator('[data-variant]').waitFor();
   check(await page.locator('[data-variant]').inputValue() === 'fm4', 'Variant not restored');
+  await page.evaluate(() => window.scrollTo({top: 600, behavior: 'instant'}));
+  await page.locator('.board-path').waitFor({state: 'visible'});
+  await checkHeaderAlignment();
+  check(await page.locator('#path-category').innerText() === '数学能力' &&
+        await page.locator('#path-name').innerText() === 'FrontierMath v2' &&
+        await page.locator('#path-variant').innerText() === 'Tier 4 · 研究级', 'Wrong mobile header after variant change');
+  await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
   await page.locator('[data-category="reasoning"]').click();
   await page.locator('[data-benchmark="gpqa"]').click();
   const raw = await page.evaluate(() => window.RESEARCH_DATA.groups.gpqa.rows[0].rawModel);

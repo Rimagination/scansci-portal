@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-22T09:01:29+00:00",
+  "capturedAt": "2026-12-22T23:49:04+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -525,7 +525,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-22T09:01:29+00:00",
+      "updatedAt": "2026-12-22T23:49:04+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.1,
@@ -918,12 +918,13 @@ window.EXTENDED_DATA = {
           "cost": 4.59
         },
         {
-          "model": "Kimi K3.2 Flash",
+          "model": "Kimi K3.2 Flash (Max)",
           "provider": "Kimi",
           "agent": "Artificial Analysis",
           "score": 43.0,
           "scoreRaw": 43.0,
-          "source": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+          "source": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "cost": 1.54
         },
         {
           "model": "GPT-6.1 Terra (Xhigh)",
@@ -1022,7 +1023,7 @@ window.EXTENDED_DATA = {
           "score": 37.0,
           "scoreRaw": 37.0,
           "source": "https://artificialanalysis.ai/models/subq-savant-1-5",
-          "cost": 0.91
+          "cost": 0.89
         },
         {
           "model": "Muse Ember 1.1 (Max)",
@@ -1201,7 +1202,8 @@ window.EXTENDED_DATA = {
           "agent": "Artificial Analysis",
           "score": 31.0,
           "scoreRaw": 31.0,
-          "source": "https://artificialanalysis.ai/models/muse-glimmer-1-5"
+          "source": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+          "cost": 2.77
         },
         {
           "model": "DeepSeek V4.1 Flash 1017 (Max)",

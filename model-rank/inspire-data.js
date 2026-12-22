@@ -1,7 +1,7 @@
 window.INSPIRE_DATA = {
   "source": "https://arxiv.org/html/2609.33233v1#S4.T2",
   "publishedAt": "2026-09-27",
-  "capturedAt": "2026-12-22T09:00:57+00:00",
+  "capturedAt": "2026-12-22T23:48:58+00:00",
   "rows": [
     {
       "model": "Claude Opus 5",

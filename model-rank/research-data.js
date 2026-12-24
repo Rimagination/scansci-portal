@@ -1,5 +1,5 @@
 window.RESEARCH_DATA = {
-  "capturedAt": "2026-12-23T23:43:25+00:00",
+  "capturedAt": "2026-12-24T23:27:39+00:00",
   "groups": {
     "aihot-science": {
       "source": "https://aihot.news/leaderboard/category/reasoning",
@@ -15,10 +15,10 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-12-11",
           "benchmarkCount": 9,
           "coveragePercent": 88,
-          "cachePrice": 2.68,
-          "inputPrice": 53.62,
-          "outputPrice": 268.12,
-          "cost": 39.412
+          "cachePrice": 2.67,
+          "inputPrice": 53.43,
+          "outputPrice": 267.16,
+          "cost": 39.271
         },
         {
           "model": "Claude Fable 5.2",
@@ -32,9 +32,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 9,
           "coveragePercent": 88,
           "cachePrice": 1.34,
-          "inputPrice": 53.62,
-          "outputPrice": 268.12,
-          "cost": 38.474000000000004
+          "inputPrice": 53.43,
+          "outputPrice": 267.16,
+          "cost": 38.34
         },
         {
           "model": "Claude Opus 5.6",
@@ -48,9 +48,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 1.34,
-          "inputPrice": 26.81,
-          "outputPrice": 134.06,
-          "cost": 19.706
+          "inputPrice": 26.72,
+          "outputPrice": 133.58,
+          "cost": 19.64
         },
         {
           "model": "GPT-6.2 Astra",
@@ -63,10 +63,10 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-11-17",
           "benchmarkCount": 10,
           "coveragePercent": 100,
-          "cachePrice": 2.68,
-          "inputPrice": 53.62,
-          "outputPrice": 268.12,
-          "cost": 39.412
+          "cachePrice": 2.67,
+          "inputPrice": 53.43,
+          "outputPrice": 267.16,
+          "cost": 39.271
         },
         {
           "model": "Gemini 4 Carbon",
@@ -80,25 +80,25 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 7,
           "coveragePercent": 63,
           "cachePrice": 1.34,
-          "inputPrice": 26.81,
-          "outputPrice": 134.06,
-          "cost": 19.706
+          "inputPrice": 26.72,
+          "outputPrice": 133.58,
+          "cost": 19.64
         },
         {
           "model": "GPT-6 Astra",
           "agent": "AIHOT 科研",
-          "score": 75.0,
-          "scoreRaw": 75.0,
+          "score": 74.9,
+          "scoreRaw": 74.9,
           "source": "https://aihot.news/leaderboard/gpt-6-astra?from=reasoning",
           "rank": 6,
           "provider": "OpenAI",
           "releaseDate": "2026-09-03",
           "benchmarkCount": 11,
           "coveragePercent": 100,
-          "cachePrice": 6.7,
-          "inputPrice": 67.03,
-          "outputPrice": 335.15,
-          "cost": 51.611000000000004
+          "cachePrice": 6.68,
+          "inputPrice": 66.79,
+          "outputPrice": 333.95,
+          "cost": 51.428999999999995
         },
         {
           "model": "Gemini 4 Neon",
@@ -111,16 +111,16 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-11-18",
           "benchmarkCount": 9,
           "coveragePercent": 88,
-          "cachePrice": 1.01,
-          "inputPrice": 20.11,
-          "outputPrice": 100.55,
-          "cost": 14.784
+          "cachePrice": 1.0,
+          "inputPrice": 20.04,
+          "outputPrice": 100.19,
+          "cost": 14.726999999999999
         },
         {
           "model": "Claude Sonnet 5.6",
           "agent": "AIHOT 科研",
-          "score": 74.6,
-          "scoreRaw": 74.6,
+          "score": 74.5,
+          "scoreRaw": 74.5,
           "source": "https://aihot.news/leaderboard/claude-sonnet-5-6?from=reasoning",
           "rank": 8,
           "provider": "Anthropic",
@@ -128,15 +128,15 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 0.67,
-          "inputPrice": 13.41,
-          "outputPrice": 67.03,
-          "cost": 9.854000000000001
+          "inputPrice": 13.36,
+          "outputPrice": 66.79,
+          "cost": 9.82
         },
         {
           "model": "Gemini Helium",
           "agent": "AIHOT 科研",
-          "score": 74.1,
-          "scoreRaw": 74.1,
+          "score": 74.2,
+          "scoreRaw": 74.2,
           "source": "https://aihot.news/leaderboard/gemini-helium?from=reasoning",
           "rank": 9,
           "provider": "Google",
@@ -144,15 +144,15 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 6,
           "coveragePercent": 63,
           "cachePrice": 0.5,
-          "inputPrice": 10.05,
-          "outputPrice": 50.27,
-          "cost": 7.3870000000000005
+          "inputPrice": 10.02,
+          "outputPrice": 50.09,
+          "cost": 7.3629999999999995
         },
         {
           "model": "GPT-6.2 Sol",
           "agent": "AIHOT 科研",
-          "score": 74.1,
-          "scoreRaw": 74.1,
+          "score": 74.0,
+          "scoreRaw": 74.0,
           "source": "https://aihot.news/leaderboard/gpt-6-2-sol?from=reasoning",
           "rank": 10,
           "provider": "OpenAI",
@@ -160,9 +160,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 88,
           "cachePrice": 0.67,
-          "inputPrice": 13.41,
-          "outputPrice": 67.03,
-          "cost": 9.854000000000001
+          "inputPrice": 13.36,
+          "outputPrice": 66.79,
+          "cost": 9.82
         },
         {
           "model": "GPT-6.1 Sol",
@@ -176,9 +176,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 100,
           "cachePrice": 0.67,
-          "inputPrice": 13.41,
-          "outputPrice": 67.03,
-          "cost": 9.854000000000001
+          "inputPrice": 13.36,
+          "outputPrice": 66.79,
+          "cost": 9.82
         },
         {
           "model": "Claude Opus 5.5",
@@ -192,9 +192,25 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 12,
           "coveragePercent": 100,
           "cachePrice": 1.34,
-          "inputPrice": 26.81,
-          "outputPrice": 134.06,
-          "cost": 19.706
+          "inputPrice": 26.72,
+          "outputPrice": 133.58,
+          "cost": 19.64
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "agent": "AIHOT 科研",
+          "score": 72.0,
+          "scoreRaw": 72.0,
+          "source": "https://aihot.news/leaderboard/gemini-4-hydrogen?from=reasoning",
+          "rank": 13,
+          "provider": "Google",
+          "releaseDate": "2026-11-12",
+          "benchmarkCount": 7,
+          "coveragePercent": 63,
+          "cachePrice": 0.5,
+          "inputPrice": 10.02,
+          "outputPrice": 50.09,
+          "cost": 7.3629999999999995
         },
         {
           "model": "GPT-6.1 Terra",
@@ -202,31 +218,15 @@ window.RESEARCH_DATA = {
           "score": 72.0,
           "scoreRaw": 72.0,
           "source": "https://aihot.news/leaderboard/gpt-6-1-terra?from=reasoning",
-          "rank": 13,
+          "rank": 14,
           "provider": "OpenAI",
           "releaseDate": "2026-10-26",
           "benchmarkCount": 6,
           "coveragePercent": 63,
-          "cachePrice": 0.34,
-          "inputPrice": 6.7,
-          "outputPrice": 33.52,
-          "cost": 4.930000000000001
-        },
-        {
-          "model": "Gemini 4 Hydrogen",
-          "agent": "AIHOT 科研",
-          "score": 71.9,
-          "scoreRaw": 71.9,
-          "source": "https://aihot.news/leaderboard/gemini-4-hydrogen?from=reasoning",
-          "rank": 14,
-          "provider": "Google",
-          "releaseDate": "2026-11-12",
-          "benchmarkCount": 7,
-          "coveragePercent": 63,
-          "cachePrice": 0.5,
-          "inputPrice": 10.05,
-          "outputPrice": 50.27,
-          "cost": 7.3870000000000005
+          "cachePrice": 0.33,
+          "inputPrice": 6.68,
+          "outputPrice": 33.4,
+          "cost": 4.907
         },
         {
           "model": "Claude Sonnet 5.5",
@@ -240,25 +240,25 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 12,
           "coveragePercent": 100,
           "cachePrice": 0.67,
-          "inputPrice": 13.41,
-          "outputPrice": 67.03,
-          "cost": 9.854000000000001
+          "inputPrice": 13.36,
+          "outputPrice": 66.79,
+          "cost": 9.82
         },
         {
           "model": "Claude Fable 5.1",
           "agent": "AIHOT 科研",
-          "score": 71.4,
-          "scoreRaw": 71.4,
+          "score": 71.3,
+          "scoreRaw": 71.3,
           "source": "https://aihot.news/leaderboard/claude-fable-5-1?from=reasoning",
           "rank": 16,
           "provider": "Anthropic",
           "releaseDate": "2026-09-01",
           "benchmarkCount": 7,
           "coveragePercent": 63,
-          "cachePrice": 1.68,
-          "inputPrice": 67.03,
-          "outputPrice": 335.15,
-          "cost": 48.096999999999994
+          "cachePrice": 1.67,
+          "inputPrice": 66.79,
+          "outputPrice": 333.95,
+          "cost": 47.922000000000004
         },
         {
           "model": "Gemini 4 Argon",
@@ -272,9 +272,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 100,
           "cachePrice": 1.34,
-          "inputPrice": 26.81,
-          "outputPrice": 134.06,
-          "cost": 19.706
+          "inputPrice": 26.72,
+          "outputPrice": 133.58,
+          "cost": 19.64
         },
         {
           "model": "GPT-6 Sol",
@@ -288,49 +288,17 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 1.34,
-          "inputPrice": 13.41,
-          "outputPrice": 67.03,
-          "cost": 10.323
-        },
-        {
-          "model": "Claude Opus 5",
-          "agent": "AIHOT 科研",
-          "score": 69.1,
-          "scoreRaw": 69.1,
-          "source": "https://aihot.news/leaderboard/claude-opus-5?from=reasoning",
-          "rank": 19,
-          "provider": "Anthropic",
-          "releaseDate": "2026-07-24",
-          "benchmarkCount": 8,
-          "coveragePercent": 75,
-          "cachePrice": 3.35,
-          "inputPrice": 33.52,
-          "outputPrice": 167.58,
-          "cost": 25.807000000000006
-        },
-        {
-          "model": "GPT-5.6 Sol",
-          "agent": "AIHOT 科研",
-          "score": 68.8,
-          "scoreRaw": 68.8,
-          "source": "https://aihot.news/leaderboard/gpt-5-6-sol?from=reasoning",
-          "rank": 20,
-          "provider": "OpenAI",
-          "releaseDate": "2026-07-09",
-          "benchmarkCount": 8,
-          "coveragePercent": 75,
-          "cachePrice": 3.35,
-          "inputPrice": 33.52,
-          "outputPrice": 201.09,
-          "cost": 29.158000000000005
+          "inputPrice": 13.36,
+          "outputPrice": 66.79,
+          "cost": 10.289000000000001
         },
         {
           "model": "DeepSeek V4.1 Flash 1214",
           "agent": "AIHOT 科研",
-          "score": 68.5,
-          "scoreRaw": 68.5,
+          "score": 69.1,
+          "scoreRaw": 69.1,
           "source": "https://aihot.news/leaderboard/deepseek-v-4-1-flash-1214?from=reasoning",
-          "rank": 21,
+          "rank": 19,
           "provider": "DeepSeek",
           "releaseDate": "2026-12-14",
           "benchmarkCount": 4,
@@ -339,6 +307,38 @@ window.RESEARCH_DATA = {
           "inputPrice": 1,
           "outputPrice": 4,
           "cost": 0.6140000000000001
+        },
+        {
+          "model": "Claude Opus 5",
+          "agent": "AIHOT 科研",
+          "score": 69.0,
+          "scoreRaw": 69.0,
+          "source": "https://aihot.news/leaderboard/claude-opus-5?from=reasoning",
+          "rank": 20,
+          "provider": "Anthropic",
+          "releaseDate": "2026-07-24",
+          "benchmarkCount": 8,
+          "coveragePercent": 75,
+          "cachePrice": 3.34,
+          "inputPrice": 33.4,
+          "outputPrice": 166.98,
+          "cost": 25.715999999999998
+        },
+        {
+          "model": "GPT-5.6 Sol",
+          "agent": "AIHOT 科研",
+          "score": 68.7,
+          "scoreRaw": 68.7,
+          "source": "https://aihot.news/leaderboard/gpt-5-6-sol?from=reasoning",
+          "rank": 21,
+          "provider": "OpenAI",
+          "releaseDate": "2026-07-09",
+          "benchmarkCount": 8,
+          "coveragePercent": 75,
+          "cachePrice": 3.34,
+          "inputPrice": 33.4,
+          "outputPrice": 200.37,
+          "cost": 29.055
         },
         {
           "model": "Kimi K3.1 Pro",
@@ -357,52 +357,52 @@ window.RESEARCH_DATA = {
           "cost": 10.309999999999999
         },
         {
-          "model": "Kimi K3.2 Flash",
+          "model": "Claude Fable 5",
           "agent": "AIHOT 科研",
           "score": 67.6,
           "scoreRaw": 67.6,
-          "source": "https://aihot.news/leaderboard/kimi-k-3-2-flash?from=reasoning",
+          "source": "https://aihot.news/leaderboard/claude-fable-5?from=reasoning",
           "rank": 23,
+          "provider": "Anthropic",
+          "releaseDate": "2026-06-09",
+          "benchmarkCount": 4,
+          "coveragePercent": 38,
+          "cachePrice": 6.68,
+          "inputPrice": 66.79,
+          "outputPrice": 333.95,
+          "cost": 51.428999999999995
+        },
+        {
+          "model": "Kimi K3.2 Flash",
+          "agent": "AIHOT 科研",
+          "score": 67.5,
+          "scoreRaw": 67.5,
+          "source": "https://aihot.news/leaderboard/kimi-k-3-2-flash?from=reasoning",
+          "rank": 24,
           "provider": "Moonshot AI",
           "releaseDate": "2026-12-21",
-          "benchmarkCount": 2,
-          "coveragePercent": 25,
+          "benchmarkCount": 3,
+          "coveragePercent": 38,
           "cachePrice": 0.04,
           "inputPrice": 2,
           "outputPrice": 8,
           "cost": 1.2280000000000002
         },
         {
-          "model": "Claude Fable 5",
-          "agent": "AIHOT 科研",
-          "score": 67.6,
-          "scoreRaw": 67.6,
-          "source": "https://aihot.news/leaderboard/claude-fable-5?from=reasoning",
-          "rank": 24,
-          "provider": "Anthropic",
-          "releaseDate": "2026-06-09",
-          "benchmarkCount": 4,
-          "coveragePercent": 38,
-          "cachePrice": 6.7,
-          "inputPrice": 67.03,
-          "outputPrice": 335.15,
-          "cost": 51.611000000000004
-        },
-        {
           "model": "GPT-5.5",
           "agent": "AIHOT 科研",
-          "score": 67.0,
-          "scoreRaw": 67.0,
+          "score": 67.1,
+          "scoreRaw": 67.1,
           "source": "https://aihot.news/leaderboard/gpt-5-5?from=reasoning",
           "rank": 25,
           "provider": "OpenAI",
           "releaseDate": "2026-04-23",
           "benchmarkCount": 3,
           "coveragePercent": 25,
-          "cachePrice": 3.35,
-          "inputPrice": 33.52,
-          "outputPrice": 201.09,
-          "cost": 29.158000000000005
+          "cachePrice": 3.34,
+          "inputPrice": 33.4,
+          "outputPrice": 200.37,
+          "cost": 29.055
         },
         {
           "model": "Muse Wonder",
@@ -416,15 +416,15 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 88,
           "cachePrice": 1.34,
-          "inputPrice": 26.81,
-          "outputPrice": 134.06,
-          "cost": 19.706
+          "inputPrice": 26.72,
+          "outputPrice": 133.58,
+          "cost": 19.64
         },
         {
           "model": "MiniMax-M4",
           "agent": "AIHOT 科研",
-          "score": 66.3,
-          "scoreRaw": 66.3,
+          "score": 66.4,
+          "scoreRaw": 66.4,
           "source": "https://aihot.news/leaderboard/minimax-m-4?from=reasoning",
           "rank": 27,
           "provider": "MiniMax",
@@ -449,8 +449,8 @@ window.RESEARCH_DATA = {
           "coveragePercent": 63,
           "cachePrice": 0.0134,
           "inputPrice": 0.47,
-          "outputPrice": 2.35,
-          "cost": 0.33838
+          "outputPrice": 2.34,
+          "cost": 0.33738
         },
         {
           "model": "Mistral 5 Flash",
@@ -464,9 +464,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 5,
           "coveragePercent": 63,
           "cachePrice": 0.17,
-          "inputPrice": 1.41,
-          "outputPrice": 4.02,
-          "cost": 0.8029999999999999
+          "inputPrice": 1.4,
+          "outputPrice": 4.01,
+          "cost": 0.8
         },
         {
           "model": "Step 5",
@@ -487,8 +487,8 @@ window.RESEARCH_DATA = {
         {
           "model": "Qwen4 Max",
           "agent": "AIHOT 科研",
-          "score": 65.4,
-          "scoreRaw": 65.4,
+          "score": 65.3,
+          "scoreRaw": 65.3,
           "source": "https://aihot.news/leaderboard/qwen-4-max?from=reasoning",
           "rank": 31,
           "provider": "Alibaba",
@@ -512,9 +512,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 6,
           "coveragePercent": 50,
           "cachePrice": 1.34,
-          "inputPrice": 13.41,
-          "outputPrice": 80.44,
-          "cost": 11.664
+          "inputPrice": 13.36,
+          "outputPrice": 80.15,
+          "cost": 11.625
         },
         {
           "model": "Muse Spark 1.3",
@@ -527,10 +527,10 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-09-02",
           "benchmarkCount": 8,
           "coveragePercent": 75,
-          "cachePrice": 1.01,
-          "inputPrice": 8.38,
-          "outputPrice": 28.49,
-          "cost": 5.232
+          "cachePrice": 1.0,
+          "inputPrice": 8.35,
+          "outputPrice": 28.39,
+          "cost": 5.2090000000000005
         },
         {
           "model": "GLM-5.4",
@@ -575,10 +575,10 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-09-02",
           "benchmarkCount": 10,
           "coveragePercent": 100,
-          "cachePrice": 1.01,
-          "inputPrice": 10.05,
-          "outputPrice": 50.27,
-          "cost": 7.744
+          "cachePrice": 1.0,
+          "inputPrice": 10.02,
+          "outputPrice": 50.09,
+          "cost": 7.712999999999999
         },
         {
           "model": "Hy4 preview",
@@ -607,16 +607,16 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-10-07",
           "benchmarkCount": 10,
           "coveragePercent": 88,
-          "cachePrice": 0.067,
+          "cachePrice": 0.0668,
           "inputPrice": 0.67,
-          "outputPrice": 3.35,
-          "cost": 0.5159
+          "outputPrice": 3.34,
+          "cost": 0.51476
         },
         {
           "model": "DeepSeek V4.1 Flash 1017",
           "agent": "AIHOT 科研",
-          "score": 63.7,
-          "scoreRaw": 63.7,
+          "score": 63.8,
+          "scoreRaw": 63.8,
           "source": "https://aihot.news/leaderboard/deepseek-v-4-1-flash-1017?from=reasoning",
           "rank": 39,
           "provider": "DeepSeek",
@@ -645,12 +645,28 @@ window.RESEARCH_DATA = {
           "cost": 7.05
         },
         {
+          "model": "Muse Ember",
+          "agent": "AIHOT 科研",
+          "score": 62.8,
+          "scoreRaw": 62.8,
+          "source": "https://aihot.news/leaderboard/muse-ember?from=reasoning",
+          "rank": 41,
+          "provider": "Meta",
+          "releaseDate": "2026-11-09",
+          "benchmarkCount": 6,
+          "coveragePercent": 63,
+          "cachePrice": 0.0267,
+          "inputPrice": 0.67,
+          "outputPrice": 3.34,
+          "cost": 0.48669
+        },
+        {
           "model": "Muse Glimmer 1.5",
           "agent": "AIHOT 科研",
           "score": 62.8,
           "scoreRaw": 62.8,
           "source": "https://aihot.news/leaderboard/muse-glimmer-1-5?from=reasoning",
-          "rank": 41,
+          "rank": 42,
           "provider": "Meta",
           "releaseDate": "2026-12-18",
           "benchmarkCount": 7,
@@ -659,22 +675,6 @@ window.RESEARCH_DATA = {
           "inputPrice": null,
           "outputPrice": null,
           "cost": null
-        },
-        {
-          "model": "Muse Ember",
-          "agent": "AIHOT 科研",
-          "score": 62.8,
-          "scoreRaw": 62.8,
-          "source": "https://aihot.news/leaderboard/muse-ember?from=reasoning",
-          "rank": 42,
-          "provider": "Meta",
-          "releaseDate": "2026-11-09",
-          "benchmarkCount": 6,
-          "coveragePercent": 63,
-          "cachePrice": 0.0268,
-          "inputPrice": 0.67,
-          "outputPrice": 3.35,
-          "cost": 0.48776
         },
         {
           "model": "Inkling 2 Small",
@@ -688,9 +688,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 6,
           "coveragePercent": 63,
           "cachePrice": 0.2,
-          "inputPrice": 2.01,
-          "outputPrice": 6.7,
-          "cost": 1.2120000000000002
+          "inputPrice": 2.0,
+          "outputPrice": 6.68,
+          "cost": 1.208
         },
         {
           "model": "Amazon Ergo",
@@ -704,9 +704,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 88,
           "cachePrice": 0.2,
-          "inputPrice": 6.7,
-          "outputPrice": 20.11,
-          "cost": 3.4909999999999997
+          "inputPrice": 6.68,
+          "outputPrice": 20.04,
+          "cost": 3.4799999999999995
         },
         {
           "model": "GLM-5.3",
@@ -735,10 +735,10 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-08-12",
           "benchmarkCount": 8,
           "coveragePercent": 75,
-          "cachePrice": 3.35,
-          "inputPrice": 13.41,
-          "outputPrice": 40.22,
-          "cost": 9.049
+          "cachePrice": 3.34,
+          "inputPrice": 13.36,
+          "outputPrice": 40.07,
+          "cost": 9.017
         },
         {
           "model": "Kimi K3",
@@ -767,10 +767,10 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-09-21",
           "benchmarkCount": 12,
           "coveragePercent": 100,
-          "cachePrice": 3.35,
-          "inputPrice": 13.41,
-          "outputPrice": 40.22,
-          "cost": 9.049
+          "cachePrice": 3.34,
+          "inputPrice": 13.36,
+          "outputPrice": 40.07,
+          "cost": 9.017
         },
         {
           "model": "Claude Opus 4.8",
@@ -783,10 +783,10 @@ window.RESEARCH_DATA = {
           "releaseDate": "2026-05-28",
           "benchmarkCount": 4,
           "coveragePercent": 38,
-          "cachePrice": 3.35,
-          "inputPrice": 33.52,
-          "outputPrice": 167.58,
-          "cost": 25.807000000000006
+          "cachePrice": 3.34,
+          "inputPrice": 33.4,
+          "outputPrice": 166.98,
+          "cost": 25.715999999999998
         },
         {
           "model": "DeepSeek V4.1 Flash",
@@ -806,7 +806,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "AIHOT 科研分类的标准化评分，含数学、物理、逻辑和科研工作流等评测。不同模型的评测覆盖率有差异，分差小于 3 分时名次可能变化。",
-      "updatedAt": "2026-12-23T18:05:57.921Z",
+      "updatedAt": "2026-12-24T18:05:51.289Z",
       "dateLabel": "原榜更新",
       "fixed": false
     },
@@ -6870,7 +6870,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7119,7 +7119,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7368,7 +7368,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7617,7 +7617,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。研究级物理推理，可在离线环境中执行代码。完整集和困难子集分别排名。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7866,7 +7866,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。研究级物理推理，可在离线环境中执行代码。完整集和困难子集分别排名。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8043,7 +8043,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "深度调研系统的报告质量，按专家制定的评分细则评测信息召回、分析和表达。当前采用 GPT-5.5 评审，与历史版分开排名。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8280,7 +8280,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "深度调研系统的报告质量，按专家制定的评分细则评测信息召回、分析和表达。历史版采用 Gemini 2.5 Pro 评审，已停止接收新提交。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8422,7 +8422,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "上海人工智能实验室等发布。按官网总表设置对深度检索、创意生成、计算实验、湿实验和实验推理五项分数取平均，保留原表指定的单项值。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8564,7 +8564,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "依据实验信息回答选择题，采用原榜 Experimental Reasoning 的多选项问答准确率。与预测未公开实验结果的任务不同。",
-      "updatedAt": "2026-12-23T23:43:24+00:00",
+      "updatedAt": "2026-12-24T23:27:38+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },

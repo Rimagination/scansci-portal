@@ -1,5 +1,5 @@
 window.RESEARCH_DATA = {
-  "capturedAt": "2026-12-24T23:27:39+00:00",
+  "capturedAt": "2026-12-25T23:26:30+00:00",
   "groups": {
     "aihot-science": {
       "source": "https://aihot.news/leaderboard/category/reasoning",
@@ -7,8 +7,8 @@ window.RESEARCH_DATA = {
         {
           "model": "GPT-6.3 Astra",
           "agent": "AIHOT 科研",
-          "score": 78.1,
-          "scoreRaw": 78.1,
+          "score": 78.0,
+          "scoreRaw": 78.0,
           "source": "https://aihot.news/leaderboard/gpt-6-3-astra?from=reasoning",
           "rank": 1,
           "provider": "OpenAI",
@@ -23,8 +23,8 @@ window.RESEARCH_DATA = {
         {
           "model": "Claude Fable 5.2",
           "agent": "AIHOT 科研",
-          "score": 77.4,
-          "scoreRaw": 77.4,
+          "score": 77.3,
+          "scoreRaw": 77.3,
           "source": "https://aihot.news/leaderboard/claude-fable-5-2?from=reasoning",
           "rank": 2,
           "provider": "Anthropic",
@@ -39,8 +39,8 @@ window.RESEARCH_DATA = {
         {
           "model": "Claude Opus 5.6",
           "agent": "AIHOT 科研",
-          "score": 77.1,
-          "scoreRaw": 77.1,
+          "score": 77.0,
+          "scoreRaw": 77.0,
           "source": "https://aihot.news/leaderboard/claude-opus-5-6?from=reasoning",
           "rank": 3,
           "provider": "Anthropic",
@@ -55,8 +55,8 @@ window.RESEARCH_DATA = {
         {
           "model": "GPT-6.2 Astra",
           "agent": "AIHOT 科研",
-          "score": 75.3,
-          "scoreRaw": 75.3,
+          "score": 75.2,
+          "scoreRaw": 75.2,
           "source": "https://aihot.news/leaderboard/gpt-6-2-astra?from=reasoning",
           "rank": 4,
           "provider": "OpenAI",
@@ -119,8 +119,8 @@ window.RESEARCH_DATA = {
         {
           "model": "Claude Sonnet 5.6",
           "agent": "AIHOT 科研",
-          "score": 74.5,
-          "scoreRaw": 74.5,
+          "score": 74.4,
+          "scoreRaw": 74.4,
           "source": "https://aihot.news/leaderboard/claude-sonnet-5-6?from=reasoning",
           "rank": 8,
           "provider": "Anthropic",
@@ -167,8 +167,8 @@ window.RESEARCH_DATA = {
         {
           "model": "GPT-6.1 Sol",
           "agent": "AIHOT 科研",
-          "score": 73.2,
-          "scoreRaw": 73.2,
+          "score": 73.1,
+          "scoreRaw": 73.1,
           "source": "https://aihot.news/leaderboard/gpt-6-1-sol?from=reasoning",
           "rank": 11,
           "provider": "OpenAI",
@@ -295,8 +295,8 @@ window.RESEARCH_DATA = {
         {
           "model": "DeepSeek V4.1 Flash 1214",
           "agent": "AIHOT 科研",
-          "score": 69.1,
-          "scoreRaw": 69.1,
+          "score": 69.0,
+          "scoreRaw": 69.0,
           "source": "https://aihot.news/leaderboard/deepseek-v-4-1-flash-1214?from=reasoning",
           "rank": 19,
           "provider": "DeepSeek",
@@ -343,8 +343,8 @@ window.RESEARCH_DATA = {
         {
           "model": "Kimi K3.1 Pro",
           "agent": "AIHOT 科研",
-          "score": 67.7,
-          "scoreRaw": 67.7,
+          "score": 67.6,
+          "scoreRaw": 67.6,
           "source": "https://aihot.news/leaderboard/kimi-k-3-1-pro?from=reasoning",
           "rank": 22,
           "provider": "Moonshot AI",
@@ -391,8 +391,8 @@ window.RESEARCH_DATA = {
         {
           "model": "GPT-5.5",
           "agent": "AIHOT 科研",
-          "score": 67.1,
-          "scoreRaw": 67.1,
+          "score": 67.0,
+          "scoreRaw": 67.0,
           "source": "https://aihot.news/leaderboard/gpt-5-5?from=reasoning",
           "rank": 25,
           "provider": "OpenAI",
@@ -423,8 +423,8 @@ window.RESEARCH_DATA = {
         {
           "model": "MiniMax-M4",
           "agent": "AIHOT 科研",
-          "score": 66.4,
-          "scoreRaw": 66.4,
+          "score": 66.3,
+          "scoreRaw": 66.3,
           "source": "https://aihot.news/leaderboard/minimax-m-4?from=reasoning",
           "rank": 27,
           "provider": "MiniMax",
@@ -471,8 +471,8 @@ window.RESEARCH_DATA = {
         {
           "model": "Step 5",
           "agent": "AIHOT 科研",
-          "score": 65.5,
-          "scoreRaw": 65.5,
+          "score": 65.4,
+          "scoreRaw": 65.4,
           "source": "https://aihot.news/leaderboard/step-5?from=reasoning",
           "rank": 30,
           "provider": "StepFun",
@@ -535,8 +535,8 @@ window.RESEARCH_DATA = {
         {
           "model": "GLM-5.4",
           "agent": "AIHOT 科研",
-          "score": 64.5,
-          "scoreRaw": 64.5,
+          "score": 64.4,
+          "scoreRaw": 64.4,
           "source": "https://aihot.news/leaderboard/glm-5-4?from=reasoning",
           "rank": 34,
           "provider": "Z.ai",
@@ -583,8 +583,8 @@ window.RESEARCH_DATA = {
         {
           "model": "Hy4 preview",
           "agent": "AIHOT 科研",
-          "score": 64.1,
-          "scoreRaw": 64.1,
+          "score": 64.0,
+          "scoreRaw": 64.0,
           "source": "https://aihot.news/leaderboard/hy-4-preview?from=reasoning",
           "rank": 37,
           "provider": "Tencent",
@@ -647,14 +647,14 @@ window.RESEARCH_DATA = {
         {
           "model": "Muse Ember",
           "agent": "AIHOT 科研",
-          "score": 62.8,
-          "scoreRaw": 62.8,
+          "score": 62.9,
+          "scoreRaw": 62.9,
           "source": "https://aihot.news/leaderboard/muse-ember?from=reasoning",
           "rank": 41,
           "provider": "Meta",
           "releaseDate": "2026-11-09",
-          "benchmarkCount": 6,
-          "coveragePercent": 63,
+          "benchmarkCount": 5,
+          "coveragePercent": 50,
           "cachePrice": 0.0267,
           "inputPrice": 0.67,
           "outputPrice": 3.34,
@@ -775,8 +775,8 @@ window.RESEARCH_DATA = {
         {
           "model": "Claude Opus 4.8",
           "agent": "AIHOT 科研",
-          "score": 61.9,
-          "scoreRaw": 61.9,
+          "score": 61.8,
+          "scoreRaw": 61.8,
           "source": "https://aihot.news/leaderboard/claude-opus-4-8?from=reasoning",
           "rank": 49,
           "provider": "Anthropic",
@@ -806,7 +806,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "AIHOT 科研分类的标准化评分，含数学、物理、逻辑和科研工作流等评测。不同模型的评测覆盖率有差异，分差小于 3 分时名次可能变化。",
-      "updatedAt": "2026-12-24T18:05:51.289Z",
+      "updatedAt": "2026-12-25T18:05:18.636Z",
       "dateLabel": "原榜更新",
       "fixed": false
     },
@@ -6870,7 +6870,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7119,7 +7119,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7368,7 +7368,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7617,7 +7617,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。研究级物理推理，可在离线环境中执行代码。完整集和困难子集分别排名。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7866,7 +7866,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。研究级物理推理，可在离线环境中执行代码。完整集和困难子集分别排名。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8043,7 +8043,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "深度调研系统的报告质量，按专家制定的评分细则评测信息召回、分析和表达。当前采用 GPT-5.5 评审，与历史版分开排名。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8280,7 +8280,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "深度调研系统的报告质量，按专家制定的评分细则评测信息召回、分析和表达。历史版采用 Gemini 2.5 Pro 评审，已停止接收新提交。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8422,7 +8422,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "上海人工智能实验室等发布。按官网总表设置对深度检索、创意生成、计算实验、湿实验和实验推理五项分数取平均，保留原表指定的单项值。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8564,7 +8564,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "依据实验信息回答选择题，采用原榜 Experimental Reasoning 的多选项问答准确率。与预测未公开实验结果的任务不同。",
-      "updatedAt": "2026-12-24T23:27:38+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },

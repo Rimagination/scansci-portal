@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-24T23:27:37+00:00",
+  "capturedAt": "2026-12-25T23:26:29+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -525,7 +525,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-24T23:27:37+00:00",
+      "updatedAt": "2026-12-25T23:26:29+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.1,
@@ -934,6 +934,14 @@ window.EXTENDED_DATA = {
           "scoreRaw": 43.0,
           "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
           "cost": 4.55
+        },
+        {
+          "model": "Ling 3.3 Flash",
+          "provider": "InclusionAI",
+          "agent": "Artificial Analysis",
+          "score": 41.0,
+          "scoreRaw": 41.0,
+          "source": "https://artificialanalysis.ai/models/ling-3-3-flash"
         },
         {
           "model": "GPT-6.1 Terra (Xhigh)",

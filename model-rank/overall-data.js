@@ -1,9 +1,9 @@
 window.OVERALL_DATA = {
-  "capturedAt": "2026-12-25T23:26:26+00:00",
+  "capturedAt": "2026-12-26T22:46:45+00:00",
   "groups": {
     "aihot": {
       "source": "https://aihot.news/leaderboard",
-      "updatedAt": "2026-12-25T18:05:18.636Z",
+      "updatedAt": "2026-12-26T12:05:26.186Z",
       "dateLabel": "原榜更新",
       "rows": [
         {

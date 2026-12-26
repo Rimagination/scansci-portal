@@ -1,6 +1,6 @@
 window.CHART_DATA = {
   "source": "https://chartmimic.github.io/",
-  "capturedAt": "2026-12-25T23:25:47+00:00",
+  "capturedAt": "2026-12-26T22:46:35+00:00",
   "groups": {
     "direct": [
       {

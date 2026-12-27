@@ -797,6 +797,28 @@ body.is-miniprogram-popup-open {
   display: block;
 }
 
+.tool-card--clab .tool-card__figure {
+  container-type: inline-size;
+  background: #fff;
+}
+
+.tool-card--clab .tool-card__figure img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+
+/* Leave room for the orbiting icons on narrow cards. */
+@container (width < 310px) {
+  .tool-card--clab .tool-card__status {
+    top: 6px;
+    right: 6px;
+    min-height: 20px;
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+}
+
 .tool-card__status {
   position: absolute;
   top: 10px;

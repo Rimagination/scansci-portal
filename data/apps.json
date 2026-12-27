@@ -1,6 +1,19 @@
 {
   "apps": [
     {
+      "id": "clab",
+      "name": "Clab",
+      "description": "在本地让 Codex、Claude Code、Gemini CLI 等 Agent 分工协作，用桌面小螃蟹跟踪任务进度，按模型查看 Token 用量和费用。",
+      "summary": "让 AI 助理分派任务、汇总结果。",
+      "cover": "./assets/covers/clab.svg",
+      "cover_title": "Clab",
+      "cover_subtitle": "一个助理，一支 AI 团队",
+      "url": "https://www.clab.work/",
+      "category": "多智能体桌面工作区",
+      "status": "NEW",
+      "tags": ["多 Agent", "AI 助理", "Codex", "Claude Code", "Gemini CLI", "团队协作", "clab.work"]
+    },
+    {
       "id": "coverlab",
       "name": "CoverLab",
       "description": "浏览科学期刊封面的三维复刻与原创设计，拖动滑杆对照原刊，查看无字原画与论文来源。",

@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-26T22:46:47+00:00",
+  "capturedAt": "2026-12-27T22:51:28+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -220,7 +220,7 @@ window.EXTENDED_DATA = {
     },
     "frontiercs2": {
       "source": "https://frontier-cs.org/",
-      "updatedAt": "2026-12-20T18:11:11.144786+00:00",
+      "updatedAt": "2026-12-27T04:49:19.788705+00:00",
       "dateLabel": "结果文件生成",
       "metric": "超过参考实现的任务比例 %",
       "description": "48 个计算机科学研究任务；每项通过需在所有隐藏测试中超过论文参考实现。缺运行记录或缺判定的任务仍计入分母，只统计明确通过的任务。结果反映模型与编程智能体组合。",
@@ -339,6 +339,14 @@ window.EXTENDED_DATA = {
         },
         {
           "model": "DeepSeek V4.1 Flash 1214 (DSH)",
+          "agent": "FrontierCS 2 · 48 项",
+          "score": 45.83,
+          "scoreRaw": 45.833333333333336,
+          "passed": 22,
+          "source": "https://frontier-cs.org/"
+        },
+        {
+          "model": "Claude Code · wild-capybara",
           "agent": "FrontierCS 2 · 48 项",
           "score": 45.83,
           "scoreRaw": 45.833333333333336,
@@ -525,7 +533,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-26T22:46:47+00:00",
+      "updatedAt": "2026-12-27T22:51:28+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.1,

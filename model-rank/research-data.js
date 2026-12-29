@@ -1,5 +1,5 @@
 window.RESEARCH_DATA = {
-  "capturedAt": "2026-12-27T22:51:30+00:00",
+  "capturedAt": "2026-12-29T02:23:32+00:00",
   "groups": {
     "aihot-science": {
       "source": "https://aihot.news/leaderboard/category/reasoning",
@@ -16,9 +16,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 9,
           "coveragePercent": 88,
           "cachePrice": 2.67,
-          "inputPrice": 53.43,
-          "outputPrice": 267.16,
-          "cost": 39.271
+          "inputPrice": 53.46,
+          "outputPrice": 267.32,
+          "cost": 39.293
         },
         {
           "model": "Claude Fable 5.2",
@@ -32,9 +32,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 9,
           "coveragePercent": 88,
           "cachePrice": 1.34,
-          "inputPrice": 53.43,
-          "outputPrice": 267.16,
-          "cost": 38.34
+          "inputPrice": 53.46,
+          "outputPrice": 267.32,
+          "cost": 38.362
         },
         {
           "model": "Claude Opus 5.6",
@@ -48,9 +48,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 1.34,
-          "inputPrice": 26.72,
-          "outputPrice": 133.58,
-          "cost": 19.64
+          "inputPrice": 26.73,
+          "outputPrice": 133.66,
+          "cost": 19.65
         },
         {
           "model": "GPT-6.2 Astra",
@@ -64,9 +64,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 100,
           "cachePrice": 2.67,
-          "inputPrice": 53.43,
-          "outputPrice": 267.16,
-          "cost": 39.271
+          "inputPrice": 53.46,
+          "outputPrice": 267.32,
+          "cost": 39.293
         },
         {
           "model": "Gemini 4 Carbon",
@@ -80,9 +80,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 6,
           "coveragePercent": 63,
           "cachePrice": 1.34,
-          "inputPrice": 26.72,
-          "outputPrice": 133.58,
-          "cost": 19.64
+          "inputPrice": 26.73,
+          "outputPrice": 133.66,
+          "cost": 19.65
         },
         {
           "model": "Gemini 4 Neon",
@@ -96,9 +96,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 9,
           "coveragePercent": 88,
           "cachePrice": 1.0,
-          "inputPrice": 20.04,
-          "outputPrice": 100.19,
-          "cost": 14.726999999999999
+          "inputPrice": 20.05,
+          "outputPrice": 100.25,
+          "cost": 14.735
         },
         {
           "model": "Claude Sonnet 5.6",
@@ -112,9 +112,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 0.67,
-          "inputPrice": 13.36,
-          "outputPrice": 66.79,
-          "cost": 9.82
+          "inputPrice": 13.37,
+          "outputPrice": 66.83,
+          "cost": 9.825999999999999
         },
         {
           "model": "GPT-6 Astra",
@@ -128,9 +128,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 100,
           "cachePrice": 6.68,
-          "inputPrice": 66.79,
-          "outputPrice": 333.95,
-          "cost": 51.428999999999995
+          "inputPrice": 66.83,
+          "outputPrice": 334.15,
+          "cost": 51.456999999999994
         },
         {
           "model": "Gemini Helium",
@@ -145,8 +145,8 @@ window.RESEARCH_DATA = {
           "coveragePercent": 63,
           "cachePrice": 0.5,
           "inputPrice": 10.02,
-          "outputPrice": 50.09,
-          "cost": 7.3629999999999995
+          "outputPrice": 50.12,
+          "cost": 7.366
         },
         {
           "model": "GPT-6.2 Sol",
@@ -160,9 +160,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 9,
           "coveragePercent": 88,
           "cachePrice": 0.67,
-          "inputPrice": 13.36,
-          "outputPrice": 66.79,
-          "cost": 9.82
+          "inputPrice": 13.37,
+          "outputPrice": 66.83,
+          "cost": 9.825999999999999
         },
         {
           "model": "GPT-6.1 Sol",
@@ -176,9 +176,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 100,
           "cachePrice": 0.67,
-          "inputPrice": 13.36,
-          "outputPrice": 66.79,
-          "cost": 9.82
+          "inputPrice": 13.37,
+          "outputPrice": 66.83,
+          "cost": 9.825999999999999
         },
         {
           "model": "Claude Opus 5.5",
@@ -192,9 +192,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 11,
           "coveragePercent": 100,
           "cachePrice": 1.34,
-          "inputPrice": 26.72,
-          "outputPrice": 133.58,
-          "cost": 19.64
+          "inputPrice": 26.73,
+          "outputPrice": 133.66,
+          "cost": 19.65
         },
         {
           "model": "GPT-6.1 Terra",
@@ -209,8 +209,8 @@ window.RESEARCH_DATA = {
           "coveragePercent": 63,
           "cachePrice": 0.33,
           "inputPrice": 6.68,
-          "outputPrice": 33.4,
-          "cost": 4.907
+          "outputPrice": 33.42,
+          "cost": 4.909000000000001
         },
         {
           "model": "Claude Sonnet 5.5",
@@ -224,9 +224,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 11,
           "coveragePercent": 100,
           "cachePrice": 0.67,
-          "inputPrice": 13.36,
-          "outputPrice": 66.79,
-          "cost": 9.82
+          "inputPrice": 13.37,
+          "outputPrice": 66.83,
+          "cost": 9.825999999999999
         },
         {
           "model": "Gemini 4 Hydrogen",
@@ -241,8 +241,8 @@ window.RESEARCH_DATA = {
           "coveragePercent": 63,
           "cachePrice": 0.5,
           "inputPrice": 10.02,
-          "outputPrice": 50.09,
-          "cost": 7.3629999999999995
+          "outputPrice": 50.12,
+          "cost": 7.366
         },
         {
           "model": "Claude Fable 5.1",
@@ -256,9 +256,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 7,
           "coveragePercent": 63,
           "cachePrice": 1.67,
-          "inputPrice": 66.79,
-          "outputPrice": 333.95,
-          "cost": 47.922000000000004
+          "inputPrice": 66.83,
+          "outputPrice": 334.15,
+          "cost": 47.95
         },
         {
           "model": "Gemini 4 Argon",
@@ -272,9 +272,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 10,
           "coveragePercent": 100,
           "cachePrice": 1.34,
-          "inputPrice": 26.72,
-          "outputPrice": 133.58,
-          "cost": 19.64
+          "inputPrice": 26.73,
+          "outputPrice": 133.66,
+          "cost": 19.65
         },
         {
           "model": "GPT-6 Sol",
@@ -288,9 +288,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 1.34,
-          "inputPrice": 13.36,
-          "outputPrice": 66.79,
-          "cost": 10.289000000000001
+          "inputPrice": 13.37,
+          "outputPrice": 66.83,
+          "cost": 10.294999999999998
         },
         {
           "model": "Claude Opus 5",
@@ -304,9 +304,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 3.34,
-          "inputPrice": 33.4,
-          "outputPrice": 166.98,
-          "cost": 25.715999999999998
+          "inputPrice": 33.42,
+          "outputPrice": 167.08,
+          "cost": 25.73
         },
         {
           "model": "GPT-5.6 Sol",
@@ -320,9 +320,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 3.34,
-          "inputPrice": 33.4,
-          "outputPrice": 200.37,
-          "cost": 29.055
+          "inputPrice": 33.42,
+          "outputPrice": 200.49,
+          "cost": 29.071000000000005
         },
         {
           "model": "DeepSeek V4.1 Flash 1214",
@@ -368,9 +368,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 4,
           "coveragePercent": 38,
           "cachePrice": 6.68,
-          "inputPrice": 66.79,
-          "outputPrice": 333.95,
-          "cost": 51.428999999999995
+          "inputPrice": 66.83,
+          "outputPrice": 334.15,
+          "cost": 51.456999999999994
         },
         {
           "model": "Kimi K3.2 Flash",
@@ -400,9 +400,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 3,
           "coveragePercent": 25,
           "cachePrice": 3.34,
-          "inputPrice": 33.4,
-          "outputPrice": 200.37,
-          "cost": 29.055
+          "inputPrice": 33.42,
+          "outputPrice": 200.49,
+          "cost": 29.071000000000005
         },
         {
           "model": "Mistral 5 Flash",
@@ -432,9 +432,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 9,
           "coveragePercent": 88,
           "cachePrice": 1.34,
-          "inputPrice": 26.72,
-          "outputPrice": 133.58,
-          "cost": 19.64
+          "inputPrice": 26.73,
+          "outputPrice": 133.66,
+          "cost": 19.65
         },
         {
           "model": "Step 5",
@@ -512,9 +512,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 6,
           "coveragePercent": 50,
           "cachePrice": 1.34,
-          "inputPrice": 13.36,
-          "outputPrice": 80.15,
-          "cost": 11.625
+          "inputPrice": 13.37,
+          "outputPrice": 80.2,
+          "cost": 11.632
         },
         {
           "model": "Muse Spark 1.3",
@@ -529,8 +529,8 @@ window.RESEARCH_DATA = {
           "coveragePercent": 75,
           "cachePrice": 1.0,
           "inputPrice": 8.35,
-          "outputPrice": 28.39,
-          "cost": 5.2090000000000005
+          "outputPrice": 28.4,
+          "cost": 5.209999999999999
         },
         {
           "model": "GLM-5.4",
@@ -561,8 +561,8 @@ window.RESEARCH_DATA = {
           "coveragePercent": 100,
           "cachePrice": 1.0,
           "inputPrice": 10.02,
-          "outputPrice": 50.09,
-          "cost": 7.712999999999999
+          "outputPrice": 50.12,
+          "cost": 7.715999999999999
         },
         {
           "model": "Hy4",
@@ -689,8 +689,8 @@ window.RESEARCH_DATA = {
           "coveragePercent": 88,
           "cachePrice": 0.2,
           "inputPrice": 6.68,
-          "outputPrice": 20.04,
-          "cost": 3.4799999999999995
+          "outputPrice": 20.05,
+          "cost": 3.4810000000000003
         },
         {
           "model": "Inkling 2 Small",
@@ -720,9 +720,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 8,
           "coveragePercent": 75,
           "cachePrice": 3.34,
-          "inputPrice": 13.36,
-          "outputPrice": 40.07,
-          "cost": 9.017
+          "inputPrice": 13.37,
+          "outputPrice": 40.1,
+          "cost": 9.022
         },
         {
           "model": "GLM-5.3",
@@ -768,9 +768,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 11,
           "coveragePercent": 100,
           "cachePrice": 3.34,
-          "inputPrice": 13.36,
-          "outputPrice": 40.07,
-          "cost": 9.017
+          "inputPrice": 13.37,
+          "outputPrice": 40.1,
+          "cost": 9.022
         },
         {
           "model": "Claude Opus 4.8",
@@ -784,9 +784,9 @@ window.RESEARCH_DATA = {
           "benchmarkCount": 4,
           "coveragePercent": 38,
           "cachePrice": 3.34,
-          "inputPrice": 33.4,
-          "outputPrice": 166.98,
-          "cost": 25.715999999999998
+          "inputPrice": 33.42,
+          "outputPrice": 167.08,
+          "cost": 25.73
         },
         {
           "model": "DeepSeek V4.1 Flash",
@@ -806,7 +806,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "AIHOT 科研分类的标准化评分，含数学、物理、逻辑和科研工作流等评测。不同模型的评测覆盖率有差异，分差小于 3 分时名次可能变化。",
-      "updatedAt": "2026-12-27T12:05:44.698Z",
+      "updatedAt": "2026-12-29T00:05:19.613Z",
       "dateLabel": "原榜更新",
       "fixed": false
     },
@@ -6741,6 +6741,14 @@ window.RESEARCH_DATA = {
           "provider": "Kimi"
         },
         {
+          "model": "Ling 3.3 Flash",
+          "agent": "HLE-Diamond · 全部",
+          "score": 37.1,
+          "scoreRaw": 37.1,
+          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
+          "provider": "InclusionAI"
+        },
+        {
           "model": "GLM-5.4 (Max)",
           "agent": "HLE-Diamond · 全部",
           "score": 36.9,
@@ -6763,14 +6771,6 @@ window.RESEARCH_DATA = {
           "scoreRaw": 32.7,
           "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
           "provider": "Mistral"
-        },
-        {
-          "model": "Tencent Hy4",
-          "agent": "HLE-Diamond · 全部",
-          "score": 32.7,
-          "scoreRaw": 32.7,
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "provider": "Tencent"
         },
         {
           "model": "Claude Haiku 5.5 (Max)",
@@ -6870,7 +6870,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7014,20 +7014,20 @@ window.RESEARCH_DATA = {
           "provider": "Anthropic"
         },
         {
+          "model": "Ling 3.3 Flash",
+          "agent": "HLE-Diamond · 推理",
+          "score": 44.6,
+          "scoreRaw": 44.6,
+          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
+          "provider": "InclusionAI"
+        },
+        {
           "model": "DeepSeek V4.1 Flash 1214 (Max)",
           "agent": "HLE-Diamond · 推理",
           "score": 43.8,
           "scoreRaw": 43.8,
           "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
           "provider": "DeepSeek"
-        },
-        {
-          "model": "Tencent Hy4",
-          "agent": "HLE-Diamond · 推理",
-          "score": 42.8,
-          "scoreRaw": 42.8,
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "provider": "Tencent"
         },
         {
           "model": "Muse Ember 1.1 (Max)",
@@ -7119,7 +7119,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7223,6 +7223,14 @@ window.RESEARCH_DATA = {
           "provider": "Kimi"
         },
         {
+          "model": "Ling 3.3 Flash",
+          "agent": "HLE-Diamond · 知识",
+          "score": 29.6,
+          "scoreRaw": 29.599999999999998,
+          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
+          "provider": "InclusionAI"
+        },
+        {
           "model": "GPT-6.1 Terra (Max)",
           "agent": "HLE-Diamond · 知识",
           "score": 29.2,
@@ -7245,14 +7253,6 @@ window.RESEARCH_DATA = {
           "scoreRaw": 24.4,
           "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
           "provider": "Z.ai"
-        },
-        {
-          "model": "Tencent Hy4",
-          "agent": "HLE-Diamond · 知识",
-          "score": 22.6,
-          "scoreRaw": 22.6,
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "provider": "Tencent"
         },
         {
           "model": "DeepSeek V4.1 Flash 1214 (Max)",
@@ -7368,7 +7368,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。1,000 道跨学科难题，知识和推理各 500 道，含图像题。模型不使用工具。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7536,14 +7536,6 @@ window.RESEARCH_DATA = {
           "provider": "Kimi"
         },
         {
-          "model": "Tencent Hy4",
-          "agent": "CritPt v2 · 困难子集",
-          "score": 39.0,
-          "scoreRaw": 39.0,
-          "source": "https://artificialanalysis.ai/evaluations/critpt-v2?critpt-subset=hard",
-          "provider": "Tencent"
-        },
-        {
           "model": "Muse Glimmer 1.5 (Xhigh)",
           "agent": "CritPt v2 · 困难子集",
           "score": 38.5,
@@ -7617,7 +7609,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。研究级物理推理，可在离线环境中执行代码。完整集和困难子集分别排名。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7801,14 +7793,6 @@ window.RESEARCH_DATA = {
           "provider": "Amazon"
         },
         {
-          "model": "Tencent Hy4",
-          "agent": "CritPt v2 · 完整集",
-          "score": 59.7143,
-          "scoreRaw": 59.714285714285694,
-          "source": "https://artificialanalysis.ai/evaluations/critpt-v2",
-          "provider": "Tencent"
-        },
-        {
           "model": "Inkling 2 Small",
           "agent": "CritPt v2 · 完整集",
           "score": 55.7143,
@@ -7866,7 +7850,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "Artificial Analysis 独立评测。研究级物理推理，可在离线环境中执行代码。完整集和困难子集分别排名。仅收录原榜公开展示的配置。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -7874,12 +7858,24 @@ window.RESEARCH_DATA = {
       "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
       "rows": [
         {
+          "model": "KoniKoni",
+          "agent": "GPT-5.5 评审",
+          "score": 72.92,
+          "scoreRaw": 72.92,
+          "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
+          "rank": 1,
+          "provider": "Zoellent Technology",
+          "recall": 69.08,
+          "analysis": 79.17,
+          "presentation": 95.8
+        },
+        {
           "model": "Infini-AI DeepResearch",
           "agent": "GPT-5.5 评审",
           "score": 68.85,
           "scoreRaw": 68.85,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 1,
+          "rank": 2,
           "provider": "Infinigence AI",
           "recall": 65.12,
           "analysis": 75.11,
@@ -7891,7 +7887,7 @@ window.RESEARCH_DATA = {
           "score": 68.77,
           "scoreRaw": 68.77,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 2,
+          "rank": 3,
           "provider": "TerseMind",
           "recall": 65.71,
           "analysis": 74.33,
@@ -7903,7 +7899,7 @@ window.RESEARCH_DATA = {
           "score": 66.29,
           "scoreRaw": 66.29,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 3,
+          "rank": 4,
           "provider": "Huawei",
           "recall": 62.34,
           "analysis": 75.3,
@@ -7915,7 +7911,7 @@ window.RESEARCH_DATA = {
           "score": 63.29,
           "scoreRaw": 63.29,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 4,
+          "rank": 5,
           "provider": "Baidu",
           "recall": 55.8,
           "analysis": 81.69,
@@ -7927,7 +7923,7 @@ window.RESEARCH_DATA = {
           "score": 62.69,
           "scoreRaw": 62.69,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 5,
+          "rank": 6,
           "provider": "Truna",
           "recall": 59.49,
           "analysis": 67.3,
@@ -7939,7 +7935,7 @@ window.RESEARCH_DATA = {
           "score": 60.52,
           "scoreRaw": 60.52,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 6,
+          "rank": 7,
           "provider": "Independent (Jatin Hans)",
           "recall": 56.66,
           "analysis": 66.34,
@@ -7951,7 +7947,7 @@ window.RESEARCH_DATA = {
           "score": 59.28,
           "scoreRaw": 59.28,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 7,
+          "rank": 8,
           "provider": "JD JoyWork",
           "recall": 54.0,
           "analysis": 71.12,
@@ -7963,7 +7959,7 @@ window.RESEARCH_DATA = {
           "score": 57.59,
           "scoreRaw": 57.59,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 8,
+          "rank": 9,
           "provider": "Alibaba Cloud",
           "recall": 53.8,
           "analysis": 64.3,
@@ -7975,7 +7971,7 @@ window.RESEARCH_DATA = {
           "score": 57.02,
           "scoreRaw": 57.02,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 9,
+          "rank": 10,
           "provider": "Deep Cove Intelligence, Inc. (North Vancouver, Canada)",
           "recall": 52.94,
           "analysis": 63.49,
@@ -7987,7 +7983,7 @@ window.RESEARCH_DATA = {
           "score": 43.12,
           "scoreRaw": 43.12,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 10,
+          "rank": 11,
           "provider": "OpenAI",
           "recall": 38.18,
           "analysis": 46.33,
@@ -7999,7 +7995,7 @@ window.RESEARCH_DATA = {
           "score": 41.52,
           "scoreRaw": 41.52,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 11,
+          "rank": 12,
           "provider": "Google",
           "recall": 36.72,
           "analysis": 43.95,
@@ -8011,7 +8007,7 @@ window.RESEARCH_DATA = {
           "score": 39.89,
           "scoreRaw": 39.89,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 12,
+          "rank": 13,
           "provider": "Google",
           "recall": 34.22,
           "analysis": 48.68,
@@ -8023,7 +8019,7 @@ window.RESEARCH_DATA = {
           "score": 37.26,
           "scoreRaw": 37.26,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 13,
+          "rank": 14,
           "provider": "ByteDance",
           "recall": 32.5,
           "analysis": 43.59,
@@ -8035,7 +8031,7 @@ window.RESEARCH_DATA = {
           "score": 33.57,
           "scoreRaw": 33.57,
           "source": "https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard",
-          "rank": 14,
+          "rank": 15,
           "provider": "Perplexity AI",
           "recall": 29.09,
           "analysis": 35.96,
@@ -8043,7 +8039,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "深度调研系统的报告质量，按专家制定的评分细则评测信息召回、分析和表达。当前采用 GPT-5.5 评审，与历史版分开排名。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:32+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8280,7 +8276,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "深度调研系统的报告质量，按专家制定的评分细则评测信息召回、分析和表达。历史版采用 Gemini 2.5 Pro 评审，已停止接收新提交。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:32+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8422,7 +8418,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "上海人工智能实验室等发布。按官网总表设置对深度检索、创意生成、计算实验、湿实验和实验推理五项分数取平均，保留原表指定的单项值。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },
@@ -8564,7 +8560,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "description": "依据实验信息回答选择题，采用原榜 Experimental Reasoning 的多选项问答准确率。与预测未公开实验结果的任务不同。",
-      "updatedAt": "2026-12-27T22:51:29+00:00",
+      "updatedAt": "2026-12-29T02:23:31+00:00",
       "dateLabel": "数据采集",
       "fixed": false
     },

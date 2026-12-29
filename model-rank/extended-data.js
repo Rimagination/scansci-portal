@@ -1,9 +1,9 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-27T22:51:28+00:00",
+  "capturedAt": "2026-12-29T02:23:31+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
-      "updatedAt": "2026-11-29T09:53:23+00:00",
+      "updatedAt": "2026-11-29T09:53:24+00:00",
       "dateLabel": "源文件修改",
       "metric": "超越论文 SOTA 比例 %",
       "description": "90 个科学机器学习任务；仅包含完整赛道。超过论文基准 10% 的有效任务计为超越，达标比例包含超越的任务。模型、智能体与执行预算共同影响成绩。",
@@ -533,7 +533,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-27T22:51:28+00:00",
+      "updatedAt": "2026-12-29T02:23:31+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.1,
@@ -952,6 +952,15 @@ window.EXTENDED_DATA = {
           "source": "https://artificialanalysis.ai/models/ling-3-3-flash"
         },
         {
+          "model": "Kimi K3.2 Flash (Xhigh)",
+          "provider": "Kimi",
+          "agent": "Artificial Analysis",
+          "score": 41.0,
+          "scoreRaw": 41.0,
+          "source": "https://artificialanalysis.ai/models/kimi-k3-2-flash-xhigh",
+          "cost": 0.96
+        },
+        {
           "model": "GPT-6.1 Terra (Xhigh)",
           "provider": "OpenAI",
           "agent": "Artificial Analysis",
@@ -1004,6 +1013,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 39.0,
           "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
           "cost": 0.41
+        },
+        {
+          "model": "Kimi K3.2 Flash (High)",
+          "provider": "Kimi",
+          "agent": "Artificial Analysis",
+          "score": 39.0,
+          "scoreRaw": 39.0,
+          "source": "https://artificialanalysis.ai/models/kimi-k3-2-flash-high",
+          "cost": 0.8
         },
         {
           "model": "Qwen4 Max",
@@ -1132,6 +1150,15 @@ window.EXTENDED_DATA = {
           "cost": 0.95
         },
         {
+          "model": "DeepSeek V4.1 Flash 1214 (Low)",
+          "provider": "DeepSeek",
+          "agent": "Artificial Analysis",
+          "score": 35.0,
+          "scoreRaw": 35.0,
+          "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-low",
+          "cost": 0.77
+        },
+        {
           "model": "Amazon Ergo",
           "provider": "Amazon",
           "agent": "Artificial Analysis",
@@ -1195,6 +1222,15 @@ window.EXTENDED_DATA = {
           "cost": 0.2
         },
         {
+          "model": "Kimi K3.2 Flash (Medium)",
+          "provider": "Kimi",
+          "agent": "Artificial Analysis",
+          "score": 33.0,
+          "scoreRaw": 33.0,
+          "source": "https://artificialanalysis.ai/models/kimi-k3-2-flash-medium",
+          "cost": 0.59
+        },
+        {
           "model": "Claude Opus 5.5 (Low, Default Fallback)",
           "provider": "Anthropic",
           "agent": "Artificial Analysis",
@@ -1256,6 +1292,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 29.0,
           "source": "https://artificialanalysis.ai/models/ernie-5-5-flash",
           "cost": 0.79
+        },
+        {
+          "model": "Kimi K3.2 Flash (Low)",
+          "provider": "Kimi",
+          "agent": "Artificial Analysis",
+          "score": 28.0,
+          "scoreRaw": 28.0,
+          "source": "https://artificialanalysis.ai/models/kimi-k3-2-flash-low",
+          "cost": 0.35
         },
         {
           "model": "Claude Sonnet 5.5 (Medium, Default Fallback)",
@@ -1328,6 +1373,15 @@ window.EXTENDED_DATA = {
           "scoreRaw": 26.0,
           "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-high",
           "cost": 0.84
+        },
+        {
+          "model": "DeepSeek V4.1 Flash 1214 (Non-reasoning)",
+          "provider": "DeepSeek",
+          "agent": "Artificial Analysis",
+          "score": 25.0,
+          "scoreRaw": 25.0,
+          "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-non-reasoning",
+          "cost": 0.72
         },
         {
           "model": "Gemini Helium (Low)",
@@ -1480,7 +1534,7 @@ window.EXTENDED_DATA = {
           "score": 15.0,
           "scoreRaw": 15.0,
           "source": "https://artificialanalysis.ai/models/reflection-beam",
-          "cost": 0.39
+          "cost": 0.38
         },
         {
           "model": "Qwen4 35B A3B (Non-reasoning)",

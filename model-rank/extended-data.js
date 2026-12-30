@@ -1,5 +1,5 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2026-12-29T02:23:31+00:00",
+  "capturedAt": "2026-12-30T00:35:49+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
@@ -533,7 +533,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2026-12-29T02:23:31+00:00",
+      "updatedAt": "2026-12-30T00:35:49+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.1,
@@ -949,7 +949,8 @@ window.EXTENDED_DATA = {
           "agent": "Artificial Analysis",
           "score": 41.0,
           "scoreRaw": 41.0,
-          "source": "https://artificialanalysis.ai/models/ling-3-3-flash"
+          "source": "https://artificialanalysis.ai/models/ling-3-3-flash",
+          "cost": 4.58
         },
         {
           "model": "Kimi K3.2 Flash (Xhigh)",

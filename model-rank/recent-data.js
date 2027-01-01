@@ -1,5 +1,5 @@
 window.RECENT_DATA = {
-  "capturedAt": "2026-12-31T00:27:28+00:00",
+  "capturedAt": "2027-01-01T00:28:34+00:00",
   "groups": {
     "swescience": {
       "source": "https://swescience.github.io/",
@@ -1891,7 +1891,7 @@ window.RECENT_DATA = {
     },
     "terminal-science": {
       "source": "https://www.vals.ai/benchmarks/terminal-bench-science",
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-31",
       "dateLabel": "原榜更新",
       "rows": [
         {
@@ -2011,6 +2011,13 @@ window.RECENT_DATA = {
           "agent": "Mini-SWE-agent",
           "score": 31.43,
           "scoreRaw": 31.43,
+          "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
+        },
+        {
+          "model": "Kimi K3.2 Flash",
+          "agent": "Mini-SWE-agent",
+          "score": 28.57,
+          "scoreRaw": 28.57,
           "source": "https://www.vals.ai/benchmarks/terminal-bench-science"
         },
         {

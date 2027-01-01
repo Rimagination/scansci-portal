@@ -2,7 +2,7 @@ window.ASTA_DATA = {
   "source": "https://huggingface.co/datasets/allenai/asta-bench-results",
   "suite": "1.0.0",
   "split": "test",
-  "capturedAt": "2026-12-31T00:27:24+00:00",
+  "capturedAt": "2027-01-01T00:28:31+00:00",
   "fileCount": 89,
   "groups": {
     "literature": [

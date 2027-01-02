@@ -1,9 +1,9 @@
 window.EXTENDED_DATA = {
-  "capturedAt": "2027-01-01T00:28:44+00:00",
+  "capturedAt": "2027-01-02T00:41:02+00:00",
   "groups": {
     "naturebench": {
       "source": "https://frontisai.github.io/NatureBench/",
-      "updatedAt": "2026-11-29T09:53:24+00:00",
+      "updatedAt": "2026-11-29T09:53:23+00:00",
       "dateLabel": "源文件修改",
       "metric": "超越论文 SOTA 比例 %",
       "description": "90 个科学机器学习任务；仅包含完整赛道。超过论文基准 10% 的有效任务计为超越，达标比例包含超越的任务。模型、智能体与执行预算共同影响成绩。",
@@ -533,7 +533,7 @@ window.EXTENDED_DATA = {
     },
     "aa-index": {
       "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "updatedAt": "2027-01-01T00:28:44+00:00",
+      "updatedAt": "2027-01-02T00:41:02+00:00",
       "dateLabel": "数据采集",
       "metric": "Intelligence Index",
       "indexVersion": 5.1,
@@ -1268,7 +1268,7 @@ window.EXTENDED_DATA = {
           "cost": 0.4
         },
         {
-          "model": "Xing4.1-flash",
+          "model": "Xing4.1-Flash",
           "provider": "China Telecom AI",
           "agent": "Artificial Analysis",
           "score": 33.0,

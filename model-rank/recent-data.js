@@ -1,5 +1,5 @@
 window.RECENT_DATA = {
-  "capturedAt": "2027-01-01T00:28:34+00:00",
+  "capturedAt": "2027-01-02T00:40:56+00:00",
   "groups": {
     "swescience": {
       "source": "https://swescience.github.io/",
@@ -2510,5 +2510,7 @@ window.RECENT_DATA = {
       ]
     }
   },
-  "failed": []
+  "failed": [
+    "sciconbench"
+  ]
 };
